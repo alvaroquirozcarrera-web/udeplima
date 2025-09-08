@@ -1,0 +1,30 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/reduni2", "destination": "/reduni2.html" },
+    { "source": "/alumno", "destination": "/alumno.html" },
+    { "source": "/asesor", "destination": "/asesor.html" },
+    { "source": "/actividades-de-fin-de-semana", "destination": "/actividades-de-fin-de-semana.html" },
+    { "source": "/bolsas-de-practicas", "destination": "/bolsas-de-practicas.html" },
+    { "source": "/bibliotecas-academicas", "destination": "/bibliotecas-academicas.html" },
+    { "source": "/chatbot-academico", "destination": "/chatbot-academico.html" },
+    { "source": "/nuestros-aliados", "destination": "/nuestros-aliados.html" },
+    { "source": "/oportunidades", "destination": "/oportunidades.html" },
+    { "source": "/proyectos-de-startup", "destination": "/proyectos-de-startup.html" },
+    { "source": "/solicitudes-de-mentorias", "destination": "/solicitudes-de-mentorias.html" },
+    
+
+    { "source": "/ciclo1", "destination": "/ciclo1.html" },
+    { "source": "/ciclo2", "destination": "/ciclo2.html" },
+    { "source": "/ciclo3", "destination": "/ciclo3.html" },
+    { "source": "/ciclo4", "destination": "/ciclo4.html" },
+    { "source": "/ciclo5", "destination": "/ciclo5.html" },
+    { "source": "/ciclo6", "destination": "/ciclo6.html" },
+    { "source": "/ciclo7", "destination": "/ciclo7.html" },
+    { "source": "/ciclo8", "destination": "/ciclo8.html" },
+    { "source": "/ciclo9", "destination": "/ciclo9.html" },
+    { "source": "/ciclo10", "destination": "/ciclo10.html" }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
+}

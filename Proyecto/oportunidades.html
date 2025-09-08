@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Becas UDEP</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Variables CSS para una gestión de colores más sencilla */
+        :root {
+            --primary-color: #003366; /* Azul Oscuro UDEP */
+            --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+            --accent-color: #ffc107; /* Amarillo para resaltar */
+            --success-color: #28a745; /* Verde para acciones positivas */
+            --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+            --warning-color: #ffc107; /* Amarillo para advertencias */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0e1;
+            --bg-light: #f4f7f6;
+            --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background: var(--bg-dark-gradient);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info span:first-child {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.85em;
+            color: #d0d7e3;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: var(--button-shadow);
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-button {
+            background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .admin-button:hover {
+            background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+            color: white;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+        }
+
+        .publish-main-button {
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #4a66db 100%);
+            color: white;
+            font-size: 1.2em;
+            padding: 1.2rem 3rem;
+            margin-top: 2rem;
+            border-radius: 40px;
+        }
+        
+        .main-content {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 3rem;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            flex-grow: 1;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .main-description {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 900px;
+            margin: 0.5rem auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-container input, .search-container select {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1.05em;
+            width: 280px;
+            max-width: 100%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-container input:focus, .search-container select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(93, 120, 255, 0.2);
+        }
+
+        .posts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .column {
+            background-color: var(--bg-light);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .column h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .post {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            text-align: left;
+            border: 1px solid #f0f0f0;
+        }
+
+        .post:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95em;
+            color: #777;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 0.8rem;
+        }
+
+        .post-meta strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .post h4 {
+            margin: 0 0 0.8rem;
+            color: var(--primary-color);
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .post-description {
+            font-size: 1.05em;
+            margin-bottom: 1.5rem;
+            color: #444;
+            word-wrap: break-word; /* Asegura que el texto largo se ajuste */
+        }
+
+        .contact-button {
+            background: linear-gradient(45deg, var(--success-color) 0%, #218838 100%);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .contact-button:hover {
+            background: linear-gradient(45deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        .contact-button img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .post-actions {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 0.7rem;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .edit-button, .delete-button {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .edit-button {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .edit-button:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+        .delete-button {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .delete-button:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .timer {
+            font-size: 0.9em;
+            margin-top: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            padding: 0.6rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        
+        .timer.warning {
+            color: #856404;
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+        .timer.danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Estilos de Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            animation: fadeInBg 0.3s ease-out;
+        }
+
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content, .admin-modal-content {
+            background-color: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-width: 90%;
+            width: 600px;
+            text-align: center;
+            animation: fadeInModal 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            margin: 2rem 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.8rem;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-button {
+            padding: 1.2rem 2.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--secondary-color);
+            background-color: #eef2ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--secondary-color);
+            font-size: 1.1em;
+        }
+
+        .modal-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(93, 120, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        #publish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: left;
+        }
+
+        #publish-form label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        #publish-form input, #publish-form textarea, #publish-form select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid #ccd6e4;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #f9fbfe;
+        }
+
+        #publish-form input:focus, #publish-form textarea:focus, #publish-form select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(93, 120, 255, 0.2);
+            background-color: white;
+        }
+        
+        #publish-form button[type="submit"] {
+            margin-top: 1.5rem;
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #4a66db 100%);
+            color: white;
+            font-size: 1.1em;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(93, 120, 255, 0.3);
+        }
+
+        #publish-form button[type="submit"]:hover {
+            background: linear-gradient(45deg, #4a66db 0%, #3a52c1 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+        }
+
+        .close-button:hover {
+            color: var(--danger-color);
+            transform: rotate(90deg);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
+            .search-container input, .search-container select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 1rem;
+                border-radius: 0;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .main-content {
+                margin: 1.5rem auto;
+                padding: 2rem 1.5rem;
+                border-radius: 10px;
+            }
+            .main-title {
+                font-size: 2.2em;
+            }
+            .main-description {
+                font-size: 1em;
+            }
+            .publish-main-button {
+                font-size: 1em;
+                padding: 0.9rem 2rem;
+            }
+            .post {
+                padding: 1.2rem;
+            }
+            .modal-content, .admin-modal-content {
+                width: 95%;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+            .modal-button {
+                padding: 0.9rem 1.5rem;
+                font-size: 1em;
+            }
+            .close-button {
+                top: 10px;
+                right: 15px;
+                font-size: 2em;
+            }
+        }
+
+        .footer {
+            background: linear-gradient(90deg, #0a1128 0%, #153b66 100%);
+            color: #d0d7e3;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            font-size: 0.9em;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        /* 🤖 Estilos del Chatbot 🤖 */
+        #chatbot-toggle-button {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(45deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            font-size: 2.5em;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #chatbot-toggle-button:hover {
+            background: linear-gradient(45deg, #0056b3 0%, #003f80 100%);
+            transform: translateY(-3px) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+        }
+
+        .chat-container {
+            position: fixed;
+            bottom: 10rem;
+            right: 2.5rem;
+            width: 380px;
+            height: 500px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            z-index: 1001;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            animation: slideInUp 0.4s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #fefefe;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 1rem;
+            background-color: #f5f7fa;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input-container input {
+            flex-grow: 1;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            border: 1px solid #dcdcdc;
+            outline: none;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .chat-input-container input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(93, 120, 255, 0.2);
+        }
+
+        .chat-input-container button {
+            background: linear-gradient(45deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.3rem;
+            border-radius: 25px;
+            margin-left: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .chat-input-container button:hover {
+            background: linear-gradient(45deg, #0056b3 0%, #003f80 100%);
+            transform: translateY(-1px);
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            font-size: 0.95em;
+            line-height: 1.4;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            word-wrap: break-word; /* Asegura que el texto largo se ajuste */
+            overflow-wrap: break-word; /* Compatibilidad con más navegadores */
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: #e3f2fd;
+            color: #212121;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background-color: #e8f5e9;
+            color: #212121;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* Estilos para el panel de administración */
+        .admin-modal-content {
+            max-width: 1000px;
+            width: 95%;
+            text-align: left;
+        }
+
+        .admin-modal-content h2 {
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .admin-modal-content .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .admin-modal-content .filter-container select,
+        .admin-modal-content .filter-container button {
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+            font-size: 0.95em;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+        .admin-modal-content .filter-container select:focus,
+        .admin-modal-content .filter-container button:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(93, 120, 255, 0.2);
+            outline: none;
+        }
+
+        #apply-filters-button {
+            background: linear-gradient(45deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+        }
+        #apply-filters-button:hover {
+            background: linear-gradient(45deg, #16a085 0%, #138d75 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3);
+        }
+
+        .admin-modal-content table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-modal-content th, .admin-modal-content td {
+            border: 1px solid #e0e0e0;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+
+        .admin-modal-content th {
+            background-color: #e9ecef;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .admin-modal-content tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .admin-modal-content tbody tr:hover {
+            background-color: #eef2ff;
+            transition: background-color 0.2s ease;
+        }
+
+        .admin-modal-content .delete-user-history-button,
+        .admin-modal-content .delete-all-history-button,
+        .admin-modal-content .download-csv-button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            white-space: nowrap;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .admin-modal-content .delete-user-history-button {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        .admin-modal-content .delete-user-history-button:hover {
+            background-color: #ff4757;
+            transform: translateY(-1px);
+        }
+
+        .admin-modal-content .delete-all-history-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+        .admin-modal-content .delete-all-history-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+
+        .admin-modal-content .download-csv-button {
+            background: linear-gradient(45deg, var(--success-color) 0%, #218838 100%);
+            color: white;
+        }
+        .admin-modal-content .download-csv-button:hover {
+            background: linear-gradient(45deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <img id="profile-pic" src="https://via.placeholder.com/50/FFC107/000000?text=UD" alt="Foto de perfil" class="profile-pic">
+            <div class="user-info">
+                <span id="user-email">cargando@udep.pe</span>
+                <span id="user-role">Cargando rol...</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="admin-button" class="button admin-button hidden">
+                <span class="material-icons"></span> Admin
+            </button>
+            <a href="reduni2.html" class="button back-button">
+                🔙 Volver atrás
+            </a>
+            <a href="index.html" class="button logout-button">
+                🚪 Cerrar sesión
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="main-title">Encuentra tu Beca Ideal 🎓</h1>
+        <p class="main-description">
+            Explora becas nacionales e internacionales para impulsar tu carrera académica. Conoce oportunidades de financiamiento, requisitos y fechas límite para alcanzar tus sueños de estudio.
+        </p>
+        <button id="publish-button" class="button publish-main-button">
+            ✨ Publicar una Beca
+        </button>
+
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Buscar por nombre de beca o país...">
+            <select id="type-filter">
+                <option value="">Todas las becas</option>
+                <option value="Nacional">Becas Nacionales</option>
+                <option value="Internacional">Becas Internacionales</option>
+            </select>
+        </div>
+
+        <div class="posts-container">
+            <div class="column national-scholarships">
+                <h2>Becas Nacionales 🇵🇪</h2>
+                <div id="national-scholarships-posts" class="posts-list"></div>
+            </div>
+            <div class="column international-scholarships">
+                <h2>Becas Internacionales 🌍</h2>
+                <div id="international-scholarships-posts" class="posts-list"></div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <p>Carter Tecnológico &bull; Universidad de Piura</p>
+        <p>Campus Universitario &copy; 2024 Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="publish-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="publish-modal">&times;</span>
+            <h2 id="modal-title">Publicar una Beca</h2>
+            <div id="initial-buttons" class="modal-buttons">
+                <button id="national-scholarship-button" class="modal-button">🏛️ Beca Nacional</button>
+                <button id="international-scholarship-button" class="modal-button">✈️ Beca Internacional</button>
+            </div>
+            <form id="publish-form" class="hidden">
+                <input type="hidden" id="postId">
+                <input type="hidden" id="postOwnerEmail">
+                <label for="country-input">País:</label>
+                <input type="text" id="country-input" placeholder="Ej: Perú, Estados Unidos" required>
+                <label for="name-input">Nombre de la Beca:</label>
+                <input type="text" id="name-input" required>
+                <label for="description-textarea">Descripción y Requisitos (máx. 200 caracteres):</label>
+                <textarea id="description-textarea" rows="4" maxlength="200" required></textarea>
+                <label for="link-input">Enlace de la Beca:</label>
+                <input type="url" id="link-input" placeholder="https://ejemplo.com/beca" required>
+                <label for="expiry-date-input">Fecha de Expiración:</label>
+                <input type="date" id="expiry-date-input" required>
+                <button type="submit" class="button">Publicar Beca</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="admin-modal-content">
+            <span class="close-button" data-modal="admin-modal">&times;</span>
+            <h2>Panel de Administración de Becas</h2>
+            <div class="filter-container">
+                <label for="admin-year-filter">Año:</label>
+                <select id="admin-year-filter"></select>
+                <label for="admin-month-filter">Mes:</label>
+                <select id="admin-month-filter"></select>
+                <button id="apply-filters-button" class="button">Aplicar Filtros</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <button id="delete-all-history-button" class="button delete-all-history-button">
+                    <span class="material-icons"></span> Eliminar Todo el Historial
+                </button>
+                <button id="download-csv-button" class="button download-csv-button">
+                    <span class="material-icons"></span> Descargar Excel
+                </button>
+            </div>
+            <div style="max-height: 400px; overflow-y: auto;">
+                <table id="admin-data-table">
+                    <thead>
+                        <tr>
+                            <th>Usuario (Correo)</th>
+                            <th>Semana 1</th>
+                            <th>Semana 2</th>
+                            <th>Semana 3</th>
+                            <th>Semana 4</th>
+                            <th>Semana 5</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <button id="chatbot-toggle-button">🤖</button>
+    <div id="chat-container" class="chat-container hidden">
+        <div class="chat-header">Chatbot UDEP</div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot">
+                Hola, soy el Chatbot de becas de la UDEP. ¿En qué puedo ayudarte?
+            </div>
+        </div>
+        <form id="chat-form" class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." autocomplete="off">
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <script>
+        // =======================================================
+        // Lógica de Autenticación y Perfil
+        // =======================================================
+        const userEmail = localStorage.getItem('currentUserEmail');
+        let userRole = localStorage.getItem('userRole');
+
+        // Redireccionar si no hay sesión
+        if (!userEmail) {
+            alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+            window.location.href = 'index.html';
+        }
+
+        // Determinar el rol para mostrar en la interfaz
+        const isAdmin = userRole === 'admin';
+        if (isAdmin) {
+            userRole = 'Administrador';
+        } else if (userRole === 'asesor') {
+            userRole = 'Asesor';
+        } else {
+            userRole = 'Alumno';
+        }
+
+        // Elementos del DOM
+        const profilePic = document.getElementById('profile-pic');
+        const userEmailElement = document.getElementById('user-email');
+        const userRoleElement = document.getElementById('user-role');
+        const adminButton = document.getElementById('admin-button');
+        const publishButton = document.getElementById('publish-button');
+        const publishModal = document.getElementById('publish-modal');
+        const adminModal = document.getElementById('admin-modal');
+        const closeButtons = document.querySelectorAll('.close-button');
+
+        // Actualizar la información del perfil en el encabezado
+        userEmailElement.textContent = userEmail;
+        userRoleElement.textContent = userRole;
+
+        // Mostrar el botón de administración solo si el usuario es un admin
+        if (isAdmin) {
+            adminButton.classList.remove('hidden');
+        }
+
+        // Mostrar el botón de publicar solo para Alumno, Asesor y Admin
+        if (userRole === 'Administrador' || userRole === 'Asesor' || userRole === 'Alumno') {
+            publishButton.classList.remove('hidden');
+        } else {
+            publishButton.classList.add('hidden');
+        }
+
+        // Event Listeners para modales
+        publishButton.addEventListener('click', () => {
+            publishModal.style.display = 'flex';
+            document.getElementById('publish-form').classList.add('hidden');
+            document.getElementById('initial-buttons').classList.remove('hidden');
+            document.getElementById('modal-title').textContent = 'Publicar una Beca';
+            // Configurar la fecha mínima en el input de fecha
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('expiry-date-input').setAttribute('min', today);
+        });
+
+        if (adminButton) {
+            adminButton.addEventListener('click', () => {
+                adminModal.style.display = 'flex';
+                renderAdminTable();
+            });
+        }
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const modalId = event.target.dataset.modal;
+                document.getElementById(modalId).style.display = 'none';
+            });
+        });
+
+        // =======================================================
+        // Lógica de Almacenamiento y Carga de Datos
+        // =======================================================
+
+        let scholarships = JSON.parse(localStorage.getItem('scholarships')) || [
+            { id: '1', name: 'Beca de Excelencia Académica', country: 'Perú', type: 'Nacional', description: 'Beca completa para estudiantes con alto rendimiento. Cubre matrícula, pensión y estipendio mensual.', link: 'https://ejemplo.com/beca1', expiry: '2025-12-23', owner: 'admin@udep.pe' },
+            { id: '2', name: 'Beca Chevening', country: 'Reino Unido', type: 'Internacional', description: 'Becas completas para estudiantes internacionales destacados que deseen realizar estudios de posgrado en el Reino Unido.', link: 'https://ejemplo.com/beca2', expiry: '2025-12-10', owner: 'asesor@udep.pe' },
+            { id: '3', name: 'Programa Fulbright', country: 'Estados Unidos', type: 'Internacional', description: 'Beca completa para estudiantes peruanos que deseen realizar maestrías o doctorados en universidades de EE.UU.', link: 'https://ejemplo.com/beca3', expiry: '2025-12-05', owner: 'alumno@udep.pe' },
+            { id: '4', name: 'Beca 18', country: 'Perú', type: 'Nacional', description: 'Beca integral para peruanos con alto rendimiento académico y escasos recursos económicos para estudios de pregrado.', link: 'https://ejemplo.com/beca4', expiry: '2025-12-25', owner: 'admin@udep.pe' },
+            { id: '5', name: 'Beca Alianza del Pacífico', country: 'México', 'type': 'Internacional', description: 'Beca de movilidad académica para estudiantes de la Alianza del Pacífico.', link: 'https://ejemplo.com/beca5', expiry: '2025-12-02', owner: 'asesor@udep.pe' }
+        ];
+
+        let userClickHistory = JSON.parse(localStorage.getItem('userClickHistory')) || [];
+
+        // Función para limpiar becas expiradas
+        function cleanExpiredScholarships() {
+            const today = new Date();
+            const initialCount = scholarships.length;
+            scholarships = scholarships.filter(post => {
+                const expiryDate = new Date(post.expiry + 'T00:00:00');
+                return expiryDate >= today;
+            });
+            if (scholarships.length !== initialCount) {
+                saveData();
+                renderScholarships();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('scholarships', JSON.stringify(scholarships));
+            localStorage.setItem('userClickHistory', JSON.stringify(userClickHistory));
+        }
+
+        // Estado del chatbot
+        let chatbotState = {
+            recommendedScholarships: [],
+            lastRecommendedIndex: -1
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            cleanExpiredScholarships();
+            renderScholarships();
+            setupModals();
+            setupAdminPanel();
+            setupChatbot();
+        });
+
+        // =======================================================
+        // Lógica de Renderizado y Búsqueda de Becas
+        // =======================================================
+
+        function renderScholarships() {
+            const nationalPostsContainer = document.getElementById('national-scholarships-posts');
+            const internationalPostsContainer = document.getElementById('international-scholarships-posts');
+            nationalPostsContainer.innerHTML = '';
+            internationalPostsContainer.innerHTML = '';
+
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const typeFilter = document.getElementById('type-filter').value;
+            const today = new Date();
+
+            scholarships.forEach(post => {
+                const postCountryLower = post.country.toLowerCase();
+                const postNameLower = post.name.toLowerCase();
+                
+                const isMatch = (postNameLower.includes(searchTerm) || postCountryLower.includes(searchTerm)) &&
+                                (typeFilter === '' || post.type === typeFilter);
+
+                if (!isMatch) {
+                    return;
+                }
+
+                const postElement = document.createElement('div');
+                postElement.className = 'post';
+
+                let warningMessage = '';
+                let warningClass = '';
+                if (post.expiry) {
+                    const expiryDate = new Date(post.expiry + 'T00:00:00');
+                    const diffTime = expiryDate - today;
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    
+                    if (diffDays <= 3 && diffDays >= 0) {
+                        warningMessage = `¡Atención! Se eliminará en ${diffDays} días.`;
+                        warningClass = 'danger';
+                    } else if (diffDays <= 7 && diffDays > 3) {
+                        warningMessage = `Aviso: Se eliminará en ${diffDays} días.`;
+                        warningClass = 'warning';
+                    }
+                }
+                
+                // Lógica de visibilidad de los botones de edición y eliminación
+                const canEditDelete = isAdmin || (post.owner === userEmail);
+                const actionButtons = canEditDelete ? `
+                    <button class="edit-button" data-id="${post.id}">Editar</button>
+                    <button class="delete-button" data-id="${post.id}">Eliminar</button>
+                ` : '';
+
+                postElement.innerHTML = `
+                    <div class="post-meta">
+                        <span><strong>País:</strong> ${post.country}</span>
+                        <span><strong>Tipo:</strong> ${post.type}</span>
+                    </div>
+                    <h4>${post.name}</h4>
+                    <p class="post-description">${post.description}</p>
+                    ${warningMessage ? `<div class="timer ${warningClass}">${warningMessage}</div>` : ''}
+                    <div class="post-actions">
+                        <button class="button contact-button" data-id="${post.id}" data-link="${post.link}">
+                            <span class="material-icons"></span>Ver más
+                        </button>
+                        ${actionButtons}
+                    </div>
+                `;
+
+                if (post.type === 'Nacional') {
+                    nationalPostsContainer.appendChild(postElement);
+                } else {
+                    internationalPostsContainer.appendChild(postElement);
+                }
+            });
+
+            document.querySelectorAll('.edit-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const postId = e.target.dataset.id;
+                    const post = scholarships.find(s => s.id === postId);
+                    if (post) {
+                        document.getElementById('postId').value = post.id;
+                        document.getElementById('postOwnerEmail').value = post.owner;
+                        document.getElementById('country-input').value = post.country;
+                        document.getElementById('name-input').value = post.name;
+                        document.getElementById('description-textarea').value = post.description;
+                        document.getElementById('link-input').value = post.link;
+                        document.getElementById('expiry-date-input').value = post.expiry;
+                        document.getElementById('modal-title').textContent = 'Editar Beca';
+                        document.getElementById('initial-buttons').classList.add('hidden');
+                        document.getElementById('publish-form').classList.remove('hidden');
+                        document.getElementById('publish-form').querySelector('button[type="submit"]').textContent = 'Guardar Cambios';
+                        document.getElementById('publish-modal').style.display = 'flex';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.delete-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const postId = e.target.dataset.id;
+                    if (confirm('¿Estás seguro de que quieres eliminar esta publicación?')) {
+                        scholarships = scholarships.filter(s => s.id !== postId);
+                        saveData();
+                        renderScholarships();
+                        alert('Publicación eliminada.');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.contact-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const link = e.currentTarget.dataset.link;
+                    trackClick(userEmail);
+                    window.open(link, '_blank');
+                });
+            });
+        }
+
+        function trackClick(userEmail) {
+            const now = new Date();
+            const startOfYear = new Date(now.getFullYear(), 0, 1);
+            const weekNumber = Math.ceil(((now - startOfYear) / 86400000 + 1) / 7);
+            const weekIndex = (weekNumber - 1) % 5;
+
+            let user = userClickHistory.find(u => u.email === userEmail);
+            if (!user) {
+                user = { email: userEmail, clicks: [0, 0, 0, 0, 0], total: 0 };
+                userClickHistory.push(user);
+            }
+            user.clicks[weekIndex]++;
+            user.total++;
+
+            saveData();
+        }
+
+        // =======================================================
+        // Lógica de Modales (Publicación y Admin)
+        // =======================================================
+
+        function setupModals() {
+            window.addEventListener('click', (event) => {
+                if (event.target === publishModal) {
+                    publishModal.style.display = 'none';
+                }
+                if (event.target === adminModal) {
+                    adminModal.style.display = 'none';
+                }
+            });
+
+            document.getElementById('national-scholarship-button').addEventListener('click', () => {
+                document.getElementById('initial-buttons').classList.add('hidden');
+                document.getElementById('publish-form').classList.remove('hidden');
+                document.getElementById('modal-title').textContent = 'Publicar Beca Nacional';
+                document.getElementById('country-input').value = 'Perú';
+            });
+
+            document.getElementById('international-scholarship-button').addEventListener('click', () => {
+                document.getElementById('initial-buttons').classList.add('hidden');
+                document.getElementById('publish-form').classList.remove('hidden');
+                document.getElementById('modal-title').textContent = 'Publicar Beca Internacional';
+                document.getElementById('country-input').value = '';
+            });
+
+            document.getElementById('publish-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const postId = document.getElementById('postId').value;
+                const modalTitle = document.getElementById('modal-title').textContent;
+                const type = modalTitle.includes('Nacional') ? 'Nacional' : 'Internacional';
+
+                const newPost = {
+                    id: postId || Date.now().toString(),
+                    name: document.getElementById('name-input').value,
+                    country: document.getElementById('country-input').value,
+                    type: type,
+                    description: document.getElementById('description-textarea').value,
+                    link: document.getElementById('link-input').value,
+                    expiry: document.getElementById('expiry-date-input').value,
+                    owner: document.getElementById('postOwnerEmail').value || userEmail
+                };
+
+                if (postId) {
+                    const index = scholarships.findIndex(s => s.id === postId);
+                    if (index > -1) {
+                        scholarships[index] = newPost;
+                    }
+                } else {
+                    scholarships.push(newPost);
+                }
+
+                saveData();
+                renderScholarships();
+                publishModal.style.display = 'none';
+                document.getElementById('publish-form').reset();
+            });
+        }
+
+        // =======================================================
+        // Lógica del Panel de Administración
+        // =======================================================
+
+        function setupAdminPanel() {
+            const yearFilter = document.getElementById('admin-year-filter');
+            const monthFilter = document.getElementById('admin-month-filter');
+            const currentYear = new Date().getFullYear();
+
+            for (let i = -5; i <= 5; i++) {
+                const year = currentYear + i;
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                if (i === 0) option.selected = true;
+                yearFilter.appendChild(option);
+            }
+
+            const months = ["Todos los meses", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            months.forEach((month, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = month;
+                monthFilter.appendChild(option);
+            });
+
+            document.getElementById('apply-filters-button').addEventListener('click', () => {
+                renderAdminTable();
+            });
+
+            document.getElementById('delete-all-history-button').addEventListener('click', () => {
+                if (confirm('¿Estás seguro de que quieres eliminar todo el historial de clicks? Esta acción es irreversible.')) {
+                    userClickHistory = [];
+                    saveData();
+                    renderAdminTable();
+                    alert('Historial de clicks eliminado correctamente.');
+                }
+            });
+
+            document.getElementById('download-csv-button').addEventListener('click', () => {
+                let csv = 'Usuario (Correo),Semana 1,Semana 2,Semana 3,Semana 4,Semana 5,Total\n';
+                userClickHistory.forEach(user => {
+                    csv += `${user.email},${user.clicks.join(',')},${user.total}\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'historial_clicks_becas.csv';
+                link.click();
+            });
+        }
+
+        function renderAdminTable() {
+            const tableBody = document.getElementById('admin-data-table').querySelector('tbody');
+            tableBody.innerHTML = '';
+
+            userClickHistory.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.email}</td>
+                    <td>${user.clicks[0]}</td>
+                    <td>${user.clicks[1]}</td>
+                    <td>${user.clicks[2]}</td>
+                    <td>${user.clicks[3]}</td>
+                    <td>${user.clicks[4]}</td>
+                    <td>${user.total}</td>
+                    <td>
+                        <button class="delete-user-history-button" data-email="${user.email}">Eliminar Historia</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            document.querySelectorAll('.delete-user-history-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const emailToDelete = e.target.dataset.email;
+                    if (confirm(`¿Estás seguro de que quieres eliminar el historial de ${emailToDelete}?`)) {
+                        userClickHistory = userClickHistory.filter(user => user.email !== emailToDelete);
+                        saveData();
+                        renderAdminTable();
+                        alert('Historial de usuario eliminado.');
+                    }
+                });
+            });
+        }
+
+        // =======================================================
+        // Lógica del Chatbot
+        // =======================================================
+
+        function setupChatbot() {
+            const chatbotToggleBtn = document.getElementById('chatbot-toggle-button');
+            const chatContainer = document.getElementById('chat-container');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+
+            // Función para resetear el chat
+            function resetChat() {
+                chatMessages.innerHTML = `
+                    <div class="message bot">
+                        Hola, soy el Chatbot de becas de la UDEP. ¿En qué puedo ayudarte?
+                    </div>
+                `;
+            }
+
+            // Ocultar y resetear al hacer clic en el botón de toggle
+            chatbotToggleBtn.addEventListener('click', () => {
+                chatContainer.classList.toggle('hidden');
+                if (chatContainer.classList.contains('hidden')) {
+                    resetChat();
+                }
+            });
+
+            chatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userMessage = chatInput.value.trim();
+                if (userMessage === '') return;
+
+                addMessage(userMessage, 'user');
+                chatInput.value = '';
+                processBotResponse(userMessage);
+            });
+
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+                
+                // Convertir saltos de línea en <br>
+                messageDiv.innerHTML = text.replace(/\n/g, '<br>');
+
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            function processBotResponse(userMessage) {
+                userMessage = userMessage.toLowerCase();
+                let botResponse = '';
+                
+                // Si no hay becas publicadas, el bot lo indica
+                if (scholarships.length === 0) {
+                    botResponse = "Por ahora no hay ninguna beca aún publicada.";
+                    addMessage(botResponse, 'bot');
+                    return;
+                }
+                
+                // Buscar beca directamente
+                let foundScholarship = scholarships.find(scholarship => 
+                    userMessage.includes(scholarship.name.toLowerCase()) || 
+                    userMessage.includes(scholarship.country.toLowerCase()) || 
+                    userMessage.includes(scholarship.type.toLowerCase())
+                );
+                
+                if (foundScholarship) {
+                    botResponse = `Claro, aquí tienes los detalles de la beca "${foundScholarship.name}":\nTipo: ${foundScholarship.type}\nPaís: ${foundScholarship.country}\nDescripción: ${foundScholarship.description}\nEnlace: ${foundScholarship.link}`;
+                    // Limpiar recomendaciones si se encontró una beca específica
+                    chatbotState.recommendedScholarships = [];
+                } else if (userMessage.includes('hola') || userMessage.includes('saludos')) {
+                    botResponse = '¡Hola! ¿En qué puedo ayudarte hoy?';
+                    // Limpiar recomendaciones al saludar
+                    chatbotState.recommendedScholarships = [];
+                } else if (userMessage.includes('nacional')) {
+                    const nationalScholarships = scholarships.filter(s => s.type === 'Nacional');
+                    if (nationalScholarships.length > 0) {
+                        const randomScholarship = nationalScholarships[Math.floor(Math.random() * nationalScholarships.length)];
+                        botResponse = `Aquí tienes una beca nacional que podría interesarte: "${randomScholarship.name}"\nDescripción: ${randomScholarship.description}\nEnlace: ${randomScholarship.link}`;
+                    } else {
+                        botResponse = 'Por el momento no hay becas nacionales disponibles.';
+                    }
+                } else if (userMessage.includes('internacional')) {
+                    const internationalScholarships = scholarships.filter(s => s.type === 'Internacional');
+                    if (internationalScholarships.length > 0) {
+                        const randomScholarship = internationalScholarships[Math.floor(Math.random() * internationalScholarships.length)];
+                        botResponse = `Aquí tienes una beca internacional que podría interesarte: "${randomScholarship.name}"\nDescripción: ${randomScholarship.description}\nEnlace: ${randomScholarship.link}`;
+                    } else {
+                        botResponse = 'Por el momento no hay becas internacionales disponibles.';
+                    }
+                } else if (userMessage.includes('otra')) {
+                    // Si el usuario pide otra recomendación
+                    if (chatbotState.recommendedScholarships.length === 0) {
+                        chatbotState.recommendedScholarships = [...scholarships].sort(() => 0.5 - Math.random());
+                    }
+                    if (chatbotState.recommendedScholarships.length > 0) {
+                        const nextRecommendation = chatbotState.recommendedScholarships.shift();
+                        botResponse = `Quizás esta otra beca te interese: "${nextRecommendation.name}"\nDescripción: ${nextRecommendation.description}\nTipo: ${nextRecommendation.type}\nEnlace: ${nextRecommendation.link}`;
+                    } else {
+                        botResponse = 'Gracias por escribir, pero no hay más becas para recomendarte por el momento.';
+                    }
+                } else {
+                    // Si no se encontró una respuesta, ofrecer una recomendación
+                    if (chatbotState.recommendedScholarships.length === 0) {
+                        chatbotState.recommendedScholarships = [...scholarships].sort(() => 0.5 - Math.random());
+                    }
+                    if (chatbotState.recommendedScholarships.length > 0) {
+                        const firstRecommendation = chatbotState.recommendedScholarships.shift();
+                        botResponse = `No estoy seguro de cómo responder a eso. Sin embargo, te recomiendo la beca "${firstRecommendation.name}":\nDescripción: ${firstRecommendation.description}\nTipo: ${firstRecommendation.type}\nEnlace: ${firstRecommendation.link}`;
+                    } else {
+                        botResponse = 'Gracias por escribir, pero no hay más becas para recomendarte por el momento.';
+                    }
+                }
+                
+                setTimeout(() => {
+                    addMessage(botResponse, 'bot');
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>

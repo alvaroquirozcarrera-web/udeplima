@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>redUni2 - Tablero Académico</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+/* Estilos Globales y variables */
+:root {
+--primary: #0f4db3;
+--primary-light: #2a75d2;
+--bg: #e6f0ff;
+--card-bg: #ffffff;
+--radius: 14px;
+--shadow: rgba(0, 0, 0, 0.12);
+--spacing: 20px; /* Nueva variable para el espaciado */
+
+/* --- Nuevas variables de la Barra Superior --- */
+--primary-color: #003366; /* Azul Oscuro UDEP */
+--secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+--accent-color: #ffc107; /* Amarillo para resaltar */
+--success-color: #28a745; /* Verde para acciones positivas */
+--danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+--warning-color: #ffc107; /* Amarillo para advertencias */
+--text-dark: #2c3e50;
+--text-light: #ecf0e1;
+--bg-light: #f4f7f6;
+--bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+--card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+--button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Inter', sans-serif;
+}
+body {
+background: var(--bg);
+color: #0f2a66;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+/* --- Estilos de la Barra Superior --- */
+.header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 1.2rem 2.5rem;
+background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+color: var(--text-light);
+box-shadow: var(--card-shadow);
+border-bottom-left-radius: 15px;
+border-bottom-right-radius: 15px;
+position: sticky;
+top: 0;
+z-index: 50;
+}
+.header-left {
+display: flex;
+align-items: center;
+}
+.profile-pic {
+width: 50px;
+height: 50px;
+border-radius: 50%;
+margin-right: 1.2rem;
+border: 3px solid var(--accent-color);
+object-fit: cover;
+}
+.user-info {
+display: flex;
+flex-direction: column;
+}
+.user-info span:first-child {
+font-weight: 700;
+font-size: 1.1em;
+color: white;
+}
+.user-info span:last-child {
+font-size: 0.85em;
+color: #d0d7e3;
+margin-top: 3px;
+}
+.header-right {
+display: flex;
+gap: 1rem;
+}
+.button {
+padding: 0.8rem 1.8rem;
+border-radius: 30px;
+border: none;
+cursor: pointer;
+font-weight: 600;
+text-decoration: none;
+transition: all 0.3s ease;
+text-align: center;
+box-shadow: var(--button-shadow);
+font-size: 0.95em;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+.button:hover {
+transform: translateY(-3px) scale(1.02);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.admin-button {
+background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+color: white;
+}
+.admin-button:hover {
+background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+}
+.back-button {
+background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+color: white;
+}
+.back-button:hover {
+background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+}
+.logout-button {
+background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+color: white;
+}
+.logout-button:hover {
+background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+}
+.hidden {
+display: none !important;
+}
+
+/* Contenedor Principal */
+.dashboard-container {
+width: 100%;
+margin: 20px auto;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0 var(--spacing); /* Se ajusta el padding para que coincida con el gap */
+}
+.search-bar {
+width: 100%;
+padding: 20px 0;
+display: flex;
+justify-content: center;
+}
+.search-bar input {
+width: 60%;
+max-width: 500px;
+padding: 12px 18px;
+border-radius: 25px;
+border: 1px solid #c3d1f0;
+font-size: 16px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.content {
+width: 100%;
+padding: 20px 0;
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr); /* Se cambia a 3 columnas fijas */
+gap: var(--spacing); /* Espaciado consistente */
+}
+/* Tarjetas de Módulos */
+.card {
+background: var(--card-bg);
+border-radius: var(--radius);
+overflow: hidden;
+box-shadow: 0 6px 18px var(--shadow);
+transition: all 0.3s;
+text-align: center;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+height: 100%;
+}
+.card:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 28px var(--shadow);
+}
+.card-image {
+width: 100%;
+height: 180px; /* ¡Ajuste la altura de la imagen aquí! */
+object-fit: cover; /* Asegura que la imagen no se estire y cubra el espacio */
+border-bottom: 1px solid #f0f0f0;
+}
+.card-content {
+padding: 15px;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+}
+.card-content h4 {
+margin-bottom: 8px;
+font-size: 16px;
+}
+.card-content p {
+font-size: 13px;
+color: #555;
+}
+.card-btn-container {
+padding: 15px;
+padding-top: 0;
+}
+.card-btn {
+background: var(--primary);
+color: #fff;
+border: none;
+padding: 8px 14px;
+border-radius: 8px;
+cursor: pointer;
+font-weight: 600;
+width: 100%;
+text-decoration: none;
+display: inline-block;
+transition: background-color 0.3s ease;
+}
+.card-btn:hover {
+background: var(--primary-light);
+}
+/* Chatbot */
+.chat-avatar {
+position: fixed;
+bottom: 18px;
+right: 18px;
+width: 60px;
+height: 60px;
+border-radius: 50%;
+background: var(--primary);
+display: flex;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-weight: 700;
+cursor: pointer;
+box-shadow: 0 6px 18px var(--shadow);
+z-index: 100;
+transition: transform 0.3s ease;
+}
+.chat-avatar:hover {
+transform: scale(1.1);
+}
+.chat-avatar img {
+width: 40px;
+height: 40px;
+}
+.chat-panel {
+position: fixed;
+bottom: 90px;
+right: 18px;
+width: 360px;
+max-height: 80vh;
+background: #0f2a66;
+border-radius: var(--radius);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+box-shadow: 0 12px 28px var(--shadow);
+z-index: 101;
+display: none;
+}
+.chat-header {
+background: var(--primary-light);
+padding: 12px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+color: #fff;
+}
+.chat-header .title {
+font-weight: 700;
+}
+.chat-header button {
+background: transparent;
+border: none;
+color: #fff;
+font-size: 18px;
+cursor: pointer;
+}
+.chat-body {
+flex: 1;
+padding: 12px;
+overflow-y: auto;
+background: #071d4a;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.msg {
+max-width: 75%;
+padding: 10px 12px;
+border-radius: 12px;
+line-height: 1.3;
+}
+.msg.user {
+align-self: flex-end;
+background: var(--primary-light);
+color: #fff;
+}
+.msg.bot {
+align-self: flex-start;
+background: #123a8d;
+color: #fff;
+}
+.chat-footer {
+display: flex;
+padding: 10px;
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.chat-footer input {
+flex: 1;
+padding: 8px;
+border-radius: 10px;
+border: none;
+}
+.chat-footer button {
+padding: 8px 12px;
+border-radius: 10px;
+border: none;
+background: var(--primary);
+color: #fff;
+cursor: pointer;
+}
+/* Estilos para los botones de los módulos en el chat */
+.chat-module-buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin-top: 10px;
+}
+.chat-module-buttons button {
+background: #1e407d;
+color: #fff;
+border: none;
+padding: 8px 12px;
+border-radius: 8px;
+font-size: 12px;
+cursor: pointer;
+white-space: nowrap;
+}
+.toast {
+position: fixed;
+left: 50%;
+transform: translateX(-50%);
+bottom: 28px;
+background: rgba(15, 77, 179, 0.95);
+color: #fff;
+padding: 10px 16px;
+border-radius: 10px;
+z-index: 999;
+opacity: 0;
+transition: opacity 0.3s;
+}
+.toast.show {
+opacity: 1;
+}
+
+/* Estilos para el panel de administración principal */
+.admin-modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.7);
+display: none;
+justify-content: center;
+align-items: center;
+z-index: 102;
+}
+.admin-modal-content {
+background-color: var(--card-bg);
+padding: 25px;
+border-radius: var(--radius);
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+width: 95%;
+max-width: 800px;
+height: 90%; /* Ajuste para evitar que se estire */
+min-height: 90%;
+display: flex;
+flex-direction: column;
+}
+.admin-modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid #e0e0e0;
+padding-bottom: 15px;
+margin-bottom: 15px;
+}
+.admin-modal-header h3 {
+margin: 0;
+font-size: 1.5rem;
+}
+.close-admin-modal {
+background: transparent;
+border: none;
+font-size: 2rem;
+cursor: pointer;
+line-height: 1;
+color: #6b7280;
+}
+.admin-panel-tabs {
+display: flex;
+gap: 10px;
+margin-bottom: 15px;
+}
+.admin-tab-btn {
+padding: 10px 15px;
+background: #f0f0f0;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-weight: 600;
+color: #555;
+}
+.admin-tab-btn.active {
+background: var(--primary);
+color: #fff;
+}
+.admin-tab-content {
+flex-grow: 1;
+overflow-y: hidden;
+padding-right: 10px;
+display: flex;
+flex-direction: column;
+}
+.report-section {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+.report-controls {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+align-items: flex-end;
+}
+.report-controls label {
+font-size: 0.9rem;
+color: #555;
+display: block;
+margin-bottom: 5px;
+}
+.report-controls select,
+.report-controls input[type="text"] {
+padding: 8px;
+border-radius: 8px;
+border: 1px solid #ccc;
+font-size: 1rem;
+}
+.report-controls button {
+padding: 10px 15px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+font-weight: 600;
+white-space: nowrap;
+}
+#loadDataBtn {
+background: var(--primary);
+color: #fff;
+}
+.export-btn {
+background: #16a34a;
+color: #fff;
+}
+.table-scroll-container {
+flex-grow: 1;
+overflow: auto;
+margin-top: 15px;
+max-height: 500px;
+}
+#reportTableContainer table {
+width: 100%;
+min-width: 600px;
+border-collapse: collapse;
+}
+#reportTableContainer th,
+#reportTableContainer td {
+border: 1px solid #ddd;
+padding: 10px;
+text-align: left;
+font-size: 0.9rem;
+}
+#reportTableContainer th {
+background-color: #f4f4f4;
+font-weight: 600;
+}
+.delete-section h4 {
+margin-bottom: 10px;
+}
+.user-delete-list {
+display: flex;
+flex-direction: column;
+gap: 10px;
+flex-grow: 1;
+overflow-y: auto;
+max-height: 400px;
+}
+.user-delete-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 10px;
+background: #f8f8f8;
+border-radius: 8px;
+}
+.user-delete-item span {
+font-weight: 600;
+}
+.delete-btn {
+background: #dc2626;
+color: #fff;
+padding: 8px 12px;
+border-radius: 8px;
+border: none;
+cursor: pointer;
+}
+.delete-all-section {
+margin-top: 30px;
+padding-top: 20px;
+border-top: 1px solid #e0e0e0;
+}
+.delete-all-section p {
+margin-bottom: 10px;
+}
+.delete-all-section input {
+margin-right: 10px;
+}
+
+/* --- Estilos para el nuevo modal de resumen --- */
+.summary-modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.7);
+display: none;
+justify-content: center;
+align-items: center;
+z-index: 103; /* Mayor que el modal principal */
+}
+.summary-modal-content {
+background-color: var(--card-bg);
+padding: 25px;
+border-radius: var(--radius);
+box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+width: 95%;
+max-width: 900px;
+height: 90%; /* Ajuste para evitar que se estire */
+min-height: 90%;
+display: flex;
+flex-direction: column;
+}
+.summary-modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid #e0e0e0;
+padding-bottom: 15px;
+margin-bottom: 15px;
+}
+.summary-modal-header h3 {
+margin: 0;
+font-size: 1.5rem;
+}
+.close-summary-modal {
+background: transparent;
+border: none;
+font-size: 2rem;
+cursor: pointer;
+line-height: 1;
+color: #6b7280;
+}
+.summary-content {
+flex-grow: 1;
+overflow-y: hidden;
+display: flex;
+flex-direction: column;
+}
+.summary-controls {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 15px;
+}
+.summary-controls select,
+.summary-controls input {
+padding: 8px;
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+.summary-table-container {
+flex-grow: 1;
+overflow-y: auto;
+}
+#summaryTable {
+width: 100%;
+border-collapse: collapse;
+}
+#summaryTable th, #summaryTable td {
+border: 1px solid #ddd;
+padding: 10px;
+text-align: left;
+font-size: 0.9rem;
+white-space: nowrap; /* Evita que el texto se envuelva */
+}
+#summaryTable th {
+background-color: #f4f4f4;
+}
+.summary-delete-section {
+margin-top: 20px;
+padding-top: 15px;
+border-top: 1px solid #e0e0e0;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.summary-delete-section input {
+width: auto;
+}
+.summary-delete-controls {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+/* Estilos del pie de página */
+.footer {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-around;
+gap: 2rem;
+background: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+color: #d0d7e3;
+padding: 4rem 2rem 2rem;
+margin-top: 5rem;
+font-family: 'Poppins', sans-serif;
+box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.2);
+}
+.footer-section {
+flex: 1;
+min-width: 200px;
+}
+.footer-section h4 {
+color: #fff;
+margin-bottom: 1rem;
+font-size: 1.25rem;
+border-bottom: 2px solid #2563eb;
+padding-bottom: 0.5rem;
+}
+.footer-section p, .footer-section a {
+font-size: 0.9em;
+line-height: 1.6;
+color: #b0b8c4;
+text-decoration: none;
+}
+.footer-section a:hover {
+color: #fff;
+text-decoration: underline;
+}
+.footer-section ul {
+list-style: none;
+padding: 0;
+}
+.footer-section ul li {
+margin-bottom: 0.5rem;
+}
+
+.social-links {
+display: flex;
+gap: 1rem;
+margin-top: 1rem;
+}
+.social-links a {
+display: inline-block;
+color: #d0d7e3;
+font-size: 1.5rem;
+}
+
+.copyright {
+width: 100%;
+text-align: center;
+margin-top: 2rem;
+padding-top: 1rem;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+font-size: 0.8em;
+color: #8892b0;
+}
+/* Media Queries */
+@media (max-width: 480px) {
+.chat-panel {
+width: 90%;
+bottom: 80px;
+}
+.search-bar input {
+width: 80%;
+}
+.report-controls, .summary-controls {
+flex-direction: column;
+align-items: stretch;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="header-left">
+<img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+<div class="user-info">
+<span>¡Hola, <span id="user-email"></span>!</span>
+<span><span id="user-role"></span></span>
+</div>
+</div>
+<div class="header-right">
+
+<button class="button admin-button hidden" id="admin-button">
+<i class="material-icons">settings</i>
+Admin
+</button>
+<a href="index.html" class="button logout-button">
+<i class="material-icons">exit_to_app</i>
+Salir
+</a>
+</div>
+</header>
+
+<div class="dashboard-container">
+<div class="search-bar">
+<input id="searchInput" type="search" placeholder="Buscar módulo...">
+</div>
+<div class="content">
+<div class="grid" id="modulesGrid"></div>
+</div>
+</div>
+
+<div class="chat-avatar" id="chatAvatar" title="ChatBot">
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712181.png" alt="Robot"/>
+</div>
+<div class="chat-panel" id="chatPanel">
+<div class="chat-header">
+<div class="title">ChatBot Académico</div>
+<button id="closeChat">✕</button>
+</div>
+<div class="chat-body" id="chatBody"></div>
+<div class="chat-footer">
+<input type="text" id="chatInput" placeholder="Escribe tu pregunta..."/>
+<button id="chatSend">Enviar</button>
+</div>
+</div>
+<div class="toast" id="toast">Mensaje</div>
+
+<div class="admin-modal-overlay" id="adminModalOverlay">
+<div class="admin-modal-content">
+<div class="admin-modal-header">
+<h3>Panel de Administración</h3>
+<button class="close-admin-modal" id="closeAdminModal">&times;</button>
+</div>
+<div class="admin-modal-body">
+<div class="admin-panel-tabs">
+<button id="tabReportes" class="admin-tab-btn active">Reportes</button>
+<button id="tabEliminar" class="admin-tab-btn">Eliminar Historial</button>
+</div>
+<div id="reportesContent" class="admin-tab-content">
+<div class="report-section">
+<h4>Filtro de Registros</h4>
+<div class="report-controls">
+<div style="flex-grow:1;">
+<label for="reportYear">Año:</label>
+<select id="reportYear"></select>
+</div>
+<div style="flex-grow:1;">
+<label for="reportMonth">Mes:</label>
+<select id="reportMonth">
+<option value="">Todos</option>
+<option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option>
+<option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option>
+<option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option>
+<option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+</select>
+</div>
+<button id="loadDataBtn">Cargar Datos</button>
+</div>
+<div class="report-controls">
+<button id="summaryUserBtn">Resumen por Usuario</button>
+<button id="summaryModuleBtn">Resumen por Módulo</button>
+</div>
+</div>
+<div class="table-scroll-container">
+<div id="reportTableContainer"></div>
+</div>
+</div>
+<div id="eliminarContent" class="admin-tab-content" style="display:none;">
+<div class="delete-section">
+<h4>Eliminar por Usuario</h4>
+<div class="user-delete-list" id="userDeleteList"></div>
+</div>
+<div class="delete-all-section">
+<h4>Eliminar Todo el Historial</h4>
+<p>Para confirmar, escribe "ELIMINAR" en el cuadro de abajo.</p>
+<input type="text" id="confirmDeleteAllInput" placeholder="Escribe ELIMINAR">
+<button id="deleteAllBtn" class="delete-btn">Eliminar Todo</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="summary-modal-overlay" id="summaryModalOverlay">
+<div class="summary-modal-content">
+<div class="summary-modal-header">
+<h3 id="summaryTitle"></h3>
+<button class="close-summary-modal" id="closeSummaryModal">&times;</button>
+</div>
+<div class="summary-content">
+<div class="summary-controls">
+<div>
+<label for="summaryYear">Año:</label>
+<select id="summaryYear"></select>
+</div>
+<div>
+<label for="summaryMonth">Mes:</label>
+<select id="summaryMonth">
+<option value="">Todos</option>
+<option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option>
+<option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option>
+<option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option>
+<option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+</select>
+</div>
+<button id="summaryLoadBtn" style="background: var(--primary); color: #fff; padding: 10px 15px; border-radius: 8px; border: none; cursor: pointer;">Cargar</button>
+<button id="summaryExportBtn" class="export-btn" style="display:none;"></button>
+</div>
+<div class="summary-table-container">
+<div id="summaryTableContainer"></div>
+</div>
+<div class="summary-delete-section">
+<h4>Eliminar Historial</h4>
+<div class="summary-delete-controls">
+<input type="text" id="summaryConfirmDeleteInput" placeholder="Escribe ELIMINAR">
+<button id="summaryDeleteBtn" class="delete-btn">Eliminar</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<footer class="footer">
+<div class="footer-section">
+<h4>redUni2</h4>
+<p>
+Plataforma Integral Universitaria dedicada a conectar estudiantes,
+profesionales y organizaciones para fomentar el crecimiento académico
+y personal.
+</p>
+<div class="social-links">
+<a href="https://facebook.com/redUni2" target="_blank" title="Facebook">📘</a>
+<a href="https://twitter.com/redUni2" target="_blank" title="Twitter">🐦</a>
+<a href="https://linkedin.com/company/redUni2" target="_blank" title="LinkedIn">💼</a>
+</div>
+</div>
+
+<div class="footer-section">
+<h4>Navegación</h4>
+<ul>
+<li><a href="reduni2.html">Inicio</a></li>
+<li><a href="actividades-de-fin-de-semana.html">Actividades</a></li>
+<li><a href="oportunidades.html">Oportunidades</a></li>
+<li><a href="proyectos-de-startup.html">Proyectos</a></li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h4>Servicios</h4>
+<ul>
+<li><a href="bolsas-de-practicas.html">Bolsa de Prácticas</a></li>
+<li><a href="solicitudes-de-mentorias.html">Mentorías</a></li>
+<li><a href="bibliotecas-academicas.html">Biblioteca</a></li>
+<li><a href="chatbot-academico.html">Chatbot Académico</a></li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h4>Contacto</h4>
+<p>
+<strong>Correo:</strong> info@reduni2.com<br>
+<strong>Teléfono:</strong> +51 987 654 321<br>
+<strong>Dirección:</strong> Av. La Universidad 123, Piura, Perú
+</p>
+</div>
+
+<div class="copyright">
+© 2025 redUni2 — Todos los derechos reservados.
+</div>
+</footer>
+
+<script>
+// === Datos de usuario desde login ===
+let currentUser = {
+email: localStorage.getItem('currentUserEmail') || 'alumno1@alum.udep.edu.pe',
+role: localStorage.getItem('userRole') || 'alumno' // 'alumno', 'asesor', 'admin'
+};
+
+// --- Array de módulos actualizado con los nuevos enlaces ---
+const modules = [
+{
+slug: 'bienestar-emocional',
+title: 'Bienestar Emocional',
+desc: 'Herramientas y soporte para tu salud mental.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'alumno.html'
+},
+{
+slug: 'bolsas-de-practicas',
+title: 'Bolsas de Prácticas',
+desc: 'Encuentra tu próxima oportunidad profesional.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'bolsas-de-practicas.html'
+},
+{
+slug: 'chatbot-academico',
+title: 'Chatbot Académico',
+desc: 'Resuelve tus dudas académicas al instante.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'chatbot-academico.html'
+},
+{
+slug: 'proyectos-de-startup',
+title: 'Proyectos de Startup',
+desc: 'Ideas y colaboración para emprendedores.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'proyectos-de-startup.html'
+},
+{
+slug: 'oportunidades',
+title: 'Oportunidades',
+desc: 'Descubre becas, concursos y eventos.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'oportunidades.html'
+},
+{
+slug: 'actividades-de-fin-de-semana',
+title: 'Actividades de Fin de Semana',
+desc: 'Planes y eventos para relajarse y socializar.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'actividades-de-fin-de-semana.html'
+},
+{
+slug: 'nuestros-aliados',
+title: 'Nuestros Aliados',
+desc: 'Conoce a nuestras empresas y partners.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'nuestros-aliados.html'
+},
+{
+slug: 'solicitudes-de-mentorias',
+title: 'Solicitudes de Mentorías',
+desc: 'Conéctate con expertos de tu área.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'solicitudes-de-mentorias.html'
+},
+{
+slug: 'bibliotecas-academicas',
+title: 'Bibliotecas Académicas',
+desc: 'Acceso a recursos e investigaciones.',
+image: 'https://picsum.photos/600/400?seed=1',
+link: 'bibliotecas-academicas.html'
+}
+];
+
+// LÓGICA DE REDIRECCIÓN AÑADIDA
+if (currentUser.role === 'asesor') {
+const bienestarModule = modules.find(module => module.slug === 'bienestar-emocional');
+if (bienestarModule) {
+bienestarModule.link = 'asesor.html';
+}
+}
+// FIN DE LA LÓGICA DE REDIRECCIÓN
+
+// --- Lógica para mostrar los módulos ---
+const modulesGrid = document.getElementById('modulesGrid');
+const searchInput = document.getElementById('searchInput');
+
+function renderModules(filter = '') {
+const filteredModules = modules.filter(module =>
+module.title.toLowerCase().includes(filter.toLowerCase())
+);
+modulesGrid.innerHTML = '';
+filteredModules.forEach(module => {
+const card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = `
+<img src="${module.image}" alt="${module.title}" class="card-image">
+<div class="card-content">
+<h4>${module.title}</h4>
+<p>${module.desc}</p>
+</div>
+<div class="card-btn-container">
+<a href="${module.link}" class="card-btn" data-slug="${module.slug}">Acceder</a>
+</div>
+`;
+modulesGrid.appendChild(card);
+});
+}
+renderModules();
+
+searchInput.addEventListener('input', (e) => {
+renderModules(e.target.value);
+});
+
+// === Lógica para el chatbot ===
+const chatAvatar = document.getElementById('chatAvatar');
+const chatPanel = document.getElementById('chatPanel');
+const closeChatBtn = document.getElementById('closeChat');
+const chatInput = document.getElementById('chatInput');
+const chatSendBtn = document.getElementById('chatSend');
+const chatBody = document.getElementById('chatBody');
+const toast = document.getElementById('toast');
+
+chatAvatar.addEventListener('click', () => {
+chatPanel.style.display = 'flex';
+chatAvatar.style.display = 'none';
+});
+closeChatBtn.addEventListener('click', () => {
+chatPanel.style.display = 'none';
+chatAvatar.style.display = 'flex';
+});
+
+function showToast(message, isSuccess = true) {
+toast.textContent = message;
+toast.style.backgroundColor = isSuccess ? 'rgba(15, 77, 179, 0.95)' : '#dc2626';
+toast.classList.add('show');
+setTimeout(() => {
+toast.classList.remove('show');
+}, 3000);
+}
+
+function appendMessage(message, sender) {
+const msgDiv = document.createElement('div');
+msgDiv.className = `msg ${sender}`;
+msgDiv.innerHTML = message;
+chatBody.appendChild(msgDiv);
+chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function processBotResponse(userMessage) {
+const lowerMessage = userMessage.toLowerCase();
+let botResponse;
+
+if (lowerMessage.includes('hola') || lowerMessage.includes('saludo')) {
+botResponse = `¡Hola! Soy el asistente académico. Puedes preguntarme sobre los módulos, horarios, o si necesitas ayuda con alguna función de la plataforma.`;
+} else if (lowerMessage.includes('módulos') || lowerMessage.includes('cursos') || lowerMessage.includes('programas')) {
+const moduleButtons = modules.map(m => `<button class="chat-module-btn" data-slug="${m.slug}">${m.title}</button>`).join('');
+botResponse = `Aquí tienes una lista de los módulos disponibles:<br><div class="chat-module-buttons">${moduleButtons}</div>`;
+} else if (lowerMessage.includes('horario')) {
+botResponse = `Para consultar tu horario, debes ingresar al módulo de 'Horarios Académicos', o ir a la página de 'Mi Perfil' para tener un acceso más directo.`;
+} else if (lowerMessage.includes('acceso a módulos') || lowerMessage.includes('ir a')) {
+botResponse = `Para acceder a un módulo específico, haz clic en el botón "Acceder" en la tarjeta correspondiente en el tablero principal.`;
+} else if (lowerMessage.includes('gracias') || lowerMessage.includes('adiós')) {
+botResponse = `De nada, estoy aquí para ayudarte. ¡Hasta pronto!`;
+} else if (lowerMessage.includes('ayuda')) {
+botResponse = `Claro, ¿en qué puedo ayudarte? Puedes preguntar sobre 'módulos', 'horarios', 'acceso', o cualquier otra consulta sobre la plataforma.`;
+} else {
+botResponse = `Lo siento, no entendí tu pregunta. Por favor, intenta ser más específico o pregunta sobre los temas principales de la plataforma.`;
+}
+
+setTimeout(() => {
+appendMessage(botResponse, 'bot');
+// Agrega el listener para los botones de módulos si se acaban de crear
+if (lowerMessage.includes('módulos') || lowerMessage.includes('cursos') || lowerMessage.includes('programas')) {
+document.querySelectorAll('.chat-module-btn').forEach(button => {
+button.addEventListener('click', (e) => {
+const slug = e.target.getAttribute('data-slug');
+const module = modules.find(m => m.slug === slug);
+if (module) {
+appendMessage(`Buscando información sobre: ${module.title}`, 'user');
+setTimeout(() => {
+appendMessage(`El módulo de ${module.title} se enfoca en ${module.desc}. Puedes acceder a él <a href="${module.link}" target="_blank">haciendo clic aquí</a>.`, 'bot');
+}, 1000);
+}
+});
+});
+}
+}, 500);
+}
+
+// === Lógica para el panel de administración principal ===
+const adminPanelBtn = document.getElementById('btnAdminPanel');
+const adminModalOverlay = document.getElementById('adminModalOverlay');
+const closeAdminModalBtn = document.getElementById('closeAdminModal');
+const tabReportesBtn = document.getElementById('tabReportes');
+const tabEliminarBtn = document.getElementById('tabEliminar');
+const reportesContent = document.getElementById('reportesContent');
+const eliminarContent = document.getElementById('eliminarContent');
+const reportYearSelect = document.getElementById('reportYear');
+const reportMonthSelect = document.getElementById('reportMonth');
+const loadDataBtn = document.getElementById('loadDataBtn');
+const summaryUserBtn = document.getElementById('summaryUserBtn');
+const summaryModuleBtn = document.getElementById('summaryModuleBtn');
+const reportTableContainer = document.getElementById('reportTableContainer');
+const userDeleteList = document.getElementById('userDeleteList');
+const confirmDeleteAllInput = document.getElementById('confirmDeleteAllInput');
+const deleteAllBtn = document.getElementById('deleteAllBtn');
+
+// === Lógica para el nuevo modal de resumen ===
+const summaryModalOverlay = document.getElementById('summaryModalOverlay');
+const closeSummaryModalBtn = document.getElementById('closeSummaryModal');
+const summaryTitle = document.getElementById('summaryTitle');
+const summaryYearSelect = document.getElementById('summaryYear');
+const summaryMonthSelect = document.getElementById('summaryMonth');
+const summaryLoadBtn = document.getElementById('summaryLoadBtn');
+const summaryExportBtn = document.getElementById('summaryExportBtn');
+const summaryTableContainer = document.getElementById('summaryTableContainer');
+const summaryConfirmDeleteInput = document.getElementById('summaryConfirmDeleteInput');
+const summaryDeleteBtn = document.getElementById('summaryDeleteBtn');
+
+// Variables para el estado del resumen
+let currentSummaryType = null;
+let moduleAccessLogs = JSON.parse(localStorage.getItem('moduleAccessLogs') || '[]');
+
+// Lógica de pestañas del panel principal
+tabReportesBtn.addEventListener('click', () => {
+tabReportesBtn.classList.add('active');
+tabEliminarBtn.classList.remove('active');
+reportesContent.style.display = 'flex';
+eliminarContent.style.display = 'none';
+populateYearSelector(reportYearSelect);
+loadData();
+});
+tabEliminarBtn.addEventListener('click', () => {
+tabEliminarBtn.classList.add('active');
+tabReportesBtn.classList.remove('active');
+eliminarContent.style.display = 'flex';
+reportesContent.style.display = 'none';
+renderUserDeleteList();
+});
+
+// Lógica de modales
+adminPanelBtn.addEventListener('click', () => {
+adminModalOverlay.style.display = 'flex';
+tabReportesBtn.click();
+});
+closeAdminModalBtn.addEventListener('click', () => {
+adminModalOverlay.style.display = 'none';
+});
+closeSummaryModalBtn.addEventListener('click', () => {
+summaryModalOverlay.style.display = 'none';
+});
+
+// Lógica para poblar el selector de años (ahora reutilizable)
+function populateYearSelector(selectElement) {
+const currentYear = new Date().getFullYear();
+const startYear = currentYear - 100;
+const endYear = currentYear + 10;
+
+selectElement.innerHTML = `<option value="">Todos</option>`;
+for (let year = endYear; year >= startYear; year--) {
+const option = document.createElement('option');
+option.value = year;
+option.textContent = year;
+selectElement.appendChild(option);
+}
+}
+
+// Lógica de reportes del panel principal (tabla de registros)
+function loadData() {
+const year = reportYearSelect.value;
+const month = reportMonthSelect.value;
+let filteredLogs = moduleAccessLogs;
+
+if (year) {
+filteredLogs = filteredLogs.filter(log => new Date(log.timestamp).getFullYear() == year);
+}
+if (month) {
+filteredLogs = filteredLogs.filter(log => {
+const date = new Date(log.timestamp);
+const logMonth = (date.getMonth() + 1).toString().padStart(2, '0');
+return logMonth === month;
+});
+}
+
+const tableHTML = `
+<h4>Resultados de la búsqueda: ${filteredLogs.length} registros.</h4>
+<div class="table-scroll-container">
+<table>
+<thead>
+<tr>
+<th>Email</th>
+<th>Módulo</th>
+<th>Fecha/Hora</th>
+</tr>
+</thead>
+<tbody>
+${filteredLogs.map(log => `
+<tr>
+<td>${log.email}</td>
+<td>${modules.find(m => m.slug === log.moduleSlug)?.title || log.moduleSlug}</td>
+<td>${new Date(log.timestamp).toLocaleString()}</td>
+</tr>
+`).join('')}
+</tbody>
+</table>
+</div>
+`;
+reportTableContainer.innerHTML = tableHTML;
+}
+loadDataBtn.addEventListener('click', loadData);
+
+
+// Lógica para abrir los modales de resumen
+summaryUserBtn.addEventListener('click', () => {
+openSummaryModal('user');
+});
+summaryModuleBtn.addEventListener('click', () => {
+openSummaryModal('module');
+});
+
+function openSummaryModal(type) {
+currentSummaryType = type;
+summaryTitle.textContent = type === 'user' ? 'Resumen por Usuario' : 'Resumen por Módulo';
+populateYearSelector(summaryYearSelect);
+summaryModalOverlay.style.display = 'flex';
+
+summaryLoadBtn.onclick = () => {
+if (currentSummaryType === 'user') {
+renderUserSummary();
+} else {
+renderModuleSummary();
+}
+};
+
+summaryExportBtn.onclick = () => {
+if (currentSummaryType === 'user') {
+exportUserSummaryData(getSummaryData());
+} else {
+exportModuleSummaryData(getSummaryData());
+}
+};
+
+summaryDeleteBtn.onclick = () => {
+const confirmText = summaryConfirmDeleteInput.value.trim();
+if (confirmText === 'ELIMINAR') {
+deleteSummaryData();
+summaryConfirmDeleteInput.value = ''; // Limpiar input
+} else {
+showToast('Palabra de confirmación incorrecta.', false);
+}
+};
+}
+
+// Funciones de lógica de negocio para los resúmenes
+function getWeekOfMonth(date) {
+const d = new Date(date);
+const day = d.getDate();
+return Math.ceil(day / 7);
+}
+
+function getFilteredLogs(year, month) {
+let filtered = moduleAccessLogs;
+if (year) {
+filtered = filtered.filter(log => new Date(log.timestamp).getFullYear() == year);
+}
+if (month) {
+filtered = filtered.filter(log => new Date(log.timestamp).getMonth() + 1 == parseInt(month));
+}
+return filtered;
+}
+
+function getSummaryData() {
+const year = summaryYearSelect.value;
+const month = summaryMonthSelect.value;
+const filteredLogs = getFilteredLogs(year, month);
+
+if (currentSummaryType === 'user') {
+const summary = {};
+const modulesSlugs = modules.map(m => m.slug);
+filteredLogs.forEach(log => {
+const email = log.email;
+const week = getWeekOfMonth(log.timestamp);
+const moduleSlug = log.moduleSlug;
+if (!summary[email]) {
+summary[email] = { total: 0, weeks: { sem1: 0, sem2: 0, sem3: 0, sem4: 0, sem5: 0 }, modules: {} };
+modulesSlugs.forEach(slug => {
+summary[email].modules[slug] = 0;
+});
+}
+summary[email].total++;
+summary[email].weeks[`sem${week}`] = (summary[email].weeks[`sem${week}`] || 0) + 1;
+summary[email].modules[moduleSlug]++;
+});
+return summary;
+} else { // module
+const summary = {};
+modules.forEach(m => {
+summary[m.title] = { total: 0, weeks: { sem1: 0, sem2: 0, sem3: 0, sem4: 0, sem5: 0 } };
+});
+filteredLogs.forEach(log => {
+const moduleName = modules.find(m => m.slug === log.moduleSlug)?.title || log.moduleSlug;
+const week = getWeekOfMonth(log.timestamp);
+if (summary[moduleName]) {
+summary[moduleName].total++;
+summary[moduleName].weeks[`sem${week}`]++;
+}
+});
+return summary;
+}
+}
+
+function renderUserSummary() {
+const summary = getSummaryData();
+summaryTableContainer.innerHTML = '';
+const table = document.createElement('table');
+table.id = 'summaryTable';
+table.innerHTML = `
+<thead>
+<tr>
+<th>Usuario</th>
+<th>Semana 1</th>
+<th>Semana 2</th>
+<th>Semana 3</th>
+<th>Semana 4</th>
+<th>Semana 5</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody></tbody>
+`;
+const tbody = table.querySelector('tbody');
+for (const email in summary) {
+const data = summary[email];
+if (data.total > 0) {
+const row = tbody.insertRow();
+row.innerHTML = `
+<td>${email}</td>
+<td>${data.weeks.sem1 || 0}</td>
+<td>${data.weeks.sem2 || 0}</td>
+<td>${data.weeks.sem3 || 0}</td>
+<td>${data.weeks.sem4 || 0}</td>
+<td>${data.weeks.sem5 || 0}</td>
+<td>${data.total}</td>
+`;
+}
+}
+summaryTableContainer.appendChild(table);
+summaryExportBtn.style.display = 'block';
+summaryExportBtn.textContent = 'Exportar Resumen Usuario';
+}
+
+function renderModuleSummary() {
+const summary = getSummaryData();
+summaryTableContainer.innerHTML = '';
+const table = document.createElement('table');
+table.id = 'summaryTable';
+table.innerHTML = `
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Semana 1</th>
+<th>Semana 2</th>
+<th>Semana 3</th>
+<th>Semana 4</th>
+<th>Semana 5</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody></tbody>
+`;
+const tbody = table.querySelector('tbody');
+for (const name in summary) {
+const data = summary[name];
+if (data.total > 0) {
+const row = tbody.insertRow();
+row.innerHTML = `
+<td>${name}</td>
+<td>${data.weeks.sem1}</td>
+<td>${data.weeks.sem2}</td>
+<td>${data.weeks.sem3}</td>
+<td>${data.weeks.sem4}</td>
+<td>${data.weeks.sem5}</td>
+<td>${data.total}</td>
+`;
+}
+}
+summaryTableContainer.appendChild(table);
+summaryExportBtn.style.display = 'block';
+summaryExportBtn.textContent = 'Exportar Resumen Módulo';
+}
+
+function deleteSummaryData() {
+const year = summaryYearSelect.value;
+const month = summaryMonthSelect.value;
+
+if (!year && !month) {
+const confirmed = prompt('Estás a punto de eliminar TODO el historial. Escribe "ELIMINAR" para confirmar.');
+if (confirmed === 'ELIMINAR') {
+localStorage.removeItem('moduleAccessLogs');
+moduleAccessLogs = [];
+showToast('Todo el historial ha sido eliminado.', true);
+} else {
+showToast('Confirmación incorrecta.', false);
+}
+} else {
+const logsToDelete = getFilteredLogs(year, month);
+if (logsToDelete.length === 0) {
+showToast('No hay registros para eliminar con los filtros seleccionados.', false);
+return;
+}
+const confirmed = prompt(`Se eliminarán ${logsToDelete.length} registros. Escribe "ELIMINAR" para confirmar.`);
+if (confirmed === 'ELIMINAR') {
+const logsToKeep = moduleAccessLogs.filter(log => !logsToDelete.includes(log));
+localStorage.setItem('moduleAccessLogs', JSON.stringify(logsToKeep));
+moduleAccessLogs = logsToKeep;
+showToast('Registros eliminados correctamente.', true);
+} else {
+showToast('Confirmación incorrecta.', false);
+}
+}
+renderAllLogsTable();
+renderUserDeleteList();
+const type = currentSummaryType;
+if (type === 'user') {
+renderUserSummary();
+} else {
+renderModuleSummary();
+}
+}
+
+function renderUserDeleteList() {
+userDeleteList.innerHTML = '';
+const uniqueUsers = [...new Set(moduleAccessLogs.map(log => log.email))];
+uniqueUsers.forEach(email => {
+const item = document.createElement('div');
+item.className = 'user-delete-item';
+item.innerHTML = `
+<span>${email}</span>
+<button class="delete-btn" data-email="${email}">Eliminar</button>
+`;
+userDeleteList.appendChild(item);
+});
+}
+
+userDeleteList.addEventListener('click', (e) => {
+if (e.target.classList.contains('delete-btn')) {
+const emailToDelete = e.target.getAttribute('data-email');
+moduleAccessLogs = moduleAccessLogs.filter(log => log.email !== emailToDelete);
+localStorage.setItem('moduleAccessLogs', JSON.stringify(moduleAccessLogs));
+showToast(`Historial del usuario ${emailToDelete} eliminado.`, true);
+renderUserDeleteList();
+renderAllLogsTable();
+}
+});
+
+deleteAllBtn.addEventListener('click', () => {
+const confirmText = confirmDeleteAllInput.value.trim();
+if (confirmText === 'ELIMINAR') {
+localStorage.removeItem('moduleAccessLogs');
+moduleAccessLogs = [];
+showToast('Todo el historial ha sido eliminado.', true);
+renderUserDeleteList();
+renderAllLogsTable();
+confirmDeleteAllInput.value = '';
+} else {
+showToast('Palabra de confirmación incorrecta.', false);
+}
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+// Inicializar los selectores de año y cargar datos al inicio
+populateYearSelector(reportYearSelect);
+loadData();
+
+// Lógica para el nuevo encabezado
+const userEmail = localStorage.getItem('currentUserEmail');
+let userRole = localStorage.getItem('userRole');
+const userEmailElement = document.getElementById('user-email');
+const userRoleElement = document.getElementById('user-role');
+const adminButton = document.getElementById('admin-button');
+const logoutButton = document.querySelector('.logout-button');
+
+if (!userEmail) {
+alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+window.location.href = 'index.html';
+} else {
+const isAdminOrAsesor = userRole === 'admin' || userRole === 'asesor';
+if (isAdminOrAsesor) {
+userRole = userRole === 'admin' ? 'Administrador' : 'Asesor';
+adminButton.classList.remove('hidden');
+} else {
+userRole = 'Alumno';
+}
+userEmailElement.textContent = userEmail;
+userRoleElement.textContent = userRole;
+}
+
+if (logoutButton) {
+logoutButton.addEventListener('click', (e) => {
+e.preventDefault();
+localStorage.removeItem('currentUser');
+localStorage.removeItem('userRole');
+localStorage.removeItem('currentUserEmail');
+window.location.href = 'index.html';
+});
+}
+});
+</script>
+
+</body>
+</html>

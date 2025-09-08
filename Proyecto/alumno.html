@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bienestar Emocional — alumno</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+/* --- Estilos de la Barra Superior --- */
+:root {
+    --primary-color: #003366; /* Azul Oscuro UDEP */
+    --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+    --accent-color: #ffc107; /* Amarillo para resaltar */
+    --success-color: #28a745; /* Verde para acciones positivas */
+    --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+    --warning-color: #ffc107; /* Amarillo para advertencias */
+    --text-dark: #2c3e50;
+    --text-light: #ecf0e1;
+    --bg-light: #f4f7f6;
+    --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background: #f6f9ff;
+    color: #10203b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2.5rem;
+    background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+    color: var(--text-light);
+    box-shadow: var(--card-shadow);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+}
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 1.2rem;
+    border: 3px solid var(--accent-color);
+    object-fit: cover;
+}
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+.user-info span:first-child {
+    font-weight: 700;
+    font-size: 1.1em;
+    color: white;
+}
+.user-info span:last-child {
+    font-size: 0.85em;
+    color: #d0d7e3;
+    margin-top: 3px;
+}
+.header-right {
+    display: flex;
+    gap: 1rem;
+}
+.button {
+    padding: 0.8rem 1.8rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: var(--button-shadow);
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.admin-button {
+    background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+    color: white;
+}
+.admin-button:hover {
+    background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+}
+.back-button {
+    background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+    color: white;
+}
+.back-button:hover {
+    background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+}
+.logout-button {
+    background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+    color: white;
+}
+.logout-button:hover {
+    background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+}
+.hidden {
+    display: none !important;
+}
+
+/* Resto de estilos del archivo original */
+:root {
+    --bg:#f6f9ff;
+    --card:#fff;
+    --accent:linear-gradient(135deg,#4facfe,#00f2fe);
+    --accent2:linear-gradient(135deg,#43cea2,#185a9d);
+    --muted:#6b7280;
+    --radius:12px;
+    --shadow:0 8px 24px rgba(16,32,59,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+.container{display:flex;gap:16px;padding:18px;flex:1;align-items:flex-start;}
+.left{flex:1;display:flex;flex-direction:column;gap:12px;}
+.right{width:360px;display:flex;flex-direction:column;gap:12px;}
+.card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);}
+.small{font-size:13px;color:var(--muted);}
+.pubs{display:grid;grid-template-columns:repeat(auto-fit,min-content);gap:12px;}
+.pub-card{width:100%;}
+.pub-card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-top:8px;}
+.as-btn{background:linear-gradient(135deg,#6a11cb,#2575fc);color:#fff;border:none;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;transition:transform .2s, box-shadow .2s;}
+.as-btn.secondary{background:linear-gradient(135deg,#43cea2,#185a9d);}
+.my-convos{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;}
+.conv-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;cursor:pointer;border:1px solid transparent;}
+.conv-item:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(16,32,59,0.06);}
+.chat-window{position:fixed;right:18px;bottom:18px;width:340px;height:520px;background:var(--card);border-radius:18px;box-shadow:0 30px 60px rgba(16,32,59,0.08);display:none;flex-direction:column;overflow:hidden;z-index:9999;}
+.chat-head{padding:12px;background:var(--accent2);color:#fff;display:flex;justify-content:space-between;align-items:center;}
+.chat-body{padding:12px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#f6fbff,#ffffff);}
+.msg{max-width:75%;padding:8px 12px;border-radius:12px;line-height:1.3;}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,#2575fc,#6a11cb);color:#fff;}
+.msg.other{align-self:flex-start;background:#fff;border:1px solid #eef6ff;}
+.chat-footer{display:flex;padding:10px;gap:8px;border-top:1px solid #eef6ff;}
+.input{flex:1;padding:10px;border-radius:10px;border:1px solid #e6eefc;}
+.send-btn{background:linear-gradient(135deg,#2575fc,#6a11cb);color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;transition:transform .2s, box-shadow .2s;}
+.send-btn:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(16,32,59,0.1);}
+.send-btn:active{transform:translateY(0);box-shadow:none;}
+.urgent-box{display:flex;gap:10px;flex-direction:column;padding:12px;border-radius:12px;background:linear-gradient(135deg,#fff6f6,#fff);box-shadow:var(--shadow);}
+.encouraging{font-style:italic;color:#0f4db3;font-weight:700;text-align:center;}
+.modal{position:fixed;inset:0;background:rgba(5,12,30,0.45);display:none;align-items:center;justify-content:center;z-index:11000;}
+.modal-card{background:#fff;border-radius:12px;padding:16px;width:95%;max-width:420px;box-shadow:var(--shadow);}
+.modal-content{display:flex;flex-direction:column;gap:12px;}
+.modal-card h3{margin-bottom:8px;}
+@media(max-width:960px){
+    .container{flex-direction:column;}
+    .right{width:100%;}
+    .chat-window{right:6px;bottom:80px;width:92%;height:64vh;}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+        <div class="user-info">
+            <span>¡Hola, <span id="user-email"></span>!</span>
+            <span><span id="user-role"></span></span>
+        </div>
+    </div>
+    <div class="header-right">
+        <a href="reduni2.html" class="button back-button" id="backBtn">
+            <i class="material-icons">arrow_back</i>
+            Volver
+        </a>
+        <button class="button admin-button hidden" id="admin-button">
+            <i class="material-icons">settings</i>
+            Admin
+        </button>
+        <button class="button logout-button" id="logoutBtn">
+            <i class="material-icons">exit_to_app</i>
+            Salir
+        </button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="left">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><strong>Publicaciones del asesor</strong><div class="small">Se sincronizan desde la vista del asesor</div></div>
+                <div class="small">Máx. 10</div>
+            </div>
+            <div class="pubs" id="publicationsList" style="margin-top:12px;"></div>
+            <div id="noPubs" class="small" style="display:none;margin-top:8px;">Aún no hay publicaciones.</div>
+        </div>
+        <div class="card">
+            <strong>Información útil</strong>
+            <p class="small" style="margin-top:8px;">Si es URGENTE, comunicar a: <a id="urgentEmail" href="mailto:psicologia@universidad.edu">psicologia@universidad.edu</a></p>
+            <div style="margin-top:8px;">
+                <div class="encouraging" id="encouraging">Respira hondo — no estás solo.</div>
+            </div>
+        </div>
+    </div>
+    <aside class="right">
+        <div class="card">
+            <strong>Inicia una conversación</strong>
+            <p class="small">Elige si quieres chatear de forma anónima o con tu correo.</p>
+            <div id="advisorButtons" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+                <button class="as-btn" onclick="startChat('anonimo')">
+                    <div style="font-weight:700;">Chat Anónimo</div>
+                    <div style="font-size:12px;font-weight:400;">El primer asesor disponible te responderá</div>
+                </button>
+                <button class="as-btn secondary" onclick="startChat('normal')">
+                    <div style="font-weight:700;">Chat con mi correo</div>
+                    <div style="font-size:12px;font-weight:400;">El chat se asocia a mi cuenta</div>
+                </button>
+            </div>
+        </div>
+        <div class="card">
+            <strong>Mis conversaciones</strong>
+            <div class="my-convos" id="convoList" style="margin-top:10px;"></div>
+            <div id="noConvos" class="small" style="display:none;margin-top:8px;">No tienes conversaciones aún.</div>
+        </div>
+    </aside>
+</div>
+<div class="chat-window" id="chatWindow" role="dialog" aria-modal="true">
+    <div class="chat-head">
+        <div>
+            <strong id="chatWith">Chat</strong>
+            <div class="small" id="chatPrio"></div>
+        </div>
+        <div>
+            <button id="delChatBtn" style="background:transparent;border:none;font-size:18px;cursor:pointer;margin-right:8px;">🗑️</button>
+            <button id="closeChatBtn" style="background:transparent;border:none;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+    </div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-footer">
+        <input id="messageInput" class="input" placeholder="Escribe tu mensaje..." />
+        <button id="sendBtn" class="send-btn">Enviar</button>
+        <button id="recordBtn" class="as-btn" style="padding:6px 8px;">🎙️</button>
+    </div>
+</div>
+<div class="modal" id="confirmModal"><div class="modal-card">
+    <h3>Eliminar conversación</h3>
+    <p class="small">Escribe <strong>ELIMINAR</strong> para confirmar.</p>
+    <input id="confirmInput" class="input" placeholder="ELIMINAR"/>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+        <button id="cancelConfirm" class="as-btn secondary">Cancelar</button>
+        <button id="confirmDelete" class="as-btn">Confirmar</button>
+    </div>
+</div></div>
+<div id="toast" style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#2575fc;color:#fff;padding:8px 12px;border-radius:10px;opacity:0;transition:opacity .2s;"></div>
+<script>
+/* ---------- inicialización y datos ---------- */
+const currentUser = {
+    email: localStorage.getItem('currentUserEmail') || 'alumno1@demo.com',
+    role: localStorage.getItem('userRole') || 'alumno'
+};
+document.getElementById('user-email').textContent = currentUser.email;
+
+let userRole = localStorage.getItem('userRole');
+const userRoleElement = document.getElementById('user-role');
+const adminButton = document.getElementById('admin-button');
+
+const isAdmin = userRole === 'admin';
+if (isAdmin) {
+    userRole = 'Administrador';
+} else if (userRole === 'asesor') {
+    userRole = 'Asesor';
+} else {
+    userRole = 'alumno';
+}
+userRoleElement.textContent = userRole;
+
+if (isAdmin) {
+    adminButton.classList.remove('hidden');
+}
+
+
+let publications = JSON.parse(localStorage.getItem('alumno_publications') || '[]');
+let chats = JSON.parse(localStorage.getItem('chats') || '[]');
+let allAdvisors = JSON.parse(localStorage.getItem('advisors') || '[]');
+/* ---------- CORRECCIÓN PARA INICIALIZAR DATOS DE PRUEBA SI NO EXISTEN ---------- */
+if (publications.length === 0) {
+    publications = [
+        { title: 'Taller de Manejo del Estrés', content: 'Únete a nuestro taller para aprender técnicas de relajación y control de la ansiedad. ¡Te esperamos!', image: 'https://images.unsplash.com/photo-1544396000-0e19a6b57978', author: 'Asesor A', date: new Date().toISOString() },
+        { title: 'Prueba de Publicación', content: 'Este es un ejemplo de publicación para mostrar que la página funciona correctamente.', image: null, link: 'https://example.com', author: 'Asesor B', date: new Date().toISOString() }
+    ];
+    localStorage.setItem('alumno_publications', JSON.stringify(publications));
+}
+if (chats.length === 0 && currentUser.email) {
+    chats = [{ 
+        id: 'c_1',
+        userEmail: currentUser.email,
+        anonymous: false,
+        priority: 'normal',
+        lastActivity: Date.now(),
+        lastReadAt: 0,
+        messages: [{ from: 'asesor', content: 'Hola, ¿en qué puedo ayudarte?', timestamp: Date.now() }]
+    }];
+    localStorage.setItem('chats', JSON.stringify(chats));
+}
+/* -------------------- FIN DE LA CORRECCIÓN -------------------- */
+/* ---------- helpers ---------- */
+const toastEl = document.getElementById('toast');
+function toast(msg){ toastEl.textContent = msg; toastEl.style.opacity = '1'; setTimeout(()=>toastEl.style.opacity='0',1800); }
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+/* ---------- publicaciones (solo lectura aquí) ---------- */
+const publicationsList = document.getElementById('publicationsList');
+const noPubs = document.getElementById('noPubs');
+function renderPublications(){
+    publications = JSON.parse(localStorage.getItem('alumno_publications') || '[]') || [];
+    publicationsList.innerHTML = '';
+    if(!publications || publications.length===0){ noPubs.style.display='block'; return; }
+    noPubs.style.display='none';
+    const arr = publications.slice().reverse();
+    arr.forEach(p=>{
+        const el = document.createElement('div');
+        el.className='pub-card card';
+        el.innerHTML = `<h4>${escapeHtml(p.title)}</h4><p class="small">${escapeHtml(p.content)}</p>
+            ${p.image? `<img src="${p.image}" alt="${escapeHtml(p.title)}">` : ''}
+            ${p.link? `<div style="margin-top:6px;"><a href="${escapeHtml(p.link)}" target="_blank" class="small">Ver enlace</a></div>` : ''}
+            <div class="small" style="margin-top:8px">Por ${escapeHtml(p.author)} · ${new Date(p.date).toLocaleString()}</div>`;
+        publicationsList.appendChild(el);
+    });
+}
+/* ---------- Iniciar chat ---------- */
+function startChat(type){
+    chats = JSON.parse(localStorage.getItem('chats') || '[]') || [];
+    let chat;
+    if(type === 'anonimo'){
+        chat = chats.find(c => c.userEmail === currentUser.email && c.anonymous);
+        if(!chat){
+            chat = {
+                id: 'c_' + Date.now(),
+                userEmail: currentUser.email,
+                anonymous: true,
+                priority: 'normal',
+                lastActivity: Date.now(),
+                lastReadAt: 0,
+                messages: []
+            };
+            chats.push(chat);
+        }
+    } else { // 'normal'
+        chat = chats.find(c => c.userEmail === currentUser.email && !c.anonymous);
+        if(!chat){
+            chat = {
+                id: 'c_' + Date.now(),
+                userEmail: currentUser.email,
+                anonymous: false,
+                priority: 'normal',
+                lastActivity: Date.now(),
+                lastReadAt: 0,
+                messages: []
+            };
+            chats.push(chat);
+        }
+    }
+    localStorage.setItem('chats', JSON.stringify(chats));
+    openChat(chat.id);
+    renderConversations();
+    toast(`Iniciando chat de forma ${type === 'anonimo' ? 'anónima' : 'normal'}`);
+}
+/* ---------- Mis conversaciones ---------- */
+const convoList = document.getElementById('convoList');
+const noConvos = document.getElementById('noConvos');
+function relevantConversations(){
+    return (chats || []).filter(c => c.userEmail === currentUser.email);
+}
+function renderConversations(){
+    chats = JSON.parse(localStorage.getItem('chats') || '[]') || [];
+    const list = relevantConversations();
+    convoList.innerHTML = '';
+    if(!list || list.length===0){ noConvos.style.display='block'; return; }
+    noConvos.style.display='none';
+    list.sort((a,b)=>b.lastActivity - a.lastActivity);
+    list.forEach(c=>{
+        const unread = c.messages.filter(m=>m.from==='asesor' && m.timestamp > (c.lastReadAt||0)).length;
+        const node = document.createElement('div'); node.className='conv-item card';
+        const displayType = c.anonymous ? 'Conversación Anónima' : 'Conversación con mi correo';
+        node.innerHTML = `
+            <div style="display:flex;gap:10px;align-items:center;">
+                <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#9b5de5,#f15bb5);display:grid;place-items:center;color:#fff;font-weight:700;">
+                    ${c.anonymous? 'AN' : (currentUser.email[0] ? currentUser.email[0].toUpperCase() : 'U')}
+                </div>
+                <div>
+                    <div style="font-weight:700">${escapeHtml(displayType)}</div>
+                    <div class="small">${c.messages && c.messages.length ? escapeHtml(c.messages[c.messages.length-1].content.slice(0,60)) : ''}</div>
+                </div>
+            </div>
+            <div style="text-align:right;">
+                <div class="small">${(c.priority||'NORMAL').toUpperCase()}</div>
+                <div style="margin-top:6px;"><span style="background:#2575fc;color:#fff;padding:6px 8px;border-radius:999px;font-weight:700;">${unread}</span></div>
+            </div>`;
+        node.onclick = ()=> openChat(c.id);
+        convoList.appendChild(node);
+    });
+}
+/* ---------- abrir / crear chat ---------- */
+let currentChatId = null;
+const chatWindow = document.getElementById('chatWindow');
+const chatBody = document.getElementById('chatBody');
+const chatWith = document.getElementById('chatWith');
+const chatPrio = document.getElementById('chatPrio');
+const messageInput = document.getElementById('messageInput');
+const sendBtn = document.getElementById('sendBtn');
+function openChat(id){
+    chats = JSON.parse(localStorage.getItem('chats')||'[]') || [];
+    const chat = chats.find(c=>c.id===id);
+    if(!chat){ toast('Chat no encontrado'); return; }
+    currentChatId = id;
+    chat.lastReadAt = Date.now();
+    chat.lastActivity = Date.now();
+    localStorage.setItem('chats', JSON.stringify(chats));
+    chatWith.textContent = chat.anonymous ? 'Conversación Anónima' : `Chat con mi correo`;
+    chatPrio.textContent = (chat.priority||'NORMAL').toUpperCase();
+    renderChatMessages(chat);
+    chatWindow.style.display = 'flex';
+    renderConversations();
+}
+/* renderizar mensajes del chat */
+function renderChatMessages(chat){
+    chatBody.innerHTML = '';
+    (chat.messages || []).forEach(m=>{
+        const div = document.createElement('div');
+        div.className = 'msg ' + (m.from === 'alumno' ? 'me' : 'other');
+        if(m.audio){
+            div.innerHTML = `<audio controls src="${m.audio}"></audio>`;
+        } else {
+            div.innerHTML = escapeHtml(m.content);
+        }
+        const meta = document.createElement('div'); meta.className='small'; meta.style.marginTop='6px';
+        meta.textContent = new Date(m.timestamp).toLocaleTimeString();
+        div.appendChild(meta);
+        chatBody.appendChild(div);
+    });
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+/* enviar mensaje (alumno) */
+sendBtn.onclick = ()=>{
+    const text = messageInput.value.trim();
+    if(!text || !currentChatId){ return; }
+    
+    chats = JSON.parse(localStorage.getItem('chats')||'[]') || [];
+    const chat = chats.find(c=>c.id===currentChatId);
+    if(!chat) {
+        toast('Error: Conversación no encontrada.');
+        return;
+    }
+    const msg = { from:'alumno', content: text, timestamp: Date.now(), anonymous: chat.anonymous, userEmail: chat.userEmail };
+    chat.messages.push(msg);
+    chat.lastActivity = Date.now();
+    localStorage.setItem('chats', JSON.stringify(chats));
+    renderChatMessages(chat);
+    messageInput.value = '';
+    toast('Mensaje enviado');
+    renderConversations();
+};
+messageInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+        sendBtn.click();
+    }
+});
+/* grabar audio (simulado con MediaRecorder -> base64) */
+let mediaRecorder=null, audioChunks=[];
+const recordBtn = document.getElementById('recordBtn');
+let recording=false;
+recordBtn.onclick = async ()=>{
+    if(!currentChatId){ toast('Abre un chat para grabar un mensaje de voz.'); return; }
+    if(recording){
+        mediaRecorder.stop();
+        recording = false;
+        recordBtn.textContent='🎙️';
+        return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ alert('La grabación de audio no está soportada en tu navegador.'); return; }
+    try{
+        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = async ()=>{
+            const blob = new Blob(audioChunks,{type:'audio/webm'});
+            const b64 = await blobToBase64(blob);
+            if(!currentChatId){ toast('Abre un chat antes'); return; }
+            chats = JSON.parse(localStorage.getItem('chats')||'[]') || [];
+            const chat = chats.find(c=>c.id===currentChatId);
+            chat.messages.push({from:'alumno',content:'[Audio enviado]',timestamp:Date.now(),audio:b64,anonymous:chat.anonymous});
+            chat.lastActivity = Date.now();
+            localStorage.setItem('chats', JSON.stringify(chats));
+            renderChatMessages(chat);
+            toast('Audio enviado');
+            renderConversations();
+        };
+        mediaRecorder.start();
+        recording=true; recordBtn.textContent='⏺ Detener';
+        toast('Grabando...');
+    } catch(e){ console.error(e); alert('Error: No se pudo acceder al micrófono.'); }
+};
+function blobToBase64(blob){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(blob); }); }
+/* eliminar conversación (modal confirm) */
+const confirmModal = document.getElementById('confirmModal');
+const confirmInput = document.getElementById('confirmInput');
+document.getElementById('delChatBtn').onclick = ()=>{
+    if(!currentChatId) return toast('No hay chat abierto');
+    confirmInput.value=''; confirmModal.style.display='flex';
+};
+document.getElementById('cancelConfirm').onclick = ()=> confirmModal.style.display='none';
+document.getElementById('confirmDelete').onclick = ()=>{
+    if(confirmInput.value.trim().toUpperCase() !== 'ELIMINAR'){ alert('Escribe ELIMINAR para confirmar'); return; }
+    chats = (JSON.parse(localStorage.getItem('chats')||'[]')||[]).filter(c=>c.id !== currentChatId);
+    localStorage.setItem('chats', JSON.stringify(chats));
+    confirmModal.style.display='none';
+    chatWindow.style.display='none'; currentChatId=null;
+    renderConversations();
+    toast('Conversación eliminada');
+};
+/* cerrar chat */
+document.getElementById('closeChatBtn').onclick = ()=>{ chatWindow.style.display='none'; currentChatId=null; };
+/* ---------- util y init ---------- */
+function renderAll(){ renderPublications(); renderConversations(); }
+renderAll();
+/* escuchar storage para sincronizar en vivo si abres ambas ventanas en la misma máquina */
+window.addEventListener('storage', e=>{
+    if(e.key === 'alumno_publications') renderPublications();
+    if(e.key === 'chats'){ chats = JSON.parse(localStorage.getItem('chats')||'[]'); renderConversations(); if(currentChatId){ const c=chats.find(x=>x.id===currentChatId); if(c) renderChatMessages(c); } }
+    if(e.key === 'advisors'){ allAdvisors = JSON.parse(localStorage.getItem('advisors')||'[]'); }
+});
+/* back & logout */
+document.getElementById('backBtn').onclick = ()=> { try{ if(history.length>1) history.back(); else location.href='reduni2.html'; }catch(e){ location.href='reduni2.html'; } };
+document.getElementById('logoutBtn').onclick = ()=>{ localStorage.removeItem('currentUserEmail'); localStorage.removeItem('userRole'); toast('Cerrando sesión...'); setTimeout(()=>location.href='index.html',600); };
+/* encouraging phrases rotate */
+const encourages = ['Respira hondo — no estás solo.','Pequeños pasos, grandes avances.','Pide ayuda cuando la necesites.','Tu bienestar importa.'];
+let encIdx=0;
+setInterval(()=>{ document.getElementById('encouraging').textContent = encourages[encIdx%encourages.length]; encIdx++; }, 4000);
+/* ensure local keys exist */
+localStorage.setItem('alumno_publications', JSON.stringify(publications));
+localStorage.setItem('chats', JSON.stringify(chats));
+localStorage.setItem('advisors', JSON.stringify(allAdvisors));
+</script>
+</body>
+</html>

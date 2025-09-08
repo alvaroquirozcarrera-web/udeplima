@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividades de Fin de Semana UDEP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Variables CSS para una gestión de colores más sencilla */
+        :root {
+            --primary-color: #003366; /* Azul Oscuro UDEP */
+            --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+            --accent-color: #ffc107; /* Amarillo para resaltar */
+            --success-color: #28a745; /* Verde para acciones positivas */
+            --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+            --warning-color: #ffc107; /* Amarillo para advertencias */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0e1;
+            --bg-light: #f4f7f6;
+            --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background: var(--bg-dark-gradient);
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info span:first-child {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.85em;
+            color: #d0d7e3;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: var(--button-shadow);
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-button {
+            background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .admin-button:hover {
+            background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+            color: white;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+        }
+
+        .publish-main-button {
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #4a66db 100%);
+            color: white;
+            font-size: 1.2em;
+            padding: 1.2rem 3rem;
+            margin-top: 2rem;
+            border-radius: 40px;
+        }
+
+        .main-content {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 3rem;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            flex-grow: 1;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .main-description {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 900px;
+            margin: 0.5rem auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-container input, .search-container select {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1.05em;
+            width: 280px;
+            max-width: 100%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-container input:focus, .search-container select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(93, 120, 255, 0.2);
+        }
+
+        .posts-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .column {
+            background-color: var(--bg-light);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            width: 100%;
+        }
+
+        .column h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .posts-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .post {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            text-align: left;
+            border: 1px solid #f0f0f0;
+            width: 300px;
+        }
+
+        .post:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95em;
+            color: #777;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 0.8rem;
+        }
+
+        .post-meta strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .post h4 {
+            margin: 0 0 0.8rem;
+            color: var(--primary-color);
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .post-description {
+            font-size: 1.05em;
+            margin-bottom: 1.5rem;
+            color: #444;
+            word-wrap: break-word;
+        }
+
+        .contact-button {
+            background: linear-gradient(45deg, var(--success-color) 0%, #218838 100%);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .contact-button:hover {
+            background: linear-gradient(45deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        .contact-button img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .post-actions {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 0.7rem;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .edit-button, .delete-button {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .edit-button {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .edit-button:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+        .delete-button {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .delete-button:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .timer {
+            font-size: 0.9em;
+            margin-top: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            padding: 0.6rem;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .timer.warning {
+            color: #856404;
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+        .timer.danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Estilos de Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            animation: fadeInBg 0.3s ease-out;
+        }
+
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content, .admin-modal-content {
+            background-color: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-width: 90%;
+            width: 400px; /* Tamaño más pequeño */
+            text-align: center;
+            animation: fadeInModal 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            margin: 2rem 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.8rem;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-button {
+            padding: 1.2rem 2.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--secondary-color);
+            background-color: #eef2ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--secondary-color);
+            font-size: 1.1em;
+        }
+
+        .modal-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(93, 120, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        #publish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: left;
+        }
+
+        #publish-form label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        #publish-form input, #publish-form textarea, #publish-form select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid #ccd6e4;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #f9fbfe;
+        }
+
+        #publish-form input:focus, #publish-form textarea:focus, #publish-form select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(93, 120, 255, 0.2);
+            background-color: white;
+        }
+
+        #publish-form button[type="submit"] {
+            margin-top: 1.5rem;
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #4a66db 100%);
+            color: white;
+            font-size: 1.1em;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(93, 120, 255, 0.3);
+        }
+
+        #publish-form button[type="submit"]:hover {
+            background: linear-gradient(45deg, #4a66db 0%, #3a52c1 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+        }
+
+        .close-button:hover {
+            color: var(--danger-color);
+            transform: rotate(90deg);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
+            .search-container input, .search-container select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 1rem;
+                border-radius: 0;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .main-content {
+                margin: 1.5rem auto;
+                padding: 2rem 1.5rem;
+                border-radius: 10px;
+            }
+            .main-title {
+                font-size: 2.2em;
+            }
+            .main-description {
+                font-size: 1em;
+            }
+            .publish-main-button {
+                font-size: 1em;
+                padding: 0.9rem 2rem;
+            }
+            .post {
+                padding: 1.2rem;
+            }
+            .modal-content, .admin-modal-content {
+                width: 95%;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+            .modal-button {
+                padding: 0.9rem 1.5rem;
+                font-size: 1em;
+            }
+            .close-button {
+                top: 10px;
+                right: 15px;
+                font-size: 2em;
+            }
+        }
+
+        .footer {
+            background: linear-gradient(90deg, #0a1128 0%, #153b66 100%);
+            color: #d0d7e3;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            font-size: 0.9em;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        /* 🤖 Estilos del Chatbot 🤖 */
+        #chatbot-toggle-button {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(45deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            font-size: 2.5em;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #chatbot-toggle-button:hover {
+            background: linear-gradient(45deg, #0056b3 0%, #003f80 100%);
+            transform: translateY(-3px) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+        }
+
+        .chat-container {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            width: 350px; /* Aumentado para mejor visualización */
+            height: 450px; /* Aumentado para mejor visualización */
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            z-index: 1001;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            animation: slideInUp 0.4s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+            position: relative;
+        }
+
+        .chat-close-button {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: white;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .chat-close-button:hover {
+            color: var(--danger-color);
+            transform: translateY(-50%) rotate(90deg);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #fefefe;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 1rem;
+            background-color: #f5f7fa;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input-container input {
+            flex-grow: 1;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            border: 1px solid #dcdcdc;
+            outline: none;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input-container input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(93, 120, 255, 0.2);
+        }
+
+        .chat-input-container button {
+            background: linear-gradient(45deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.3rem;
+            border-radius: 25px;
+            margin-left: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input-container button:hover {
+            background: linear-gradient(45deg, #0056b3 0%, #003f80 100%);
+            transform: translateY(-1px);
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            font-size: 0.95em;
+            line-height: 1.4;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            word-wrap: break-word; /* Asegura que el texto largo se ajuste */
+            overflow-wrap: break-word; /* Compatibilidad con más navegadores */
+            word-break: break-all; /* Rompe palabras largas */
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: #e3f2fd;
+            color: #212121;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background-color: #e8f5e9;
+            color: #212121;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* Estilos para el panel de administración */
+        .admin-modal-content {
+            max-width: 1000px;
+            width: 95%;
+            text-align: left;
+        }
+
+        .admin-modal-content h2 {
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .admin-modal-content .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .admin-modal-content .filter-container select, .admin-modal-content .filter-container button {
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+            font-size: 0.95em;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-modal-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .admin-modal-content th, .admin-modal-content td {
+            text-align: left;
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-modal-content th {
+            background-color: #f4f7f6;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .admin-modal-content tr:hover {
+            background-color: #f9fbfd;
+        }
+
+        .admin-modal-content .post-actions {
+            justify-content: flex-start;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+            <div class="user-info">
+                <span>¡Hola, <span id="user-email"></span>!</span>
+                <span><span id="user-role"></span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="reduni2.html" class="button back-button">
+                <i class="material-icons">arrow_back</i>
+                Volver
+            </a>
+            <button class="button admin-button hidden" id="admin-button">
+                <i class="material-icons">settings</i>
+                Admin
+            </button>
+            <a href="index.html" class="button logout-button">
+                <i class="material-icons">exit_to_app</i>
+                Salir
+            </a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <h1 class="main-title">Actividades de Fin de Semana</h1>
+        <p class="main-description">
+            Aquí encontrarás una selección de actividades recreativas y de esparcimiento, pensadas para que disfrutes tu tiempo libre. Explora y descubre los eventos que mejor se adapten a ti.
+        </p>
+
+        <button class="button publish-main-button" id="publish-button">
+            <i class="material-icons">add_circle_outline</i>
+            Publicar nueva Actividad
+        </button>
+
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Buscar por título...">
+        </div>
+
+        <div class="posts-container">
+            <div class="column">
+                <h2>Actividades Planeadas</h2>
+                <div class="posts-list" id="available-posts">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Plataforma de Actividades UDEP. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="publish-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="publish-modal">&times;</span>
+            <h2>Publicar Nueva Actividad</h2>
+            <form id="publish-form">
+                <input type="hidden" id="edit-post-id">
+                <div class="form-group">
+                    <label for="post-title">Título de la Actividad:</label>
+                    <input type="text" id="post-title" name="post-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="post-description">Descripción:</label>
+                    <textarea id="post-description" name="post-description" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="post-type">Tipo:</label>
+                    <input type="text" id="post-type" name="post-type" placeholder="Ejemplo: Salida a cine" required>
+                </div>
+                <div class="form-group">
+                    <label for="post-meeting-date">Fecha de Reunión:</label>
+                    <input type="date" id="post-meeting-date" name="post-meeting-date">
+                </div>
+                <div class="form-group">
+                    <label for="post-meeting-time">Hora de Reunión:</label>
+                    <input type="time" id="post-meeting-time" name="post-meeting-time">
+                </div>
+                <div class="form-group">
+                    <label for="post-phone">Número de Teléfono:</label>
+                    <input type="tel" id="post-phone" name="post-phone" required>
+                </div>
+                <button type="submit" id="submit-button">Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="admin-modal-content">
+            <span class="close-button" data-modal="admin-modal">&times;</span>
+            <h2>Panel de Administración de Actividades</h2>
+            <div class="filter-container">
+                <select id="admin-month-filter">
+                    <option value="">Filtrar por Mes</option>
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+                <select id="admin-year-filter">
+                    <option value="">Filtrar por Año</option>
+                </select>
+                <button id="admin-apply-filters" class="button back-button">Aplicar Filtros</button>
+                <button id="admin-clear-history" class="button logout-button">Eliminar Historial Completo</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Correo</th>
+                        <th>Semana 1</th>
+                        <th>Semana 2</th>
+                        <th>Semana 3</th>
+                        <th>Semana 4</th>
+                        <th>Semana 5</th>
+                        <th>Total del Mes</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <button id="chatbot-toggle-button">🤖</button>
+
+    <div class="chat-container hidden" id="chatbot-container">
+        <div class="chat-header">
+            Chat de Actividades
+            <span class="chat-close-button">&times;</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot">
+                ¡Hola! Soy el asistente de la Plataforma de Actividades. Puedes preguntarme sobre los tipos de actividades disponibles o pedirme que te recomiende una.
+            </div>
+        </div>
+        <form id="chat-form" class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Escribe un mensaje..." autocomplete="off">
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <script>
+        // Lógica de JavaScript
+        const userEmail = localStorage.getItem('currentUserEmail');
+        const userRole = localStorage.getItem('userRole');
+
+        // Redireccionar si no hay sesión
+        if (!userEmail) {
+            alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+            window.location.href = 'index.html';
+        }
+
+        // Determinar el rol para mostrar en la interfaz
+        let userRoleText;
+        const isAdmin = userRole === 'admin';
+        if (isAdmin) {
+            userRoleText = 'Administrador';
+        } else if (userRole === 'asesor') {
+            userRoleText = 'Asesor';
+        } else {
+            userRoleText = 'Alumno';
+        }
+
+        // Elementos del DOM
+        const profilePic = document.getElementById('profile-pic');
+        const userEmailElement = document.getElementById('user-email');
+        const userRoleElement = document.getElementById('user-role');
+        const adminButton = document.getElementById('admin-button');
+        const publishButton = document.getElementById('publish-button');
+        const publishModal = document.getElementById('publish-modal');
+        const adminModal = document.getElementById('admin-modal');
+        const closeButtons = document.querySelectorAll('.close-button');
+        const availablePostsContainer = document.getElementById('available-posts');
+        const adminTableBody = document.getElementById('admin-table-body');
+        const adminMonthFilter = document.getElementById('admin-month-filter');
+        const adminYearFilter = document.getElementById('admin-year-filter');
+        const adminApplyFiltersBtn = document.getElementById('admin-apply-filters');
+        const adminClearHistoryBtn = document.getElementById('admin-clear-history');
+
+        // Lógica del Chatbot
+        const chatbotToggleButton = document.getElementById('chatbot-toggle-button');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatCloseButton = chatbotContainer.querySelector('.chat-close-button');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        let recommendedPosts = [];
+
+        // Actualizar la información del perfil en el encabezado
+        userEmailElement.textContent = userEmail;
+        userRoleElement.textContent = userRoleText;
+
+        // Mostrar el botón de administración solo si el usuario es un admin
+        if (isAdmin) {
+            adminButton.classList.remove('hidden');
+        }
+
+        // Mostrar el botón de "Publicar una Solicitud" para todos los roles
+        publishButton.classList.remove('hidden');
+
+        // Event Listeners para modales
+        publishButton.addEventListener('click', () => {
+            publishModal.style.display = 'flex';
+        });
+
+        if (adminButton) {
+            adminButton.addEventListener('click', () => {
+                adminModal.style.display = 'flex';
+                populateAdminYears();
+                renderAdminTable();
+            });
+        }
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const modalId = event.target.dataset.modal;
+                document.getElementById(modalId).style.display = 'none';
+            });
+        });
+
+        // Lógica de Publicaciones (CRUD)
+        let allPosts = JSON.parse(localStorage.getItem('posts')) || [];
+        let clickHistory = JSON.parse(localStorage.getItem('clickHistory')) || {};
+
+        const savePosts = () => {
+            localStorage.setItem('posts', JSON.stringify(allPosts));
+        };
+
+        const saveClicks = () => {
+            localStorage.setItem('clickHistory', JSON.stringify(clickHistory));
+        };
+
+        const getWeekNumber = (d) => {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+            return weekNo;
+        };
+
+        const trackContactClick = (email) => {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth() + 1; // getMonth() es de 0-11
+            const week = getWeekNumber(now);
+
+            if (!clickHistory[email]) {
+                clickHistory[email] = {};
+            }
+            if (!clickHistory[email][year]) {
+                clickHistory[email][year] = {};
+            }
+            if (!clickHistory[email][year][month]) {
+                clickHistory[email][year][month] = {
+                    weeks: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+                    total: 0
+                };
+            }
+
+            // Asignar el click a la semana correcta
+            let weekOfMonth = 0;
+            const firstDayOfMonth = new Date(year, month - 1, 1);
+            const firstWeekOfMonth = getWeekNumber(firstDayOfMonth);
+            weekOfMonth = week - firstWeekOfMonth + 1;
+
+            if (weekOfMonth >= 1 && weekOfMonth <= 5) {
+                clickHistory[email][year][month].weeks[weekOfMonth]++;
+                clickHistory[email][year][month].total++;
+            }
+
+            saveClicks();
+            renderAdminTable(); // Actualizar la tabla del admin en tiempo real
+        };
+
+        const renderPosts = () => {
+            availablePostsContainer.innerHTML = '';
+            // Solo muestra los posts que no han expirado
+            const currentPosts = allPosts.filter(post => new Date(post.meetingDate) >= new Date());
+            currentPosts.forEach(post => {
+                const isOwner = post.publisherEmail === userEmail;
+                const showActions = isAdmin || isOwner;
+
+                const postElement = document.createElement('div');
+                postElement.classList.add('post');
+                postElement.dataset.id = post.id;
+                postElement.innerHTML = `
+                    <div class="post-meta">
+                        <span>Publicado por: <strong>${post.publisherEmail}</strong></span>
+                        <span>${post.publishDate}</span>
+                    </div>
+                    <h4>${post.title}</h4>
+                    <p class="post-description">${post.description}</p>
+                    <p><strong>Tipo:</strong> ${post.type}</p>
+                    <p><strong>Fecha:</strong> ${post.meetingDate}</p>
+                    <p><strong>Hora:</strong> ${post.meetingTime}</p>
+                    <a href="https://wa.me/${post.phone}" target="_blank" class="button contact-button" data-email="${post.publisherEmail}">
+                        <img src="https://static.vecteezy.com/system/resources/previews/014/414/681/original/whatsapp-square-logo-on-transparent-background-free-vector.jpg" alt="WhatsApp" class="icon"> Contactar
+                    </a>
+                    ${showActions ? `
+                        <div class="post-actions">
+                            <button class="edit-button" onclick="editPost('${post.id}')">Editar</button>
+                            <button class="delete-button" onclick="deletePost('${post.id}')">Eliminar</button>
+                        </div>
+                    ` : ''}
+                `;
+                availablePostsContainer.appendChild(postElement);
+            });
+            // Añadir event listener para el seguimiento de clics
+            document.querySelectorAll('.contact-button').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const postPublisherEmail = event.currentTarget.dataset.email;
+                    trackContactClick(postPublisherEmail);
+                });
+            });
+        };
+
+        const publishPost = (e) => {
+            e.preventDefault();
+            const title = document.getElementById('post-title').value;
+            const description = document.getElementById('post-description').value;
+            const type = document.getElementById('post-type').value;
+            const meetingDate = document.getElementById('post-meeting-date').value;
+            const meetingTime = document.getElementById('post-meeting-time').value;
+            const phone = document.getElementById('post-phone').value;
+            const editPostId = document.getElementById('edit-post-id').value;
+
+            if (editPostId) {
+                // Editar publicación
+                const postIndex = allPosts.findIndex(p => p.id === editPostId);
+                if (postIndex !== -1) {
+                    allPosts[postIndex] = {
+                        ...allPosts[postIndex],
+                        title,
+                        description,
+                        type,
+                        meetingDate,
+                        meetingTime,
+                        phone
+                    };
+                }
+            } else {
+                // Nueva publicación
+                const newPost = {
+                    id: Date.now().toString(),
+                    title,
+                    description,
+                    type,
+                    meetingDate,
+                    meetingTime,
+                    phone,
+                    publisherEmail: userEmail,
+                    publishDate: new Date().toLocaleDateString()
+                };
+                allPosts.unshift(newPost); // Agregar al inicio para que se vea primero
+            }
+            savePosts();
+            renderPosts();
+            publishModal.style.display = 'none';
+            document.getElementById('publish-form').reset();
+            document.getElementById('edit-post-id').value = '';
+        };
+
+        const editPost = (id) => {
+            const postToEdit = allPosts.find(p => p.id === id);
+            if (postToEdit) {
+                document.getElementById('post-title').value = postToEdit.title;
+                document.getElementById('post-description').value = postToEdit.description;
+                document.getElementById('post-type').value = postToEdit.type;
+                document.getElementById('post-meeting-date').value = postToEdit.meetingDate;
+                document.getElementById('post-meeting-time').value = postToEdit.meetingTime;
+                document.getElementById('post-phone').value = postToEdit.phone;
+                document.getElementById('edit-post-id').value = postToEdit.id;
+                publishModal.style.display = 'flex';
+            }
+        };
+
+        const deletePost = (id) => {
+            if (confirm('¿Estás seguro de que quieres eliminar esta publicación?')) {
+                allPosts = allPosts.filter(post => post.id !== id);
+                savePosts();
+                renderPosts();
+            }
+        };
+
+        document.getElementById('publish-form').addEventListener('submit', publishPost);
+
+        // Función para eliminar posts expirados
+        const deleteExpiredPosts = () => {
+            const now = new Date();
+            const initialPostCount = allPosts.length;
+            allPosts = allPosts.filter(post => {
+                // Compara la fecha de la actividad con la fecha actual
+                const postDate = new Date(post.meetingDate);
+                return postDate >= now;
+            });
+            if (allPosts.length < initialPostCount) {
+                savePosts();
+                console.log('Expired posts have been deleted.');
+            }
+            renderPosts();
+        };
+
+        // Lógica del Panel de Administración
+        const populateAdminYears = () => {
+            const years = new Set(Object.values(clickHistory).flatMap(userYears => Object.keys(userYears)));
+            adminYearFilter.innerHTML = '<option value="">Filtrar por Año</option>';
+            years.forEach(year => {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                adminYearFilter.appendChild(option);
+            });
+        };
+
+        const renderAdminTable = () => {
+            adminTableBody.innerHTML = '';
+            const selectedMonth = adminMonthFilter.value;
+            const selectedYear = adminYearFilter.value;
+
+            for (const email in clickHistory) {
+                const userYears = clickHistory[email];
+                const displayUser = selectedYear ? userYears[selectedYear] : userYears;
+
+                if (displayUser) {
+                    for (const year in userYears) {
+                        const userMonths = userYears[year];
+                        const displayMonths = selectedMonth ? { [selectedMonth]: userMonths[selectedMonth] } : userMonths;
+
+                        for (const month in displayMonths) {
+                            const monthData = displayMonths[month];
+                            if (monthData) {
+                                const row = document.createElement('tr');
+                                row.innerHTML = `
+                                    <td>${email}</td>
+                                    <td>${monthData.weeks[1] || 0}</td>
+                                    <td>${monthData.weeks[2] || 0}</td>
+                                    <td>${monthData.weeks[3] || 0}</td>
+                                    <td>${monthData.weeks[4] || 0}</td>
+                                    <td>${monthData.weeks[5] || 0}</td>
+                                    <td>${monthData.total}</td>
+                                    <td><button class="delete-user-history-btn" data-email="${email}">Eliminar Historial</button></td>
+                                `;
+                                adminTableBody.appendChild(row);
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Añadir event listener para el botón de eliminar historial por usuario
+            document.querySelectorAll('.delete-user-history-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const userToDelete = event.currentTarget.dataset.email;
+                    if (confirm(`¿Estás seguro de que quieres eliminar el historial de clics de ${userToDelete}?`)) {
+                        delete clickHistory[userToDelete];
+                        saveClicks();
+                        renderAdminTable();
+                    }
+                });
+            });
+        };
+
+        adminApplyFiltersBtn.addEventListener('click', renderAdminTable);
+
+        adminClearHistoryBtn.addEventListener('click', () => {
+            if (confirm('¿Estás seguro de que quieres eliminar el historial completo de clics? Esto no afectará a las publicaciones.')) {
+                clickHistory = {};
+                saveClicks();
+                renderAdminTable();
+            }
+        });
+
+        // Lógica del Chatbot
+        const addMessage = (text, sender) => {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender);
+            messageElement.textContent = text;
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Scroll to bottom
+        };
+
+        const handleChatResponse = (message) => {
+            const lowercaseMessage = message.toLowerCase();
+            let botResponse = 'Disculpa, no entendí tu pregunta. ¿Puedes intentar con "recomendar" o "tipos de actividades"?';
+
+            // Siempre sé amable
+            if (lowercaseMessage.includes('hola') || lowercaseMessage.includes('saludos')) {
+                botResponse = '¡Hola! ¿En qué puedo ayudarte hoy?';
+            } else if (lowercaseMessage.includes('tipos de actividades')) {
+                const types = [...new Set(allPosts.map(p => p.type))].join(', ');
+                botResponse = `Actualmente tenemos los siguientes tipos de actividades disponibles: ${types}.`;
+            } else if (lowercaseMessage.includes('recomendar')) {
+                const availablePosts = allPosts.filter(post => new Date(post.meetingDate) >= new Date());
+                const unrecommendedPosts = availablePosts.filter(post => !recommendedPosts.includes(post.id));
+
+                if (unrecommendedPosts.length > 0) {
+                    const recommendation = unrecommendedPosts[Math.floor(Math.random() * unrecommendedPosts.length)];
+                    recommendedPosts.push(recommendation.id); // Guardar el ID de la recomendación
+                    botResponse = `Te recomiendo la actividad "${recommendation.title}". Es de tipo ${recommendation.type}. Se llevará a cabo el ${recommendation.meetingDate} a las ${recommendation.meetingTime}.`;
+                } else if (availablePosts.length > 0) {
+                    // Si ya se recomendaron todos los posts, reiniciar la lista
+                    recommendedPosts = [];
+                    const recommendation = availablePosts[Math.floor(Math.random() * availablePosts.length)];
+                    recommendedPosts.push(recommendation.id);
+                    botResponse = 'Hemos recomendado todas las actividades disponibles. Aquí tienes otra: ' + `"${recommendation.title}". Es de tipo ${recommendation.type}. Se llevará a cabo el ${recommendation.meetingDate} a las ${recommendation.meetingTime}.`;
+                } else {
+                    botResponse = 'Lo siento, no hay actividades disponibles para recomendar en este momento.';
+                }
+            }
+
+            setTimeout(() => {
+                addMessage(botResponse, 'bot');
+            }, 1000);
+        };
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, 'user');
+                handleChatResponse(message);
+                chatInput.value = '';
+            }
+        });
+
+        chatbotToggleButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('hidden');
+            if (!chatbotContainer.classList.contains('hidden')) {
+                // Al abrir el chat, reiniciar la conversación
+                chatMessages.innerHTML = '';
+                recommendedPosts = [];
+                addMessage('¡Hola! Soy el asistente de la Plataforma de Actividades. Puedes preguntarme sobre los tipos de actividades disponibles o pedirme que te recomiende una.', 'bot');
+            }
+        });
+
+        chatCloseButton.addEventListener('click', () => {
+            chatbotContainer.classList.add('hidden');
+            // Al cerrar el chat, reiniciar la conversación
+            chatMessages.innerHTML = '';
+            recommendedPosts = [];
+            addMessage('¡Hola! Soy el asistente de la Plataforma de Actividades. Puedes preguntarme sobre los tipos de actividades disponibles o pedirme que te recomiende una.', 'bot');
+        });
+
+        // Initial setup
+        window.addEventListener('load', deleteExpiredPosts);
+        setInterval(deleteExpiredPosts, 24 * 60 * 60 * 1000); // Check every 24 hours
+        renderPosts();
+    </script>
+</body>
+</html>

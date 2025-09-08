@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nuestros Aliados · Directiva 2025-II · Fundador</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        /* --- Estilos de la Barra Superior --- */
+        :root {
+            --primary-color: #003366; /* Azul Oscuro UDEP */
+            --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+            --accent-color: #ffc107; /* Amarillo para resaltar */
+            --success-color: #28a745; /* Verde para acciones positivas */
+            --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+            --warning-color: #ffc107; /* Amarillo para advertencias */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0e1;
+            --bg-light: #f4f7f6;
+            --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            /* Estilos generales del cuerpo */
+            background-color: #0A192F;
+            color: #ccd6f6;
+            min-height: 100vh;
+            display: block;
+        }
+        
+        /* Encabezados y títulos */
+        h1, h2, h3 {
+            color: #64ffda;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #64ffda;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        p {
+            color: #8892b0;
+            line-height: 1.6;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Contenedor principal y contenido */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 16px;
+        }
+        
+        .main {
+            width: 100%;
+        }
+
+        .section {
+            margin-bottom: 48px;
+        }
+
+        .section-card {
+            background-color: #112240;
+            border: 1px solid #213350;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Estilos de la nueva barra superior (Header) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info span:first-child {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.85em;
+            color: #d0d7e3;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: var(--button-shadow);
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-button {
+            background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .admin-button:hover {
+            background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+            color: white;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* Secciones de contenido */
+        .section--intro {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        /* Contenedor del título y los botones de acción de sección */
+        .section-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap; /* Permite que los botones salten de línea en pantallas pequeñas */
+        }
+        
+        .section-title-wrapper h2 {
+            margin-bottom: 0;
+        }
+        
+        /* Botón de editar título de sección */
+        .edit-title-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64ffda;
+            padding: 0;
+            transition: transform 0.2s ease;
+        }
+        .edit-title-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .section-action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .section-action-buttons.align-start {
+             align-items: flex-start;
+        }
+
+        /* Botón de editar/eliminar para las tarjetas */
+        .card-edit-btn, .card-delete-btn, .card-add-btn {
+            position: absolute;
+            top: 10px;
+            background-color: #64ffda;
+            color: #0A192F;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .card-edit-btn {
+            right: 50px;
+        }
+
+        .card-delete-btn {
+            background-color: var(--danger-color);
+            color: white;
+            right: 10px;
+        }
+
+        .card-add-btn {
+            background-color: var(--success-color);
+            color: white;
+            right: 90px;
+        }
+
+        .card-edit-btn:hover, .card-delete-btn:hover, .card-add-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .intro-right img {
+            border-radius: 8px;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Contenedores de las listas (directiva, aliados, etc.) */
+        .list-container {
+            display: grid;
+            gap: 16px;
+            padding: 24px;
+        }
+
+        .founder-list, .aliados-list {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+
+        .directiva-container {
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        }
+        
+        .member-card {
+            position: relative;
+        }
+
+        /* Estilos de las tarjetas de miembros */
+        .member-card--founder {
+            display: flex;
+            flex-direction: column; /* Cambio: ahora son columnas por defecto */
+            align-items: flex-start; /* Cambio: alineación a la izquierda */
+            gap: 24px;
+            text-align: left;
+            width: 100%; /* Cambio: abarca toda la pantalla */
+            margin-bottom: 24px; /* Añadido: separación entre tarjetas */
+        }
+        .member-card--founder .member-avatar {
+            width: 100%;
+        }
+
+        .member-card--founder .member-avatar img {
+            width: 180px; /* Ancho fijo para la imagen */
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #64ffda;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .member-card--founder .member-info h3 {
+            margin-top: 0;
+        }
+        
+        .member-card--directivo {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #112240;
+            border: 1px solid #213350;
+            transition: transform 0.3s ease;
+        }
+
+        .member-card--directivo:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-card--directivo img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #64ffda;
+        }
+
+        .member-body {
+            padding-top: 16px;
+        }
+
+        .member-body h3 {
+            margin-bottom: 4px;
+        }
+        
+        .member-card--aliado {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 16px;
+            border-radius: 8px;
+            background-color: #112240;
+            border: 1px solid #213350;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .member-card--aliado:hover {
+            background-color: #172a45;
+            transform: translateY(-3px);
+        }
+
+        .member-card--aliado .aliado-logo img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .member-card--aliado .aliado-info {
+            flex: 1;
+        }
+
+        .member-card--aliado .aliado-info h3 {
+            margin-top: 0;
+        }
+
+        /* Media Queries para responsividad */
+        @media (min-width: 768px) {
+            .section--intro {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .intro-left,
+            .intro-right {
+                flex: 1;
+            }
+        }
+        @media (max-width: 500px) {
+            .header-right .button span {
+                display: none; /* Oculta el texto de los botones en pantallas muy pequeñas */
+            }
+            .header-right .button {
+                gap: 0; /* Elimina el espacio entre el ícono y el texto */
+                padding: 8px;
+            }
+        }
+        
+        /* --- ESTILOS DEL MODAL (FLOTANTE) --- */
+        .modal {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #112240;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+        
+        .modal.is-active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+        }
+
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #64ffda;
+            padding-bottom: 8px;
+            display: block;
+        }
+
+        .modal-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .modal-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #64ffda;
+        }
+
+        .modal-form input,
+        .modal-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #213350;
+            border-radius: 8px;
+            background-color: #0A192F;
+            color: #ccd6f6;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+        }
+
+        .modal-form input:focus,
+        .modal-form textarea:focus {
+            outline: none;
+            border-color: #64ffda;
+            box-shadow: 0 0 0 2px rgba(100, 255, 218, 0.2);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+        
+        .modal-actions .button {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1em;
+            box-shadow: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .modal-actions .button:hover {
+            transform: none;
+        }
+
+        .delete-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+        }
+        
+        .delete-button:hover {
+            background-color: #b32d3a;
+        }
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Nuevo estilo para los campos de imagen */
+        .image-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+            border: 1px dashed #64ffda;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .image-input-group p {
+            margin: 0;
+            text-align: center;
+            color: #64ffda;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+            <div class="user-info">
+                <span>¡Hola, <span id="user-email"></span>!</span>
+                <span><span id="user-role"></span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="reduni2.html" class="button back-button">
+                <i class="material-icons">arrow_back</i>
+                Volver
+            </a>
+            <button class="button admin-button hidden" id="admin-button">
+                <i class="material-icons">settings</i>
+                Admin
+            </button>
+            <a href="index.html" class="button logout-button">
+                <i class="material-icons">exit_to_app</i>
+                Salir
+            </a>
+        </div>
+    </header>
+
+    <main class="main" id="main">
+
+        <div class="container">
+
+            <section id="intro-section" class="section">
+                <div class="section-title-wrapper">
+                    <h2 id="intro-title">Nuestra Comunidad</h2>
+                    <button class="edit-title-btn hidden admin-buttons" data-section="intro" data-title-id="intro-title"><i class="material-icons">edit</i></button>
+                    <div class="section-action-buttons hidden founder-buttons">
+                    </div>
+                </div>
+                <div class="section-card">
+                    <div class="intro-left">
+                        <p id="intro-description">Bienvenido al portal oficial. Aquí puedes ver al fundador, la directiva del semestre 2025-II y los aliados institucionales con los que trabajamos.</p>
+                    </div>
+                    <div class="intro-right">
+                        <img id="intro-image" src="https://picsum.photos/seed/hero/420/260" alt="Hero image">
+                    </div>
+                </div>
+            </section>
+            
+            <section id="fundador-section" class="section">
+                <div class="section-title-wrapper">
+                    <h2 id="founder-title">Fundador</h2>
+                    <button class="edit-title-btn hidden admin-buttons" data-section="founder" data-title-id="founder-title"><i class="material-icons">edit</i></button>
+                    <div class="section-action-buttons align-start hidden founder-buttons">
+                        <button id="add-founder-btn" class="button back-button" style="padding: 0.5rem 1rem;">
+                            <i class="material-icons">add</i> Añadir Integrante
+                        </button>
+                    </div>
+                </div>
+                <div class="section-card founder-list list-container" style="display: block; padding: 0;">
+                    <article class="member-card member-card--founder" id="founder-1">
+                        <button class="card-edit-btn hidden" data-id="founder-1" data-section="founder"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="founder-1" data-section="founder"><i class="material-icons">delete</i></button>
+                        <div class="member-avatar">
+                            <img id="founder-image-1" src="https://picsum.photos/seed/fundador/320/320" alt="Álvaro Quiroz Carrera">
+                        </div>
+                        <div class="member-info">
+                            <h3 id="founder-title-1" data-field="name">Álvaro Quiroz Carrera</h3>
+                            <p id="founder-description-1" data-field="description"><strong>Fundador</strong> — Estudiante de Ingeniería Industrial y de Sistemas. Líder de proyectos de innovación, experto en análisis de datos (Power BI, SQL), mejora de procesos y vinculación con aliados académicos e industriales. Responsable de estrategia, alianzas y crecimiento del proyecto.</p>
+                            <p id="founder-contact-1" data-field="contact"><em>Contacto:</em> alvaro.ejemplo@correo.com</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="directiva-section" class="section">
+                <div class="section-title-wrapper">
+                    <h2 id="directiva-title">Directiva · Semestre 2025-II</h2>
+                    <button class="edit-title-btn hidden admin-buttons" data-section="directiva" data-title-id="directiva-title"><i class="material-icons">edit</i></button>
+                    <div class="section-action-buttons hidden founder-buttons">
+                        <button id="add-directivo-btn" class="button back-button" style="padding: 0.5rem 1rem;">
+                            <i class="material-icons">add</i> Añadir
+                        </button>
+                    </div>
+                </div>
+                <div class="section-card directiva-container list-container" aria-label="Directiva 2025-II">
+                    <div class="member-card member-card--directivo" id="directivo-1">
+                        <button class="card-edit-btn hidden" data-id="directivo-1" data-section="directiva"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="directivo-1" data-section="directiva"><i class="material-icons">delete</i></button>
+                        <img src="https://picsum.photos/seed/d1/420/420" alt="Presidente">
+                        <div class="member-body">
+                            <h3 data-field="name">María López</h3>
+                            <p data-field="position">Presidenta — Coordina la estrategia general, representación institucional y toma de decisiones operativas.</p>
+                        </div>
+                    </div>
+                    <div class="member-card member-card--directivo" id="directivo-2">
+                        <button class="card-edit-btn hidden" data-id="directivo-2" data-section="directiva"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="directivo-2" data-section="directiva"><i class="material-icons">delete</i></button>
+                        <img src="https://picsum.photos/seed/d2/420/420" alt="Vicepresidente">
+                        <div class="member-body">
+                            <h3>Carlos Fernández</h3>
+                            <p data-field="position">Vicepresidente — Supervisión de proyectos y soporte operativo para asegurar cumplimiento de metas.</p>
+                        </div>
+                    </div>
+                    <div class="member-card member-card--directivo" id="directivo-3">
+                        <button class="card-edit-btn hidden" data-id="directivo-3" data-section="directiva"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="directivo-3" data-section="directiva"><i class="material-icons">delete</i></button>
+                        <img src="https://picsum.photos/seed/d3/420/420" alt="Secretario">
+                        <div class="member-body">
+                            <h3>Lucía Ramírez</h3>
+                            <p data-field="position">Secretaria — Gestión de actas, documentación, y comunicación interna del equipo.</p>
+                        </div>
+                    </div>
+                    <div class="member-card member-card--directivo" id="directivo-4">
+                        <button class="card-edit-btn hidden" data-id="directivo-4" data-section="directiva"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="directivo-4" data-section="directiva"><i class="material-icons">delete</i></button>
+                        <img src="https://picsum.photos/seed/d4/420/420" alt="Tesorero">
+                        <div class="member-body">
+                            <h3>Javier Torres</h3>
+                            <p data-field="position">Tesorero — Manejo de presupuestos, rendición de cuentas y optimización de recursos.</p>
+                        </div>
+                    </div>
+                    <div class="member-card member-card--directivo" id="directivo-5">
+                        <button class="card-edit-btn hidden" data-id="directivo-5" data-section="directiva"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="directivo-5" data-section="directiva"><i class="material-icons">delete</i></button>
+                        <img src="https://picsum.photos/seed/d5/420/420" alt="Coordinador">
+                        <div class="member-body">
+                            <h3>Sofía Castillo</h3>
+                            <p data-field="position">Coordinadora — Organización de eventos, coordinación de actividades y relación con aliados.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="aliados-section" class="section">
+                <div class="section-title-wrapper">
+                    <h2 id="aliados-title">Aliados Institucionales</h2>
+                    <button class="edit-title-btn hidden admin-buttons" data-section="aliados" data-title-id="aliados-title"><i class="material-icons">edit</i></button>
+                    <div class="section-action-buttons hidden founder-buttons">
+                        <button id="add-aliado-btn" class="button back-button" style="padding: 0.5rem 1rem;">
+                            <i class="material-icons">add</i> Añadir
+                        </button>
+                    </div>
+                </div>
+                <div class="section-card aliados-list list-container">
+                    <article class="member-card member-card--aliado" id="aliado-udep">
+                        <button class="card-edit-btn hidden" data-id="aliado-udep" data-section="aliados"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="aliado-udep" data-section="aliados"><i class="material-icons">delete</i></button>
+                        <div class="aliado-logo">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Universidad_de_Piura_logo.png" alt="Universidad de Piura logo">
+                        </div>
+                        <div class="aliado-info">
+                            <h3 data-field="name">Universidad de Piura</h3>
+                            <p data-field="description">Aliado académico clave, colaborando en investigación, cursos y mentorías para el fortalecimiento de competencias técnicas y de gestión.</p>
+                        </div>
+                    </article>
+                    <article class="member-card member-card--aliado" id="aliado-facultad">
+                        <button class="card-edit-btn hidden" data-id="aliado-facultad" data-section="aliados"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="aliado-facultad" data-section="aliados"><i class="material-icons">delete</i></button>
+                        <div class="aliado-logo">
+                            <img src="https://picsum.photos/seed/facultad/200/200" alt="Facultad de Ingeniería">
+                        </div>
+                        <div class="aliado-info">
+                            <h3 data-field="name">Facultad de Ingeniería</h3>
+                            <p data-field="description">Provee laboratorios, apoyo docente y espacios para pruebas de prototipos y validación técnica de proyectos estudiantiles.</p>
+                        </div>
+                    </article>
+                    <article class="member-card member-card--aliado" id="aliado-inda">
+                        <button class="card-edit-btn hidden" data-id="aliado-inda" data-section="aliados"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="aliado-inda" data-section="aliados"><i class="material-icons">delete</i></button>
+                        <div class="aliado-logo">
+                            <img src="https://picsum.photos/seed/indaLogo/200/200" alt="INDA">
+                        </div>
+                        <div class="aliado-info">
+                            <h3 data-field="name">INDA</h3>
+                            <p data-field="description">Asesoría técnica y vinculación con la industria para escalar soluciones y facilitar pasantías y prácticas profesionales.</p>
+                        </div>
+                    </article>
+                    <article class="member-card member-card--aliado" id="aliado-univas">
+                        <button class="card-edit-btn hidden" data-id="aliado-univas" data-section="aliados"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="aliado-univas" data-section="aliados"><i class="material-icons">delete</i></button>
+                        <div class="aliado-logo">
+                            <img src="https://picsum.photos/seed/univas/200/200" alt="UNIVAS">
+                        </div>
+                        <div class="aliado-info">
+                            <h3 data-field="name">UNIVAS</h3>
+                            <p data-field="description">Red de colaboración estudiantil que impulsa proyectos sociales, intercambio de conocimientos y eventos interuniversitarios.</p>
+                        </div>
+                    </article>
+                    <article class="member-card member-card--aliado" id="aliado-sentimiento">
+                        <button class="card-edit-btn hidden" data-id="aliado-sentimiento" data-section="aliados"><i class="material-icons">edit</i></button>
+                        <button class="card-delete-btn hidden" data-id="aliado-sentimiento" data-section="aliados"><i class="material-icons">delete</i></button>
+                        <div class="aliado-logo">
+                            <img src="https://picsum.photos/seed/sentimiento/200/200" alt="Sentimiento Guinda">
+                        </div>
+                        <div class="aliado-info">
+                            <h3 data-field="name">Sentimiento Guinda</h3>
+                            <p data-field="description">Organización cultural que promueve identidad, integración y actividades formativas dentro la comunidad estudiantil.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="edit-intro-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="edit-intro-modal">&times;</span>
+            <h2>Editar Publicación</h2>
+            <form class="modal-form">
+                <div class="form-group">
+                    <label for="edit-intro-title">Título</label>
+                    <input type="text" id="edit-intro-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-intro-description">Descripción</label>
+                    <textarea id="edit-intro-description" rows="4" required></textarea>
+                </div>
+                <div class="image-input-group">
+                    <p>Subir o enlazar una imagen</p>
+                    <div class="form-group">
+                        <label for="edit-intro-image-file">Subir Archivo</label>
+                        <input type="file" id="edit-intro-image-file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-intro-image-url">URL de la Imagen</label>
+                        <input type="url" id="edit-intro-image-url" placeholder="O pega un enlace aquí...">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="button back-button" id="save-intro-btn">
+                        <i class="material-icons">save</i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="edit-title-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="edit-title-modal">&times;</span>
+            <h2>Editar Título</h2>
+            <form class="modal-form">
+                <div class="form-group">
+                    <label for="edit-section-title-input">Nuevo Título</label>
+                    <input type="text" id="edit-section-title-input" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="button back-button" id="save-section-title-btn">
+                        <i class="material-icons">save</i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-founder-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="edit-founder-modal">&times;</span>
+            <h2 class="text-center">Añadir Integrante</h2>
+            <form class="modal-form" id="founder-form">
+                <div class="form-group">
+                    <label for="edit-founder-name">Nombre</label>
+                    <input type="text" id="edit-founder-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-founder-description">Descripción</label>
+                    <textarea id="edit-founder-description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="edit-founder-contact">Contacto</label>
+                    <input type="text" id="edit-founder-contact" required>
+                </div>
+                <div class="image-input-group">
+                    <p>Subir o enlazar una imagen</p>
+                    <div class="form-group">
+                        <label for="edit-founder-image-file">Subir Archivo</label>
+                        <input type="file" id="edit-founder-image-file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-founder-image-url">URL de la Imagen</label>
+                        <input type="url" id="edit-founder-image-url" placeholder="O pega un enlace aquí...">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="button delete-button hidden" id="delete-founder-btn">
+                        <i class="material-icons">delete</i> Eliminar
+                    </button>
+                    <button type="submit" class="button back-button" id="save-founder-btn">
+                        <i class="material-icons">save</i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-directivo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="edit-directivo-modal">&times;</span>
+            <h2 class="text-center">Editar Directivo</h2>
+            <form class="modal-form" id="directivo-form">
+                <div class="form-group">
+                    <label for="edit-directivo-name">Nombre</label>
+                    <input type="text" id="edit-directivo-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-directivo-position">Cargo / Descripción</label>
+                    <textarea id="edit-directivo-position" rows="4" required></textarea>
+                </div>
+                <div class="image-input-group">
+                    <p>Subir o enlazar una imagen</p>
+                    <div class="form-group">
+                        <label for="edit-directivo-image-file">Subir Archivo</label>
+                        <input type="file" id="edit-directivo-image-file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-directivo-image-url">URL de la Imagen</label>
+                        <input type="url" id="edit-directivo-image-url" placeholder="O pega un enlace aquí...">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="button delete-button hidden" id="delete-directivo-btn">
+                        <i class="material-icons">delete</i> Eliminar
+                    </button>
+                    <button type="submit" class="button back-button" id="save-directivo-btn">
+                        <i class="material-icons">save</i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="edit-aliado-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="edit-aliado-modal">&times;</span>
+            <h2 class="text-center">Editar Aliado</h2>
+            <form class="modal-form" id="aliado-form">
+                <div class="form-group">
+                    <label for="edit-aliado-name">Nombre</label>
+                    <input type="text" id="edit-aliado-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-aliado-description">Descripción</label>
+                    <textarea id="edit-aliado-description" rows="4" required></textarea>
+                </div>
+                <div class="image-input-group">
+                    <p>Subir o enlazar una imagen</p>
+                    <div class="form-group">
+                        <label for="edit-aliado-image-file">Subir Archivo</label>
+                        <input type="file" id="edit-aliado-image-file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-aliado-image-url">URL de la Imagen</label>
+                        <input type="url" id="edit-aliado-image-url" placeholder="O pega un enlace aquí...">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="button delete-button hidden" id="delete-aliado-btn">
+                        <i class="material-icons">delete</i> Eliminar
+                    </button>
+                    <button type="submit" class="button back-button" id="save-aliado-btn">
+                        <i class="material-icons">save</i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de JavaScript 
+        const userEmail = localStorage.getItem('currentUserEmail');
+        let userRole = localStorage.getItem('userRole');
+
+        // Redireccionar si no hay sesión 
+        if (!userEmail) {
+            alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+            window.location.href = 'index.html';
+        }
+
+        // Determinar el rol para mostrar en la interfaz 
+        const isAdmin = userRole === 'admin';
+        // NUEVO: Verificar si el usuario actual es el fundador
+        const isFounder = userEmail === 'alvaro.quiroz@alum.udep.edu.pe';
+        
+        if (isAdmin) {
+            userRole = 'Administrador';
+        } else if (userRole === 'asesor') {
+            userRole = 'Asesor';
+        } else {
+            userRole = 'Alumno';
+        }
+
+        // Elementos del DOM 
+        const userEmailElement = document.getElementById('user-email');
+        const userRoleElement = document.getElementById('user-role');
+        const adminButton = document.getElementById('admin-button');
+        
+        // Elementos de la sección "Nuestra Comunidad"
+        const introSection = document.getElementById('intro-section');
+        const introTitleElement = document.getElementById('intro-title');
+        const introDescriptionElement = document.getElementById('intro-description');
+        const introImageElement = document.getElementById('intro-image');
+        // Nuevos elementos para la intro
+        const editIntroImageFile = document.getElementById('edit-intro-image-file');
+        const editIntroImageURL = document.getElementById('edit-intro-image-url');
+
+        // Elementos de la sección "Fundador"
+        const founderSection = document.getElementById('fundador-section');
+        const founderList = document.querySelector('.founder-list');
+        const addFounderBtn = document.getElementById('add-founder-btn');
+        // Nuevos elementos para el fundador
+        const editFounderImageFile = document.getElementById('edit-founder-image-file');
+        const editFounderImageURL = document.getElementById('edit-founder-image-url');
+
+
+        // Elementos de la sección "Directiva"
+        const directivaSection = document.getElementById('directiva-section');
+        const directivaContainer = document.querySelector('.directiva-container');
+        const addDirectivoBtn = document.getElementById('add-directivo-btn'); // Nuevo
+        // Nuevos elementos para la directiva
+        const editDirectivoImageFile = document.getElementById('edit-directivo-image-file');
+        const editDirectivoImageURL = document.getElementById('edit-directivo-image-url');
+        
+        // Elementos de la sección "Aliados"
+        const aliadosSection = document.getElementById('aliados-section');
+        const aliadosList = document.querySelector('.aliados-list');
+        const addAliadoBtn = document.getElementById('add-aliado-btn'); // Nuevo
+        // Nuevos elementos para los aliados
+        const editAliadoImageFile = document.getElementById('edit-aliado-image-file');
+        const editAliadoImageURL = document.getElementById('edit-aliado-image-url');
+
+        // Modals
+        const editIntroModal = document.getElementById('edit-intro-modal');
+        const editFounderModal = document.getElementById('edit-founder-modal');
+        const editDirectivoModal = document.getElementById('edit-directivo-modal');
+        const editAliadoModal = document.getElementById('edit-aliado-modal'); // Nuevo
+        const editTitleModal = document.getElementById('edit-title-modal');
+        const editSectionTitleInput = document.getElementById('edit-section-title-input');
+        const saveSectionTitleBtn = document.getElementById('save-section-title-btn');
+        const closeButtons = document.querySelectorAll('.close-button');
+
+        // Variables para manejar la tarjeta actual que se está editando
+        let currentFounderCard = null;
+        let currentDirectivoCard = null;
+        let currentAliadoCard = null;
+        let currentTitleElement = null;
+
+        // Actualizar la información del perfil en el encabezado 
+        userEmailElement.textContent = userEmail;
+        userRoleElement.textContent = userRole;
+
+        // Mostrar los botones de edición/añadir y el botón de Admin si es Admin
+        if (isAdmin) {
+            adminButton.classList.remove('hidden');
+            addDirectivoBtn.classList.remove('hidden');
+            addAliadoBtn.classList.remove('hidden');
+
+            // Mostrar los botones de editar/eliminar en cada tarjeta
+            document.querySelectorAll('.card-edit-btn, .card-delete-btn').forEach(btn => {
+                btn.classList.remove('hidden');
+            });
+            // Mostrar los botones de editar título
+            document.querySelectorAll('.edit-title-btn').forEach(btn => {
+                btn.classList.remove('hidden');
+            });
+        }
+        
+        // NUEVO: Mostrar los botones de Fundador SÓLO si el usuario es el fundador
+        if (isFounder) {
+            document.querySelectorAll('.founder-buttons').forEach(btn => {
+                btn.classList.remove('hidden');
+            });
+            // También mostramos los botones de añadir de las otras secciones para el fundador
+            addDirectivoBtn.classList.remove('hidden');
+            addAliadoBtn.classList.remove('hidden');
+            document.querySelectorAll('.edit-title-btn').forEach(btn => {
+                btn.classList.remove('hidden');
+            });
+        }
+
+        /* --- Lógica para abrir y cerrar Modals --- */
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('is-active');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('is-active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalId = btn.dataset.modal;
+                closeModal(modalId);
+            });
+        });
+        
+        // Cierra los modals si se hace clic fuera de ellos
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('is-active');
+                setTimeout(() => {
+                    e.target.style.display = 'none';
+                }, 300);
+            }
+        });
+        
+        /* --- Lógica para borrar los inputs si se llena el otro (exclusividad) --- */
+        editIntroImageFile.addEventListener('change', () => { editIntroImageURL.value = ''; });
+        editIntroImageURL.addEventListener('input', () => { editIntroImageFile.value = ''; });
+        editFounderImageFile.addEventListener('change', () => { editFounderImageURL.value = ''; });
+        editFounderImageURL.addEventListener('input', () => { editFounderImageFile.value = ''; });
+        editDirectivoImageFile.addEventListener('change', () => { editDirectivoImageURL.value = ''; });
+        editDirectivoImageURL.addEventListener('input', () => { editDirectivoImageFile.value = ''; });
+        editAliadoImageFile.addEventListener('change', () => { editAliadoImageURL.value = ''; });
+        editAliadoImageURL.addEventListener('input', () => { editAliadoImageFile.value = ''; });
+
+
+        /* --- Lógica del Modal de Edición de "Nuestra Comunidad" --- */
+        introSection.addEventListener('click', (e) => {
+             const editButton = e.target.closest('[data-section="intro"]');
+             if (editButton && isFounder) {
+                document.getElementById('edit-intro-title').value = introTitleElement.textContent;
+                document.getElementById('edit-intro-description').value = introDescriptionElement.textContent;
+                // Borra ambos campos al abrir para evitar confusión
+                editIntroImageFile.value = '';
+                editIntroImageURL.value = '';
+                // Asigna la URL actual si existe
+                const currentImgSrc = introImageElement.src;
+                if (currentImgSrc && !currentImgSrc.startsWith('data:')) {
+                    editIntroImageURL.value = currentImgSrc;
+                }
+
+                openModal('edit-intro-modal');
+             } else if (editButton && !isFounder) {
+                alert('No tienes permisos para editar esta sección.');
+            }
+        });
+
+        document.getElementById('save-intro-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            introTitleElement.textContent = document.getElementById('edit-intro-title').value;
+            introDescriptionElement.textContent = document.getElementById('edit-intro-description').value;
+
+            // Lógica para guardar la imagen (archivo o URL)
+            if (editIntroImageFile.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    introImageElement.src = e.target.result;
+                    introImageElement.style.display = 'block';
+                    alert('Cambios guardados exitosamente.');
+                    closeModal('edit-intro-modal');
+                };
+                reader.readAsDataURL(editIntroImageFile.files[0]);
+            } else if (editIntroImageURL.value) {
+                introImageElement.src = editIntroImageURL.value;
+                introImageElement.style.display = 'block';
+                alert('Cambios guardados exitosamente.');
+                closeModal('edit-intro-modal');
+            } else {
+                 alert('Cambios guardados exitosamente (sin cambio de imagen).');
+                 closeModal('edit-intro-modal');
+            }
+        });
+
+        /* --- Lógica del Modal de Edición de Título de Sección --- */
+        document.querySelectorAll('.edit-title-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!isFounder && !isAdmin) {
+                    alert('No tienes permisos para editar títulos.');
+                    return;
+                }
+                const titleId = btn.dataset.titleId;
+                currentTitleElement = document.getElementById(titleId);
+                editSectionTitleInput.value = currentTitleElement.textContent;
+                openModal('edit-title-modal');
+            });
+        });
+        
+        saveSectionTitleBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentTitleElement) {
+                currentTitleElement.textContent = editSectionTitleInput.value;
+                alert('Título actualizado.');
+                closeModal('edit-title-modal');
+            }
+        });
+
+
+        /* --- Lógica del Modal de Edición/Añadir "Fundador" --- */
+        const founderForm = document.getElementById('founder-form');
+
+        // Para añadir un miembro
+        addFounderBtn.addEventListener('click', () => {
+            if (!isFounder) {
+                alert('No tienes permisos para editar esta sección.');
+                return;
+            }
+            founderForm.reset();
+            currentFounderCard = null; // Reinicia la variable para indicar que es una nueva publicación
+            document.getElementById('delete-founder-btn').classList.add('hidden');
+            document.querySelector('#edit-founder-modal h2').textContent = 'Añadir Nuevo Integrante';
+            openModal('edit-founder-modal');
+        });
+
+        // Para editar/eliminar un miembro
+        founderList.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.card-edit-btn');
+            const deleteBtn = e.target.closest('.card-delete-btn');
+
+            if (editBtn && isFounder) {
+                const founderId = editBtn.dataset.id;
+                currentFounderCard = document.getElementById(founderId);
+                const name = currentFounderCard.querySelector('[data-field="name"]').textContent;
+                const description = currentFounderCard.querySelector('[data-field="description"]').textContent;
+                const contact = currentFounderCard.querySelector('[data-field="contact"]').textContent.replace('Contacto: ', '');
+                const imageUrl = currentFounderCard.querySelector('img').src;
+
+                document.getElementById('edit-founder-name').value = name;
+                document.getElementById('edit-founder-description').value = description;
+                document.getElementById('edit-founder-contact').value = contact;
+                
+                editFounderImageFile.value = '';
+                editFounderImageURL.value = '';
+                if (imageUrl && !imageUrl.startsWith('data:')) {
+                    editFounderImageURL.value = imageUrl;
+                }
+                
+                document.getElementById('delete-founder-btn').classList.remove('hidden');
+                document.querySelector('#edit-founder-modal h2').textContent = 'Editar Integrante';
+                openModal('edit-founder-modal');
+
+            } else if (deleteBtn && isFounder) {
+                const founderId = deleteBtn.dataset.id;
+                currentFounderCard = document.getElementById(founderId);
+                if (confirm('¿Estás seguro de que quieres eliminar a este integrante? Esta acción no se puede deshacer.')) {
+                    currentFounderCard.remove();
+                    alert('Integrante eliminado.');
+                }
+            } else if (!isFounder) {
+                 alert('No tienes permisos para editar esta sección.');
+            }
+        });
+
+        document.getElementById('save-founder-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!isFounder) {
+                alert('No tienes permisos para guardar cambios en esta sección.');
+                return;
+            }
+            const name = document.getElementById('edit-founder-name').value;
+            const description = document.getElementById('edit-founder-description').value;
+            const contact = document.getElementById('edit-founder-contact').value;
+            
+            if (currentFounderCard) {
+                // Editar un miembro existente
+                currentFounderCard.querySelector('[data-field="name"]').textContent = name;
+                currentFounderCard.querySelector('[data-field="description"]').textContent = description;
+                currentFounderCard.querySelector('[data-field="contact"]').textContent = `Contacto: ${contact}`;
+                
+                if (editFounderImageFile.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        currentFounderCard.querySelector('img').src = e.target.result;
+                        currentFounderCard.querySelector('img').style.display = 'block';
+                        alert('Cambios guardados exitosamente.');
+                        closeModal('edit-founder-modal');
+                    };
+                    reader.readAsDataURL(editFounderImageFile.files[0]);
+                } else if (editFounderImageURL.value) {
+                    currentFounderCard.querySelector('img').src = editFounderImageURL.value;
+                    currentFounderCard.querySelector('img').style.display = 'block';
+                    alert('Cambios guardados exitosamente.');
+                    closeModal('edit-founder-modal');
+                } else {
+                     alert('Cambios guardados exitosamente (sin cambio de imagen).');
+                     closeModal('edit-founder-modal');
+                }
+                
+            } else {
+                // Añadir un nuevo miembro
+                const newId = `founder-${Date.now()}`;
+                
+                if (editFounderImageFile.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                         const newFounderCard = `
+                            <article class="member-card member-card--founder" id="${newId}">
+                                <button class="card-edit-btn" data-id="${newId}" data-section="founder"><i class="material-icons">edit</i></button>
+                                <button class="card-delete-btn" data-id="${newId}" data-section="founder"><i class="material-icons">delete</i></button>
+                                <div class="member-avatar">
+                                    <img src="${e.target.result}" alt="${name}">
+                                </div>
+                                <div class="member-info">
+                                    <h3 data-field="name">${name}</h3>
+                                    <p data-field="description">${description}</p>
+                                    <p data-field="contact"><em>Contacto:</em> ${contact}</p>
+                                </div>
+                            </article>
+                        `;
+                        founderList.insertAdjacentHTML('beforeend', newFounderCard);
+                        document.querySelectorAll('.founder-list .card-edit-btn, .founder-list .card-delete-btn').forEach(btn => {
+                            btn.classList.remove('hidden');
+                        });
+                        alert('Nuevo integrante añadido exitosamente.');
+                        closeModal('edit-founder-modal');
+                    };
+                    reader.readAsDataURL(editFounderImageFile.files[0]);
+                } else if (editFounderImageURL.value) {
+                    const newFounderCard = `
+                        <article class="member-card member-card--founder" id="${newId}">
+                            <button class="card-edit-btn" data-id="${newId}" data-section="founder"><i class="material-icons">edit</i></button>
+                            <button class="card-delete-btn" data-id="${newId}" data-section="founder"><i class="material-icons">delete</i></button>
+                            <div class="member-avatar">
+                                <img src="${editFounderImageURL.value}" alt="${name}">
+                            </div>
+                            <div class="member-info">
+                                <h3 data-field="name">${name}</h3>
+                                <p data-field="description">${description}</p>
+                                <p data-field="contact"><em>Contacto:</em> ${contact}</p>
+                            </div>
+                        </article>
+                    `;
+                    founderList.insertAdjacentHTML('beforeend', newFounderCard);
+                    document.querySelectorAll('.founder-list .card-edit-btn, .founder-list .card-delete-btn').forEach(btn => {
+                        btn.classList.remove('hidden');
+                    });
+                    alert('Nuevo integrante añadido exitosamente.');
+                    closeModal('edit-founder-modal');
+                } else {
+                     alert('Por favor, selecciona una imagen para el nuevo integrante.');
+                }
+            }
+        });
+
+        /* --- Lógica del Modal de Edición/Añadir "Directiva" --- */
+        const directivoForm = document.getElementById('directivo-form');
+
+        // Para añadir un directivo
+        addDirectivoBtn.addEventListener('click', () => {
+            directivoForm.reset();
+            currentDirectivoCard = null; // Reinicia la variable
+            document.getElementById('delete-directivo-btn').classList.add('hidden');
+            document.querySelector('#edit-directivo-modal h2').textContent = 'Añadir Nuevo Directivo';
+            openModal('edit-directivo-modal');
+        });
+
+        // Para editar/eliminar un directivo
+        directivaContainer.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.card-edit-btn');
+            const deleteBtn = e.target.closest('.card-delete-btn');
+            
+            if (editBtn) {
+                const directivoId = editBtn.dataset.id;
+                currentDirectivoCard = document.getElementById(directivoId);
+                const name = currentDirectivoCard.querySelector('[data-field="name"]').textContent;
+                const position = currentDirectivoCard.querySelector('[data-field="position"]').textContent;
+                const imageUrl = currentDirectivoCard.querySelector('img').src;
+
+                document.getElementById('edit-directivo-name').value = name;
+                document.getElementById('edit-directivo-position').value = position;
+                
+                editDirectivoImageFile.value = '';
+                editDirectivoImageURL.value = '';
+                if (imageUrl && !imageUrl.startsWith('data:')) {
+                    editDirectivoImageURL.value = imageUrl;
+                }
+                
+                document.getElementById('delete-directivo-btn').classList.remove('hidden');
+                document.querySelector('#edit-directivo-modal h2').textContent = 'Editar Directivo';
+                openModal('edit-directivo-modal');
+            } else if (deleteBtn) {
+                const directivoId = deleteBtn.dataset.id;
+                currentDirectivoCard = document.getElementById(directivoId);
+                if (confirm('¿Estás seguro de que quieres eliminar a este directivo? Esta acción no se puede deshacer.')) {
+                    currentDirectivoCard.remove();
+                    alert('Directivo eliminado.');
+                }
+            }
+        });
+
+        document.getElementById('save-directivo-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('edit-directivo-name').value;
+            const position = document.getElementById('edit-directivo-position').value;
+            
+            if (currentDirectivoCard) {
+                currentDirectivoCard.querySelector('[data-field="name"]').textContent = name;
+                currentDirectivoCard.querySelector('[data-field="position"]').textContent = position;
+                
+                if (editDirectivoImageFile.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        currentDirectivoCard.querySelector('img').src = e.target.result;
+                        currentDirectivoCard.querySelector('img').style.display = 'block';
+                        alert('Cambios guardados exitosamente.');
+                        closeModal('edit-directivo-modal');
+                    };
+                    reader.readAsDataURL(editDirectivoImageFile.files[0]);
+                } else if (editDirectivoImageURL.value) {
+                    currentDirectivoCard.querySelector('img').src = editDirectivoImageURL.value;
+                    currentDirectivoCard.querySelector('img').style.display = 'block';
+                    alert('Cambios guardados exitosamente.');
+                    closeModal('edit-directivo-modal');
+                } else {
+                     alert('Cambios guardados exitosamente (sin cambio de imagen).');
+                     closeModal('edit-directivo-modal');
+                }
+            } else {
+                const newId = `directivo-${Date.now()}`;
+                
+                if (editDirectivoImageFile.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const newDirectivoCard = `
+                            <div class="member-card member-card--directivo" id="${newId}">
+                                <button class="card-edit-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="directiva"><i class="material-icons">edit</i></button>
+                                <button class="card-delete-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="directiva"><i class="material-icons">delete</i></button>
+                                <img src="${e.target.result}" alt="${name}">
+                                <div class="member-body">
+                                    <h3 data-field="name">${name}</h3>
+                                    <p data-field="position">${position}</p>
+                                </div>
+                            </div>
+                        `;
+                        directivaContainer.insertAdjacentHTML('beforeend', newDirectivoCard);
+                        alert('Nuevo directivo añadido exitosamente.');
+                        closeModal('edit-directivo-modal');
+                    };
+                    reader.readAsDataURL(editDirectivoImageFile.files[0]);
+                } else if (editDirectivoImageURL.value) {
+                    const newDirectivoCard = `
+                        <div class="member-card member-card--directivo" id="${newId}">
+                            <button class="card-edit-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="directiva"><i class="material-icons">edit</i></button>
+                            <button class="card-delete-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="directiva"><i class="material-icons">delete</i></button>
+                            <img src="${editDirectivoImageURL.value}" alt="${name}">
+                            <div class="member-body">
+                                <h3 data-field="name">${name}</h3>
+                                <p data-field="position">${position}</p>
+                            </div>
+                        </div>
+                    `;
+                    directivaContainer.insertAdjacentHTML('beforeend', newDirectivoCard);
+                    alert('Nuevo directivo añadido exitosamente.');
+                    closeModal('edit-directivo-modal');
+                } else {
+                     alert('Por favor, selecciona una imagen para el nuevo directivo.');
+                }
+            }
+        });
+
+        document.getElementById('delete-directivo-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentDirectivoCard && confirm('¿Estás seguro de que quieres eliminar a este directivo? Esta acción no se puede deshacer.')) {
+                currentDirectivoCard.remove();
+                alert('Directivo eliminado.');
+                closeModal('edit-directivo-modal');
+            }
+        });
+
+        /* --- Lógica del Modal de Edición/Añadir "Aliados" --- */
+        const aliadoForm = document.getElementById('aliado-form');
+
+        // Para añadir un aliado
+        addAliadoBtn.addEventListener('click', () => {
+            aliadoForm.reset();
+            currentAliadoCard = null; // Reinicia la variable
+            document.getElementById('delete-aliado-btn').classList.add('hidden');
+            document.querySelector('#edit-aliado-modal h2').textContent = 'Añadir Nuevo Aliado';
+            openModal('edit-aliado-modal');
+        });
+        
+        // Para editar/eliminar un aliado
+        aliadosList.addEventListener('click', (e) => {
+            const editBtn = e.target.closest('.card-edit-btn');
+            const deleteBtn = e.target.closest('.card-delete-btn');
+
+            if (editBtn) {
+                const aliadoId = editBtn.dataset.id;
+                currentAliadoCard = document.getElementById(aliadoId);
+                const name = currentAliadoCard.querySelector('[data-field="name"]').textContent;
+                const description = currentAliadoCard.querySelector('[data-field="description"]').textContent;
+                const imageUrl = currentAliadoCard.querySelector('img').src;
+                
+                document.getElementById('edit-aliado-name').value = name;
+                document.getElementById('edit-aliado-description').value = description;
+
+                editAliadoImageFile.value = '';
+                editAliadoImageURL.value = '';
+                if (imageUrl && !imageUrl.startsWith('data:')) {
+                    editAliadoImageURL.value = imageUrl;
+                }
+
+                document.getElementById('delete-aliado-btn').classList.remove('hidden');
+                document.querySelector('#edit-aliado-modal h2').textContent = 'Editar Aliado';
+                openModal('edit-aliado-modal');
+            } else if (deleteBtn) {
+                const aliadoId = deleteBtn.dataset.id;
+                currentAliadoCard = document.getElementById(aliadoId);
+                if (confirm('¿Estás seguro de que quieres eliminar a este aliado? Esta acción no se puede deshacer.')) {
+                    currentAliadoCard.remove();
+                    alert('Aliado eliminado.');
+                }
+            }
+        });
+
+        document.getElementById('save-aliado-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('edit-aliado-name').value;
+            const description = document.getElementById('edit-aliado-description').value;
+
+            if (currentAliadoCard) {
+                // Editar un aliado existente
+                currentAliadoCard.querySelector('[data-field="name"]').textContent = name;
+                currentAliadoCard.querySelector('[data-field="description"]').textContent = description;
+
+                if (editAliadoImageFile.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        currentAliadoCard.querySelector('img').src = e.target.result;
+                        currentAliadoCard.querySelector('img').style.display = 'block';
+                        alert('Cambios guardados exitosamente.');
+                        closeModal('edit-aliado-modal');
+                    };
+                    reader.readAsDataURL(editAliadoImageFile.files[0]);
+                } else if (editAliadoImageURL.value) {
+                    currentAliadoCard.querySelector('img').src = editAliadoImageURL.value;
+                    currentAliadoCard.querySelector('img').style.display = 'block';
+                    alert('Cambios guardados exitosamente.');
+                    closeModal('edit-aliado-modal');
+                } else {
+                     alert('Cambios guardados exitosamente (sin cambio de imagen).');
+                     closeModal('edit-aliado-modal');
+                }
+            } else {
+                // Añadir un nuevo aliado
+                const newId = `aliado-${Date.now()}`;
+                
+                if (editAliadoImageFile.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const newAliadoCard = `
+                            <article class="member-card member-card--aliado" id="${newId}">
+                                <button class="card-edit-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="aliados"><i class="material-icons">edit</i></button>
+                                <button class="card-delete-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="aliados"><i class="material-icons">delete</i></button>
+                                <div class="aliado-logo">
+                                    <img src="${e.target.result}" alt="${name} logo">
+                                </div>
+                                <div class="aliado-info">
+                                    <h3 data-field="name">${name}</h3>
+                                    <p data-field="description">${description}</p>
+                                </div>
+                            </article>
+                        `;
+                        aliadosList.insertAdjacentHTML('beforeend', newAliadoCard);
+                        alert('Nuevo aliado añadido exitosamente.');
+                        closeModal('edit-aliado-modal');
+                    };
+                    reader.readAsDataURL(editAliadoImageFile.files[0]);
+                } else if (editAliadoImageURL.value) {
+                    const newAliadoCard = `
+                        <article class="member-card member-card--aliado" id="${newId}">
+                            <button class="card-edit-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="aliados"><i class="material-icons">edit</i></button>
+                            <button class="card-delete-btn ${isAdmin ? '' : 'hidden'}" data-id="${newId}" data-section="aliados"><i class="material-icons">delete</i></button>
+                            <div class="aliado-logo">
+                                <img src="${editAliadoImageURL.value}" alt="${name} logo">
+                            </div>
+                            <div class="aliado-info">
+                                <h3 data-field="name">${name}</h3>
+                                <p data-field="description">${description}</p>
+                            </div>
+                        </article>
+                    `;
+                    aliadosList.insertAdjacentHTML('beforeend', newAliadoCard);
+                    alert('Nuevo aliado añadido exitosamente.');
+                    closeModal('edit-aliado-modal');
+                } else {
+                     alert('Por favor, selecciona una imagen para el nuevo aliado.');
+                }
+            }
+        });
+
+        document.getElementById('delete-aliado-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (currentAliadoCard && confirm('¿Estás seguro de que quieres eliminar a este aliado? Esta acción no se puede deshacer.')) {
+                currentAliadoCard.remove();
+                alert('Aliado eliminado.');
+                closeModal('edit-aliado-modal');
+            }
+        });
+
+        /* --- Lógica para duplicar y eliminar secciones completas --- */
+        const main = document.getElementById('main');
+        
+        // No hay código de duplicar o eliminar secciones aquí
+    </script>
+</body>
+</html>

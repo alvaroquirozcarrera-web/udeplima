@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Mentoría - UDEP</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS para una gestión de colores más sencilla */
+        :root {
+            --primary-color: #003366; /* Azul Oscuro UDEP */
+            --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+            --accent-color: #ffc107; /* Amarillo para resaltar */
+            --success-color: #28a745; /* Verde para acciones positivas */
+            --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+            --warning-color: #ffc107; /* Amarillo para advertencias */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0f1;
+            --bg-light: #f4f7f6;
+            --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Fuente moderna */
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background: var(--bg-dark-gradient); /* Fondo con degradado oscuro */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%); /* Degradado en el header */
+            color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            border: 3px solid var(--accent-color); /* Borde de color para resaltar */
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info span:first-child {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.85em;
+            color: #d0d7e3;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px; /* Más redondeado */
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: var(--button-shadow);
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-button {
+            background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .admin-button:hover {
+            background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+            color: white;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+        }
+
+        .publish-main-button {
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #4a66db 100%);
+            color: white;
+            font-size: 1.2em;
+            padding: 1.2rem 3rem;
+            margin-top: 2rem;
+            border-radius: 40px;
+        }
+        
+        .main-content {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 3rem;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            flex-grow: 1; /* Permite que el contenido principal ocupe espacio disponible */
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-title {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .main-description {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 900px;
+            margin: 0.5rem auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-container input, .search-container select {
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 1.05em;
+            width: 280px;
+            max-width: 100%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-container input:focus, .search-container select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(93, 120, 255, 0.2);
+        }
+
+        .posts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Columnas responsivas */
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .column {
+            background-color: var(--bg-light);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .column h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color); /* Borde más pronunciado */
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .posts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .post {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            text-align: left;
+            border: 1px solid #f0f0f0;
+        }
+
+        .post:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95em;
+            color: #777;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 0.8rem;
+        }
+
+        .post-meta strong {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .post h4 {
+            margin: 0 0 0.8rem;
+            color: var(--primary-color);
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .post-description {
+            font-size: 1.05em;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+
+        .contact-button {
+            background: linear-gradient(45deg, var(--success-color) 0%, #218838 100%);
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .contact-button:hover {
+            background: linear-gradient(45deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        .contact-button img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .post-actions {
+            margin-top: 1.2rem;
+            display: flex;
+            gap: 0.7rem;
+            justify-content: flex-end; /* Alinear a la derecha */
+            align-items: center;
+        }
+
+        .edit-button, .delete-button {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .edit-button {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .edit-button:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+
+        .delete-button {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .delete-button:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        .timer {
+            font-size: 0.9em;
+            margin-top: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+            padding: 0.6rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        
+        .timer.warning {
+            color: #856404;
+            background-color: #fff3cd;
+            border-color: #ffeeba;
+        }
+        .timer.danger {
+            color: #721c24;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Estilos de Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000; /* Mayor z-index */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px); /* Más blur */
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            animation: fadeInBg 0.3s ease-out;
+        }
+
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content, .admin-modal-content {
+            background-color: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-width: 90%;
+            width: 600px;
+            text-align: center;
+            animation: fadeInModal 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Animación más "gomosa" */
+            margin: 2rem 0;
+            border: 1px solid #e0e0e0;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; transform: translateY(-50px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.8rem;
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-button {
+            padding: 1.2rem 2.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--secondary-color);
+            background-color: #eef2ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--secondary-color);
+            font-size: 1.1em;
+        }
+
+        .modal-button:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 5px 15px rgba(93, 120, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        #publish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: left;
+        }
+
+        #publish-form label {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        #publish-form input, #publish-form textarea, #publish-form select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid #ccd6e4;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #f9fbfe;
+        }
+
+        #publish-form input:focus, #publish-form textarea:focus, #publish-form select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(93, 120, 255, 0.2);
+            background-color: white;
+        }
+        
+        #publish-form button[type="submit"] {
+            margin-top: 1.5rem;
+            background: linear-gradient(45deg, var(--secondary-color) 0%, #4a66db 100%);
+            color: white;
+            font-size: 1.1em;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(93, 120, 255, 0.3);
+        }
+
+        #publish-form button[type="submit"]:hover {
+            background: linear-gradient(45deg, #4a66db 0%, #3a52c1 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            line-height: 1;
+        }
+
+        .close-button:hover {
+            color: var(--danger-color);
+            transform: rotate(90deg);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1024px) {
+            .posts-container {
+                grid-template-columns: 1fr; /* Una columna en tablet */
+            }
+            .search-container input, .search-container select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 1rem;
+                border-radius: 0;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .main-content {
+                margin: 1.5rem auto;
+                padding: 2rem 1.5rem;
+                border-radius: 10px;
+            }
+            .main-title {
+                font-size: 2.2em;
+            }
+            .main-description {
+                font-size: 1em;
+            }
+            .publish-main-button {
+                font-size: 1em;
+                padding: 0.9rem 2rem;
+            }
+            .post {
+                padding: 1.2rem;
+            }
+            .modal-content, .admin-modal-content {
+                width: 95%;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+            .modal-button {
+                padding: 0.9rem 1.5rem;
+                font-size: 1em;
+            }
+            .close-button {
+                top: 10px;
+                right: 15px;
+                font-size: 2em;
+            }
+        }
+
+        .footer {
+            background: linear-gradient(90deg, #0a1128 0%, #153b66 100%);
+            color: #d0d7e3;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            font-size: 0.9em;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.15);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        /* 🤖 Estilos del Chatbot 🤖 */
+        #chatbot-toggle-button {
+            position: fixed;
+            bottom: 2.5rem;
+            right: 2.5rem;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(45deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            font-size: 2.5em;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #chatbot-toggle-button:hover {
+            background: linear-gradient(45deg, #0056b3 0%, #003f80 100%);
+            transform: translateY(-3px) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+        }
+
+        .chat-container {
+            position: fixed;
+            bottom: 10rem;
+            right: 2.5rem;
+            width: 380px;
+            height: 500px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            z-index: 1001;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            animation: slideInUp 0.4s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #fefefe;
+            border-bottom: 1px solid #eee;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 1rem;
+            background-color: #f5f7fa;
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input-container input {
+            flex-grow: 1;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            border: 1px solid #dcdcdc;
+            outline: none;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .chat-input-container input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(93, 120, 255, 0.2);
+        }
+
+        .chat-input-container button {
+            background: linear-gradient(45deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.3rem;
+            border-radius: 25px;
+            margin-left: 0.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .chat-input-container button:hover {
+            background: linear-gradient(45deg, #0056b3 0%, #003f80 100%);
+            transform: translateY(-1px);
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            font-size: 0.95em;
+            line-height: 1.4;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background-color: #e3f2fd;
+            color: #212121;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background-color: #e8f5e9;
+            color: #212121;
+            border-bottom-left-radius: 5px;
+        }
+
+        /* Estilos para el panel de administración */
+        .admin-modal-content {
+            max-width: 1000px; /* Ancho más grande para la tabla */
+            width: 95%;
+            text-align: left;
+        }
+
+        .admin-modal-content h2 {
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 2em;
+            font-weight: 700;
+        }
+
+        .admin-modal-content .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .admin-modal-content .filter-container select,
+        .admin-modal-content .filter-container button {
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+            font-size: 0.95em;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+        .admin-modal-content .filter-container select:focus,
+        .admin-modal-content .filter-container button:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(93, 120, 255, 0.2);
+            outline: none;
+        }
+
+        #apply-filters-button {
+            background: linear-gradient(45deg, #1abc9c 0%, #16a085 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+        }
+        #apply-filters-button:hover {
+            background: linear-gradient(45deg, #16a085 0%, #138d75 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(26, 188, 156, 0.3);
+        }
+
+        .admin-modal-content table {
+            width: 100%;
+            border-collapse: separate; /* Para bordes redondeados en celdas */
+            border-spacing: 0;
+            margin-top: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden; /* Asegura que los bordes redondeados se vean */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-modal-content th, .admin-modal-content td {
+            border: 1px solid #e0e0e0;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 0.95em;
+        }
+
+        .admin-modal-content th {
+            background-color: #e9ecef;
+            font-weight: 700;
+            color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .admin-modal-content tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .admin-modal-content tbody tr:hover {
+            background-color: #eef2ff;
+            transition: background-color 0.2s ease;
+        }
+
+        .admin-modal-content .delete-user-history-button,
+        .admin-modal-content .delete-all-history-button,
+        .admin-modal-content .download-csv-button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            white-space: nowrap;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .admin-modal-content .delete-user-history-button {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        .admin-modal-content .delete-user-history-button:hover {
+            background-color: #ff4757;
+            transform: translateY(-1px);
+        }
+
+        .admin-modal-content .delete-all-history-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+        .admin-modal-content .delete-all-history-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+
+        .admin-modal-content .download-csv-button {
+            background: linear-gradient(45deg, var(--success-color) 0%, #218838 100%);
+            color: white;
+        }
+        .admin-modal-content .download-csv-button:hover {
+            background: linear-gradient(45deg, #218838 0%, #1e7e34 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <img id="profile-pic" src="https://via.placeholder.com/50/FFC107/000000?text=JD" alt="Foto de perfil" class="profile-pic">
+            <div class="user-info">
+                <span id="user-email">cargando@udep.pe</span>
+                <span id="user-role">Cargando rol...</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="admin-button" class="button admin-button hidden">
+                <span class="material-icons"></span> Admin
+            </button>
+            <a href="RedUni2.html" class="button back-button">
+                🔙 Volver atrás
+            </a>
+            <a href="index.html" class="button logout-button">
+                🚪 Cerrar sesión
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="main-title">Encuentra tu Mentoría Perfecta</h1>
+        <p class="main-description">
+            Conéctate con estudiantes avanzados para recibir apoyo académico o comparte tus conocimientos como mentor. Desde los primeros ciclos hasta los más avanzados, la ayuda está a un clic.
+        </p>
+        <button id="publish-button" class="button publish-main-button">
+            ✨ Publicar una Solicitud
+        </button>
+
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="Buscar por curso o autor...">
+            <select id="cycle-filter">
+                <option value="">Todos los ciclos</option>
+            </select>
+        </div>
+
+        <div class="posts-container">
+            <div class="column need-mentor">
+                <h2>Necesito un Mentor</h2>
+                <div id="need-mentor-posts" class="posts-list"></div>
+            </div>
+            <div class="column offer-mentor">
+                <h2>Ofrezco Mentoría</h2>
+                <div id="offer-mentor-posts" class="posts-list"></div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="footer">
+        <p>Carter Tecnológico &bull; Universidad de Piura</p>
+        <p>Campus Universitario &copy; 2024 Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="publish-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="publish-modal">&times;</span>
+            <h2 id="modal-title">Crear publicación de Mentoría</h2>
+            <div id="initial-buttons" class="modal-buttons">
+                <button id="want-mentor-button" class="modal-button">✅ Quiero ser mentor</button>
+                <button id="need-mentor-button" class="modal-button">🙋 Necesito un mentor</button>
+            </div>
+            <form id="publish-form" class="hidden">
+                <input type="hidden" id="postId">
+                <label for="cycle-select">Selecciona el ciclo:</label>
+                <select id="cycle-select"></select>
+                <label for="course-input">Curso:</label>
+                <input type="text" id="course-input" required>
+                <label for="description-textarea">Descripción (máx. 200 caracteres):</label>
+                <textarea id="description-textarea" rows="4" maxlength="200" required></textarea>
+                <label for="phone-input">Número de teléfono (WhatsApp):</label>
+                <input type="tel" id="phone-input" pattern="[0-9]{9,}" placeholder="Ej: 987654321" required>
+                <button type="submit" class="button">Publicar Mentoría</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="admin-modal-content">
+            <span class="close-button" data-modal="admin-modal">&times;</span>
+            <h2>Panel de Administración de Clicks</h2>
+            <div class="filter-container">
+                <label for="admin-year-filter">Año:</label>
+                <select id="admin-year-filter"></select>
+                <label for="admin-month-filter">Mes:</label>
+                <select id="admin-month-filter"></select>
+                <button id="apply-filters-button" class="button">Aplicar Filtros</button>
+                <button id="download-csv-button" class="button download-csv-button">Descargar CSV</button>
+                <button id="delete-all-history-button" class="button delete-all-history-button">Eliminar Todo</button>
+            </div>
+            <div class="table-container">
+                <table id="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Correo de quien accedió</th>
+                            <th>Correo del mentor</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+    <button id="chatbot-toggle-button">🤖</button>
+    <div id="chatbot-container" class="chat-container hidden">
+        <div class="chat-header">
+            <h3>Chatbot de Mentoría UDEP</h3>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Pregunta sobre mentorías...">
+            <button id="send-button">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // Lógica de JavaScript
+        const userEmail = localStorage.getItem('currentUserEmail');
+        let userRole = localStorage.getItem('userRole');
+
+        // Redireccionar si no hay sesión
+        if (!userEmail) {
+            alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+            window.location.href = 'index.html';
+        }
+
+        // Determinar el rol para mostrar en la interfaz
+        const isAdmin = userRole === 'admin';
+        if (isAdmin) {
+            userRole = 'Administrador';
+        } else if (userRole === 'asesor') {
+            userRole = 'Asesor';
+        } else {
+            userRole = 'Alumno';
+        }
+        
+        // Elementos del DOM
+        const profilePic = document.getElementById('profile-pic');
+        const userEmailSpan = document.getElementById('user-email');
+        const userRoleSpan = document.getElementById('user-role');
+        const publishButton = document.getElementById('publish-button');
+        const publishModal = document.getElementById('publish-modal');
+        const adminButton = document.getElementById('admin-button');
+        const adminModal = document.getElementById('admin-modal');
+        const closeButtons = document.querySelectorAll('.close-button');
+        const wantMentorButton = document.getElementById('want-mentor-button');
+        const needMentorButton = document.getElementById('need-mentor-button');
+        const initialButtons = document.getElementById('initial-buttons');
+        const publishForm = document.getElementById('publish-form');
+        const modalTitle = document.getElementById('modal-title');
+        const postIdInput = document.getElementById('postId');
+        const cycleSelect = document.getElementById('cycle-select');
+        const courseInput = document.getElementById('course-input');
+        const descriptionTextarea = document.getElementById('description-textarea');
+        const phoneInput = document.getElementById('phone-input');
+        const needMentorPostsContainer = document.getElementById('need-mentor-posts');
+        const offerMentorPostsContainer = document.getElementById('offer-mentor-posts');
+        const searchInput = document.getElementById('search-input');
+        const cycleFilter = document.getElementById('cycle-filter');
+
+        // Constante para la duración de las publicaciones (3 minutos = 180,000 ms)
+        const MAX_POST_DURATION_MS = 180 * 1000; 
+
+        // Cargar posts desde localStorage
+        let posts = JSON.parse(localStorage.getItem('posts')) || [];
+
+        // Mostrar información del usuario
+        userEmailSpan.textContent = userEmail;
+        userRoleSpan.textContent = userRole;
+
+        // Mostrar botón de Admin si el usuario es administrador
+        if (isAdmin) {
+            adminButton.classList.remove('hidden');
+        }
+
+        // Llenar select de ciclos (1 a 10) para publicar y filtrar
+        for (let i = 1; i <= 10; i++) {
+            const optionPublish = document.createElement('option');
+            optionPublish.value = i;
+            optionPublish.textContent = `Ciclo ${i}`;
+            cycleSelect.appendChild(optionPublish);
+
+            const optionFilter = document.createElement('option');
+            optionFilter.value = i;
+            optionFilter.textContent = `Ciclo ${i}`;
+            cycleFilter.appendChild(optionFilter);
+        }
+
+        // Event listener para abrir modal de publicación
+        publishButton.addEventListener('click', () => {
+            modalTitle.textContent = "Crear publicación de Mentoría";
+            initialButtons.classList.remove('hidden');
+            publishForm.classList.add('hidden');
+            publishForm.reset();
+            postIdInput.value = '';
+            publishModal.style.display = 'flex';
+        });
+
+        // Event listener para abrir modal de administración
+        adminButton.addEventListener('click', () => {
+            adminModal.style.display = 'flex';
+            renderAdminPanel(); // Renderizar el panel al abrirlo
+        });
+
+        // Event listeners para cerrar modales con el botón 'x'
+        closeButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const modalId = event.target.dataset.modal;
+                document.getElementById(modalId).style.display = 'none';
+            });
+        });
+
+        // Event listener para cerrar modales al hacer clic fuera de ellos
+        window.addEventListener('click', (event) => {
+            if (event.target === publishModal) {
+                publishModal.style.display = 'none';
+            }
+            if (event.target === adminModal) {
+                adminModal.style.display = 'none';
+            }
+        });
+
+        // Event listeners para los botones "Quiero ser mentor" y "Necesito un mentor"
+        wantMentorButton.addEventListener('click', () => {
+            showForm('offer');
+        });
+
+        needMentorButton.addEventListener('click', () => {
+            showForm('need');
+        });
+
+        // Función para mostrar el formulario de publicación
+        function showForm(type) {
+            initialButtons.classList.add('hidden');
+            publishForm.classList.remove('hidden');
+            publishForm.dataset.type = type;
+        }
+
+        // Event listener para enviar el formulario de publicación
+        publishForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const postId = postIdInput.value;
+
+            const newPostData = {
+                author: userEmail,
+                cycle: cycleSelect.value,
+                course: courseInput.value,
+                description: descriptionTextarea.value,
+                phone: phoneInput.value,
+                type: publishForm.dataset.type,
+            };
+
+            if (postId) { // Si hay un postId, estamos editando
+                const postIndex = posts.findIndex(p => p.id == postId);
+                if (postIndex !== -1) {
+                    posts[postIndex] = { ...posts[postIndex], ...newPostData };
+                }
+            } else { // Si no, es una nueva publicación
+                const newPost = {
+                    id: Date.now(), // ID único basado en el timestamp
+                    ...newPostData,
+                    createdAt: new Date().toISOString() // Fecha de creación
+                };
+                posts.push(newPost);
+            }
+
+            savePosts();
+            renderPosts();
+            publishModal.style.display = 'none';
+            publishForm.reset();
+        });
+
+        // Guardar posts en localStorage
+        function savePosts() {
+            localStorage.setItem('posts', JSON.stringify(posts));
+        }
+
+        // Event listeners para filtros de búsqueda
+        searchInput.addEventListener('input', () => {
+            renderPosts();
+        });
+
+        cycleFilter.addEventListener('change', () => {
+            renderPosts();
+        });
+
+        // Renderizar las publicaciones en las columnas correspondientes
+        function renderPosts() {
+            needMentorPostsContainer.innerHTML = '';
+            offerMentorPostsContainer.innerHTML = '';
+
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedCycle = cycleFilter.value;
+
+            const filteredPosts = posts.filter(post => {
+                const matchesSearch = post.course.toLowerCase().includes(searchTerm) || post.author.toLowerCase().includes(searchTerm);
+                const matchesCycle = selectedCycle === '' || post.cycle == selectedCycle;
+                return matchesSearch && matchesCycle;
+            });
+
+            filteredPosts.forEach(post => {
+                const postElement = createPostElement(post);
+                if (post.type === 'need') {
+                    needMentorPostsContainer.appendChild(postElement);
+                } else {
+                    offerMentorPostsContainer.appendChild(postElement);
+                }
+            });
+        }
+
+        // Crear el elemento HTML para una publicación
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.classList.add('post');
+            postDiv.setAttribute('data-id', post.id);
+
+            const isAuthor = post.author === userEmail;
+
+            const whatsappUrl = `https://wa.me/51${post.phone}`; // Asumiendo código de país 51 para Perú
+
+            postDiv.innerHTML = `
+                <div class="post-meta">
+                    <strong>${post.author}</strong>
+                    <span>Ciclo ${post.cycle}</span>
+                </div>
+                <h4>${post.course}</h4>
+                <p class="post-description">${post.description}</p>
+                <div class="post-actions">
+                    <a href="${whatsappUrl}" target="_blank" class="button contact-button" data-author-email="${post.author}" data-post-id="${post.id}">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+                        Contactar
+                    </a>
+                    ${(isAuthor || isAdmin) ? `<button class="edit-button" data-id="${post.id}">Editar</button>` : ''}
+                    ${(isAuthor || isAdmin) ? `<button class="delete-button" data-id="${post.id}">Eliminar</button>` : ''}
+                </div>
+                <div class="timer"></div>
+            `;
+            return postDiv;
+        }
+
+        // Manejar clics en los botones de editar y eliminar
+        document.addEventListener('click', (event) => {
+            if (event.target.classList.contains('edit-button')) {
+                const postId = event.target.dataset.id;
+                editPost(postId);
+            }
+            if (event.target.classList.contains('delete-button')) {
+                const postId = event.target.dataset.id;
+                deletePost(postId);
+            }
+            // Log de clics al botón de Contactar
+            if (event.target.closest('.contact-button')) {
+                const contactButton = event.target.closest('.contact-button');
+                const contactedEmail = contactButton.dataset.authorEmail;
+                const postId = contactButton.dataset.postId;
+                logContactClick(userEmail, contactedEmail, postId);
+            }
+        });
+
+        // Rellenar formulario para editar una publicación
+        function editPost(id) {
+            const postToEdit = posts.find(post => post.id == id);
+            if (!postToEdit) return;
+
+            modalTitle.textContent = "Editar publicación";
+            initialButtons.classList.add('hidden');
+            publishForm.classList.remove('hidden');
+
+            postIdInput.value = postToEdit.id;
+            cycleSelect.value = postToEdit.cycle;
+            courseInput.value = postToEdit.course;
+            descriptionTextarea.value = postToEdit.description;
+            phoneInput.value = postToEdit.phone;
+            publishForm.dataset.type = postToEdit.type;
+
+            publishModal.style.display = 'flex';
+        }
+
+        // Eliminar una publicación
+        function deletePost(id) {
+            if (confirm("¿Estás seguro de que quieres eliminar esta publicación?")) {
+                posts = posts.filter(post => post.id != id);
+                savePosts();
+                renderPosts();
+            }
+        }
+
+        // Actualizar temporizadores de las publicaciones y eliminar si expiraron
+        function updateTimers() {
+            const now = new Date();
+            let postsChanged = false;
+
+            posts = posts.filter(post => {
+                const createdAt = new Date(post.createdAt);
+                const elapsedMilliseconds = now - createdAt;
+                const remainingMilliseconds = MAX_POST_DURATION_MS - elapsedMilliseconds;
+                const remainingSeconds = Math.floor(remainingMilliseconds / 1000);
+
+                const postElement = document.querySelector(`.post[data-id='${post.id}']`);
+                if (!postElement) return true; // Si el elemento no existe en el DOM, no lo filtramos aún
+
+                const timerElement = postElement.querySelector('.timer');
+                
+                if (remainingSeconds <= 0) {
+                    postsChanged = true;
+                    return false; // Eliminar la publicación si el tiempo ha expirado
+                } else if (remainingSeconds <= 60) {
+                    timerElement.classList.add('danger');
+                    timerElement.classList.remove('warning');
+                    timerElement.textContent = "🚨 ¡Se va a eliminar pronto! Actúa ahora.";
+                } else if (remainingSeconds <= 120) {
+                    timerElement.classList.add('warning');
+                    timerElement.classList.remove('danger');
+                    timerElement.textContent = "⌛ ¡Pronto se eliminará! Actúa rápido.";
+                } else {
+                    const minutes = Math.floor(remainingSeconds / 60);
+                    const seconds = Math.floor(remainingSeconds % 60);
+                    timerElement.textContent = `Tiempo restante: ${minutes}m ${seconds}s`;
+                    timerElement.classList.remove('warning', 'danger');
+                }
+                return true;
+            });
+
+            if (postsChanged) {
+                savePosts();
+                renderPosts();
+            }
+        }
+
+        // Iniciar actualización de temporizadores cada segundo
+        setInterval(updateTimers, 1000);
+
+        // Renderizar publicaciones al cargar la página
+        renderPosts();
+
+        // 🤖 Lógica del Chatbot 🤖
+        const chatbotToggleButton = document.getElementById('chatbot-toggle-button');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-button');
+        
+        let recommendedPosts = new Set(); 
+
+        chatbotToggleButton.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('hidden');
+        });
+
+        sendButton.addEventListener('click', () => {
+            handleUserMessage();
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleUserMessage();
+            }
+        });
+
+        function handleUserMessage() {
+            const userMessage = chatInput.value.trim();
+            if (userMessage === '') return;
+
+            addMessage(userMessage, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const botResponse = getBotResponse(userMessage);
+                addMessage(botResponse, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender);
+            messageElement.textContent = text;
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Scroll automático al final
+        }
+
+        function getBotResponse(message) {
+            const lowerCaseMessage = message.toLowerCase();
+            let response = 'Hola, estoy aquí para ayudarte a encontrar una mentoría. ¿Qué curso, ciclo o mentoría necesitas?';
+
+            // Buscar coincidencias con los posts existentes
+            const match = posts.find(post => 
+                lowerCaseMessage.includes(post.course.toLowerCase()) || 
+                lowerCaseMessage.includes(post.author.toLowerCase()) ||
+                lowerCaseMessage.includes(`ciclo ${post.cycle}`)
+            );
+
+            if (match) {
+                response = `¡He encontrado algo! Hay una publicación de ${match.author} para el curso de ${match.course} (Ciclo ${match.cycle}). Descripción: "${match.description}". Puedes contactarlo al ${match.phone}.`;
+            } else {
+                // Si no hay coincidencia, recomendar una publicación aleatoria no recomendada antes
+                const availablePosts = posts.filter(post => !recommendedPosts.has(post.id));
+
+                if (availablePosts.length > 0) {
+                    const randomIndex = Math.floor(Math.random() * availablePosts.length);
+                    const recommendedPost = availablePosts[randomIndex];
+                    recommendedPosts.add(recommendedPost.id); // Añadir a la lista de recomendados
+
+                    response = `Lo siento, no pude encontrar lo que buscas. Pero te podría interesar una publicación sobre el curso de ${recommendedPost.course} del Ciclo ${recommendedPost.cycle}. Descripción: "${recommendedPost.description}".`;
+                } else {
+                    // Si ya se recomendaron todos los posts, reiniciar la lista
+                    response = `No pude encontrar lo que buscas. Por ahora no tengo otras publicaciones para recomendarte. Intenta buscar por otro curso.`;
+                    recommendedPosts.clear();
+                }
+            }
+            return response;
+        }
+
+        // 📊 Lógica del Panel de Administración 📊
+        const adminTableBody = document.getElementById('admin-table-body');
+        const adminYearFilter = document.getElementById('admin-year-filter');
+        const adminMonthFilter = document.getElementById('admin-month-filter');
+        const applyFiltersButton = document.getElementById('apply-filters-button');
+        const deleteAllHistoryButton = document.getElementById('delete-all-history-button');
+        const downloadCsvButton = document.getElementById('download-csv-button');
+
+        const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        // Registrar un clic de contacto
+        function logContactClick(clickedBy, contacted, postId) {
+            let clicks = JSON.parse(localStorage.getItem('contactClicks')) || [];
+            
+            // Verificar si el mismo usuario ya hizo clic en la misma publicación
+            const existingClick = clicks.find(click => click.clickedBy === clickedBy && click.contacted === contacted && click.postId === postId);
+            if (existingClick) {
+                console.log("Clic duplicado, no se registrará.");
+                return;
+            }
+
+            const now = new Date();
+            clicks.push({
+                clickedBy,
+                contacted,
+                postId,
+                date: now.toISOString(),
+            });
+            localStorage.setItem('contactClicks', JSON.stringify(clicks));
+        }
+
+        // Renderizar el panel de administración con los filtros aplicados
+        function renderAdminPanel() {
+            if (!isAdmin) return;
+
+            adminTableBody.innerHTML = '';
+            const allClicks = JSON.parse(localStorage.getItem('contactClicks')) || [];
+            const selectedYear = adminYearFilter.value;
+            const selectedMonth = adminMonthFilter.value;
+
+            const filteredClicks = allClicks.filter(click => {
+                const clickDate = new Date(click.date);
+                const yearMatch = selectedYear === "" || clickDate.getFullYear().toString() === selectedYear;
+                const monthMatch = selectedMonth === "" || clickDate.getMonth().toString() === selectedMonth;
+                return yearMatch && monthMatch;
+            });
+
+            // Llenar la tabla del panel de administración con la información detallada
+            filteredClicks.forEach(click => {
+                const row = document.createElement('tr');
+                const clickDate = new Date(click.date).toLocaleString('es-ES', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                row.innerHTML = `
+                    <td>${click.clickedBy}</td>
+                    <td>${click.contacted}</td>
+                    <td>${clickDate}</td>
+                    <td><button class="delete-user-history-button" data-email-clicked="${click.clickedBy}" data-email-contacted="${click.contacted}" data-post-id="${click.postId}">Eliminar</button></td>
+                `;
+                adminTableBody.appendChild(row);
+            });
+        }
+
+        // Generar opciones de años dinámicamente (+- 10 años del actual)
+        function generateYearOptions() {
+            const currentYear = new Date().getFullYear();
+            const startYear = currentYear - 10;
+            const endYear = currentYear + 10;
+
+            let yearOptions = '<option value="">Todos los años</option>';
+            for (let year = startYear; year <= endYear; year++) {
+                yearOptions += `<option value="${year}" ${year === currentYear ? 'selected' : ''}>${year}</option>`;
+            }
+            adminYearFilter.innerHTML = yearOptions;
+        }
+
+        // Generar opciones de meses
+        function generateMonthOptions() {
+            let monthOptions = '<option value="">Todos los meses</option>';
+            MONTHS.forEach((month, index) => {
+                monthOptions += `<option value="${index}">${month}</option>`;
+            });
+            adminMonthFilter.innerHTML = monthOptions;
+        }
+        
+        // Inicializar filtros de año y mes
+        generateYearOptions();
+        generateMonthOptions();
+
+        // Event listener para el botón "Aplicar Filtros"
+        applyFiltersButton.addEventListener('click', renderAdminPanel);
+
+        // Event listener para eliminar todo el historial de clics
+        deleteAllHistoryButton.addEventListener('click', () => {
+            if (confirm("¿Estás seguro de que quieres eliminar TODO el historial de clics? Esta acción no se puede deshacer.")) {
+                localStorage.removeItem('contactClicks');
+                renderAdminPanel();
+            }
+        });
+
+        // Event listener para eliminar historial de un clic específico
+        document.addEventListener('click', (event) => {
+            if (event.target.classList.contains('delete-user-history-button')) {
+                const clickedEmail = event.target.dataset.emailClicked;
+                const contactedEmail = event.target.dataset.emailContacted;
+                const postId = event.target.dataset.postId;
+
+                if (confirm(`¿Estás seguro de que quieres eliminar este clic del historial de ${clickedEmail} a ${contactedEmail}?`)) {
+                    let allClicks = JSON.parse(localStorage.getItem('contactClicks')) || [];
+                    
+                    // Filtrar el clic específico
+                    const updatedClicks = allClicks.filter(click => 
+                        !(click.clickedBy === clickedEmail && click.contacted === contactedEmail && click.postId == postId)
+                    );
+                    
+                    localStorage.setItem('contactClicks', JSON.stringify(updatedClicks));
+                    renderAdminPanel();
+                }
+            }
+        });
+
+        // Event listener para descargar historial como CSV
+        downloadCsvButton.addEventListener('click', () => {
+            const table = document.getElementById('admin-table');
+            let csv = [];
+            const rows = table.querySelectorAll('tr');
+            
+            for (const row of rows) {
+                const cols = row.querySelectorAll('th, td');
+                const rowData = [];
+                for (const col of cols) {
+                    const text = col.innerText.replace(/"/g, '""'); // Escapar comillas dobles
+                    rowData.push(`"${text}"`);
+                }
+                csv.push(rowData.join(','));
+            }
+            
+            const csvString = csv.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'historial_clics_mentoria.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+    </script>
+</body>
+</html>

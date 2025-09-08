@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Cursos Educativos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Nuevos Estilos de la Barra Superior --- */
+        :root {
+            --primary-color: #003366; /* Azul Oscuro UDEP */
+            --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+            --accent-color: #ffc107; /* Amarillo para resaltar */
+            --success-color: #28a745; /* Verde para acciones positivas */
+            --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+            --warning-color: #ffc107; /* Amarillo para advertencias */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0e1;
+            --bg-light: #f4f7f6;
+            --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Estilos Generales --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Barra Superior (Header) --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info span:first-child {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.85em;
+            color: #d0d7e3;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .button,
+        .add-pdf-btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: var(--button-shadow);
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: white;
+        }
+
+        .button:hover,
+        .add-pdf-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .add-pdf-btn {
+            background: linear-gradient(45deg, #2575fc 0%, #6a11cb 100%);
+        }
+
+       
+
+        .back-button {
+            background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+        }
+        
+        .hidden { 
+             display: none !important; 
+         }
+
+        /* Estilos para el texto editable */
+        [contenteditable="true"]:hover {
+            outline: 1px dashed var(--accent-color);
+            cursor: text;
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px solid var(--accent-color);
+            cursor: text;
+        }
+
+        /* --- Estilos del Contenido Principal --- */
+        .main-content {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-dark);
+        }
+
+        .section-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Secciones de cursos */
+        .course-section {
+            margin-bottom: 50px;
+        }
+
+        .course-section h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .course-section h2 .edit-icon, .course-card h3 .edit-icon {
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #5d78ff;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .course-section h2 .edit-icon:hover, .course-card h3 .edit-icon:hover {
+            color: #2575fc;
+        }
+
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .course-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .subsection {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .subsection:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .subsection h4 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .subsection h4 i {
+            margin-right: 10px;
+            color: #6a11cb;
+        }
+
+        .publication {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .publication:hover {
+            background-color: #eef2f7;
+            transform: translateX(5px);
+        }
+
+        .publication h5 {
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+
+        .publication p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .publication a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .publication a:hover {
+            text-decoration: underline;
+        }
+
+        .publication .date {
+            font-size: 0.8rem;
+            color: #95a5a6;
+            text-align: right;
+        }
+        
+        .publication .publisher-info {
+            font-size: 0.8rem;
+            color: #5d78ff;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .publication .timer {
+            font-size: 0.8rem;
+            color: var(--danger-color);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .publication-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none; /* Ocultar por defecto */
+            gap: 5px;
+        }
+
+        .publication:hover .publication-actions {
+            display: flex;
+        }
+
+        .publication-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #95a5a6;
+            transition: color 0.2s ease;
+        }
+
+        .publication-actions button:hover {
+            color: var(--primary-color);
+        }
+
+        .publication-actions .edit-btn:hover {
+            color: #ffc107;
+        }
+        
+        .publication-actions .delete-btn:hover {
+            color: var(--danger-color);
+        }
+
+        /* Modal de Subida de PDF */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            transform: translateY(-50px);
+            animation: fadeIn 0.3s forwards;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .modal-content .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-content h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .modal-content input[type="text"],
+        .modal-content select,
+        .modal-content input[type="file"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .modal-content input[type="file"] {
+            background-color: #f8f9fa;
+        }
+
+        .modal-content button[type="submit"] {
+            background-color: #2575fc;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .modal-content button[type="submit"]:hover {
+            background-color: #1a5bb8;
+        }
+
+        /* Pie de página */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 5% 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 1.2rem 1rem;
+            }
+            .header-right {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+            .courses-container {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+            <div class="user-info">
+                <span>¡Hola, <span id="user-name">Usuario</span>!</span>
+                <span><span id="user-role">Rol</span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="bibliotecas-academicas.html" class="button back-button">
+                <i class="material-icons">arrow_back</i>
+                Volver
+            </a>
+            <button class="button add-pdf-btn" id="add-pdf-btn">
+                <i class="fas fa-plus"></i>
+                Agregar
+            </button>
+            
+            <a href="index.html" class="button logout-button">
+                <i class="material-icons">exit_to_app</i>
+                Salir
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="section-title">
+            <h1>Plataforma de Cursos Educativos</h1>
+            <p>Accede a todos los recursos de tus cursos en un solo lugar</p>
+        </div>
+
+        <div class="course-section">
+            <h2 contenteditable="false" data-course-name="Curso 1" data-course-id="matematicas">Curso 1<i class="fas fa-edit edit-icon hidden"></i></h2>
+            <div class="courses-container" data-course="matematicas">
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Trabajos" data-category-id="trabajos">Trabajos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="trabajos">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Tarea 1: Álgebra Lineal</h5>
+                                <p>Resolver los ejercicios de la página 45 hasta la 48.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 12/05/2023</div>
+                            </div>
+                            <div class="publication">
+                                <h5>Proyecto Final</h5>
+                                <p>En grupos de 3 personas, desarrollar el proyecto de aplicaciones matemáticas.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 10/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Exámenes" data-category-id="examenes">Exámenes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="examenes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Examen Parcial</h5>
+                                <p>Fecha: 25/05/2023 - Horario: 14:00 a 16:00</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 05/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Controles" data-category-id="controles">Controles<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="controles">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Control de Lectura 3</h5>
+                                <p>Capítulos 5 y 6 del libro de texto.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 08/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Apuntes" data-category-id="apuntes">Apuntes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="apuntes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Apuntes de Clase: Derivadas</h5>
+                                <p>Resumen de todos los conceptos vistos en clase.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 15/05/2023</div>
+                            </div>
+                            <div class="publication">
+                                <h5>Formulario de Matemáticas</h5>
+                                <p>Todas las fórmulas que necesitarás para el parcial.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 12/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Ejercicios Resueltos" data-category-id="ejercicios">Ejercicios Resueltos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="ejercicios">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Ejercicios de Límites</h5>
+                                <p>20 ejercicios resueltos paso a paso.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 18/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-section">
+            <h2 contenteditable="false" data-course-name="Curso 2" data-course-id="fisica">Curso 2<i class="fas fa-edit edit-icon hidden"></i></h2>
+            <div class="courses-container" data-course="fisica">
+                 <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Trabajos" data-category-id="trabajos">Trabajos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="trabajos">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Informe de Laboratorio 2</h5>
+                                <p>Entrega: 20/05/2023</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 10/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Exámenes" data-category-id="examenes">Exámenes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="examenes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Examen Final</h5>
+                                <p>Revisar los temas de Relatividad y Cuántica.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 15/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Controles" data-category-id="controles">Controles<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="controles">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Control 1: Mecánica Cuántica</h5>
+                                <p>Capítulos 1 y 2 del libro de texto.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 03/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Apuntes" data-category-id="apuntes">Apuntes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="apuntes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Apuntes de clase: Efecto fotoeléctrico</h5>
+                                <p>Notas de la clase del 18/05/2023.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 18/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Ejercicios Resueltos" data-category-id="ejercicios">Ejercicios Resueltos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="ejercicios">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Problemas de Relatividad</h5>
+                                <p>Soluciones a los problemas de la guía de estudio.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 16/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-section">
+            <h2 contenteditable="false" data-course-name="Curso 3" data-course-id="quimica">Curso 3<i class="fas fa-edit edit-icon hidden"></i></h2>
+            <div class="courses-container" data-course="quimica">
+                 <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Trabajos" data-category-id="trabajos">Trabajos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="trabajos">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Guía de ejercicios 1</h5>
+                                <p>Guía de ejercicios sobre nomenclatura.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 10/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Exámenes" data-category-id="examenes">Exámenes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="examenes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Simulacro de Examen</h5>
+                                <p>Simulacro para el parcial de fin de semestre.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 15/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Controles" data-category-id="controles">Controles<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="controles">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Control de laboratorio 3</h5>
+                                <p>Procedimientos del laboratorio de síntesis.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 03/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Apuntes" data-category-id="apuntes">Apuntes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="apuntes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Clase de Benceno y derivados</h5>
+                                <p>Apuntes sobre los anillos aromáticos.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 18/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Ejercicios Resueltos" data-category-id="ejercicios">Ejercicios Resueltos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="ejercicios">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Reacciones de sustitución</h5>
+                                <p>Ejemplos de reacciones de sustitución nucleofílica.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 16/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-section">
+            <h2 contenteditable="false" data-course-name="Curso 4" data-course-id="historia">Curso 4<i class="fas fa-edit edit-icon hidden"></i></h2>
+            <div class="courses-container" data-course="historia">
+                 <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Trabajos" data-category-id="trabajos">Trabajos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="trabajos">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Ensayo sobre la Primera Guerra Mundial</h5>
+                                <p>Análisis de las causas y consecuencias.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 10/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Exámenes" data-category-id="examenes">Exámenes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="examenes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Examen del siglo XIX</h5>
+                                <p>Temas sobre la industrialización y colonialismo.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 15/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Controles" data-category-id="controles">Controles<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="controles">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Control de Lectura 1: Revolución Francesa</h5>
+                                <p>Resumen del capítulo 3 del libro.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 03/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Apuntes" data-category-id="apuntes">Apuntes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="apuntes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Esquemas de la Edad Media</h5>
+                                <p>Diagramas cronológicos y eventos clave.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 18/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Ejercicios Resueltos" data-category-id="ejercicios">Ejercicios Resueltos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="ejercicios">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Preguntas de examen resueltas</h5>
+                                <p>Respuestas a preguntas frecuentes.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 16/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-section">
+            <h2 contenteditable="false" data-course-name="Curso 5" data-course-id="programacion">Curso 5<i class="fas fa-edit edit-icon hidden"></i></h2>
+            <div class="courses-container" data-course="programacion">
+                 <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Trabajos" data-category-id="trabajos">Trabajos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="trabajos">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Proyecto de Portafolio</h5>
+                                <p>Creación de un portafolio personal con HTML, CSS y JS.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 10/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Exámenes" data-category-id="examenes">Exámenes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="examenes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Examen Práctico JavaScript</h5>
+                                <p>Desarrollo de una mini-aplicación.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 15/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Controles" data-category-id="controles">Controles<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="controles">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Control: Fundamentos de CSS</h5>
+                                <p>Preguntas sobre selectores y box-model.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 03/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Apuntes" data-category-id="apuntes">Apuntes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="apuntes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Conceptos de Flexbox y Grid</h5>
+                                <p>Notas sobre layouts modernos de CSS.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 18/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Ejercicios Resueltos" data-category-id="ejercicios">Ejercicios Resueltos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="ejercicios">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>10 Ejercicios de DOM</h5>
+                                <p>Manipulación del DOM con JavaScript.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 16/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-section">
+            <h2 contenteditable="false" data-course-name="Curso 6" data-course-id="biologia">Curso 6<i class="fas fa-edit edit-icon hidden"></i></h2>
+            <div class="courses-container" data-course="biologia">
+                 <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Trabajos" data-category-id="trabajos">Trabajos<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="trabajos">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Presentación sobre la Mitosis</h5>
+                                <p>Exponer el ciclo de la división celular.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 10/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Exámenes" data-category-id="examenes">Exámenes<i class="fas fa-edit edit-icon hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="examenes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Examen sobre la Célula Eucariota</h5>
+                                <p>Identificación de orgánulos y funciones.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 15/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Controles" data-category-id="controles">Controles<i class="fas fa-edit hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="controles">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Control de lectura: Biomoléculas</h5>
+                                <p>Carbohidratos, lípidos, proteínas y ácidos nucleicos.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 03/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Apuntes" data-category-id="apuntes">Apuntes<i class="fas fa-edit hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="apuntes">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Membrana celular y transporte</h5>
+                                <p>Notas sobre el transporte pasivo y activo.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 18/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header">
+                        <h3 contenteditable="false" data-category-name="Ejercicios Resueltos" data-category-id="ejercicios">Ejercicios Resueltos<i class="fas fa-edit hidden"></i></h3>
+                    </div>
+                    <div class="course-content" data-category="ejercicios">
+                        <div class="subsection">
+                            <div class="publication">
+                                <h5>Ejercicios de genética básica</h5>
+                                <p>Resolución de problemas de herencia.</p>
+                                <div class="publisher-info">Publicado por: Admin</div>
+                                <div class="date">Publicado: 16/05/2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sobre Nosotros</h3>
+                <p>Plataforma educativa dedicada a proporcionar recursos de aprendizaje de calidad para estudiantes.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Cursos</a></li>
+                    <li><a href="#">Recursos</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contáctanos</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Educación 123, Lima</p>
+                <p><i class="fas fa-phone"></i> +51 987 654 321</p>
+                <p><i class="fas fa-envelope"></i> info@learnhub.edu</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2023 LearnHub. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title">Subir un nuevo PDF</h3>
+            <form id="upload-form">
+                <input type="hidden" id="publication-id">
+                <input type="text" id="pdf-title" placeholder="Título de la publicación" required>
+                <input type="text" id="pdf-description" placeholder="Descripción breve" required>
+                <input type="file" id="pdf-file" accept=".pdf" required>
+                <select id="course-select" required></select>
+                <select id="category-select" required></select>
+                <button type="submit" id="submit-btn">Subir PDF</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Función para inicializar el estado del usuario si no existe
+        const initializeUser = () => {
+            const defaultUser = 'alvaro@udep.edu.pe';
+            const defaultRole = 'admin';
+            if (!localStorage.getItem('currentUserEmail')) {
+                localStorage.setItem('currentUserEmail', defaultUser);
+            }
+            if (!localStorage.getItem('userRole')) {
+                localStorage.setItem('userRole', defaultRole);
+            }
+        };
+
+        // Llama a la función de inicialización al cargar el script
+        initializeUser();
+
+        // Obtiene el rol del usuario desde localStorage
+        const USER_ROLE = localStorage.getItem('userRole') || 'alumno';
+        const USER_EMAIL = localStorage.getItem('currentUserEmail');
+        const PUBLISHER_NAME = USER_EMAIL ? USER_EMAIL.split('@')[0].charAt(0).toUpperCase() + USER_EMAIL.split('@')[0].slice(1) : 'Usuario';
+        let publicationsData = {}; // Variable global para almacenar las publicaciones
+
+        // Estructura de datos inicial de las publicaciones predefinidas
+        const initialPublications = {
+            'matematicas': {
+                'trabajos': [
+                    { id: '1', title: 'Tarea 1: Álgebra Lineal', description: 'Resolver los ejercicios de la página 45 hasta la 48.', date: '12/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' },
+                    { id: '2', title: 'Proyecto Final', description: 'En grupos de 3 personas, desarrollar el proyecto de aplicaciones matemáticas.', date: '10/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'examenes': [
+                    { id: '3', title: 'Examen Parcial', description: 'Fecha: 25/05/2023 - Horario: 14:00 a 16:00', date: '05/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'controles': [
+                    { id: '4', title: 'Control de Lectura 3', description: 'Capítulos 5 y 6 del libro de texto.', date: '08/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'apuntes': [
+                    { id: '5', title: 'Apuntes de Clase: Derivadas', description: 'Resumen de todos los conceptos vistos en clase.', date: '15/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' },
+                    { id: '6', title: 'Formulario de Matemáticas', description: 'Todas las fórmulas que necesitarás para el parcial.', date: '12/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'ejercicios': [
+                    { id: '7', title: 'Ejercicios de Límites', description: '20 ejercicios resueltos paso a paso.', date: '18/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ]
+            },
+            'fisica': {
+                'trabajos': [
+                    { id: '8', title: 'Informe de Laboratorio 2', description: 'Entrega: 20/05/2023', date: '10/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'examenes': [
+                    { id: '9', title: 'Examen Final', description: 'Revisar los temas de Relatividad y Cuántica.', date: '15/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'controles': [
+                    { id: '10', title: 'Control 1: Mecánica Cuántica', description: 'Capítulos 1 y 2 del libro de texto.', date: '03/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'apuntes': [
+                    { id: '11', title: 'Apuntes de clase: Efecto fotoeléctrico', description: 'Notas de la clase del 18/05/2023.', date: '18/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'ejercicios': [
+                    { id: '12', title: 'Problemas de Relatividad', description: 'Soluciones a los problemas de la guía de estudio.', date: '16/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ]
+            },
+            'quimica': {
+                'trabajos': [
+                    { id: '13', title: 'Guía de ejercicios 1', description: 'Guía de ejercicios sobre nomenclatura.', date: '10/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'examenes': [
+                    { id: '14', title: 'Simulacro de Examen', description: 'Simulacro para el parcial de fin de semestre.', date: '15/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'controles': [
+                    { id: '15', title: 'Control de laboratorio 3', description: 'Procedimientos del laboratorio de síntesis.', date: '03/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'apuntes': [
+                    { id: '16', title: 'Clase de Benceno y derivados', description: 'Apuntes sobre los anillos aromáticos.', date: '18/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'ejercicios': [
+                    { id: '17', title: 'Reacciones de sustitución', description: 'Ejemplos de reacciones de sustitución nucleofílica.', date: '16/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ]
+            },
+            'historia': {
+                'trabajos': [
+                    { id: '18', title: 'Ensayo sobre la Primera Guerra Mundial', description: 'Análisis de las causas y consecuencias.', date: '10/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'examenes': [
+                    { id: '19', title: 'Examen del siglo XIX', description: 'Temas sobre la industrialización y colonialismo.', date: '15/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'controles': [
+                    { id: '20', title: 'Control de Lectura 1: Revolución Francesa', description: 'Resumen del capítulo 3 del libro.', date: '03/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'apuntes': [
+                    { id: '21', title: 'Esquemas de la Edad Media', description: 'Diagramas cronológicos y eventos clave.', date: '18/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'ejercicios': [
+                    { id: '22', title: 'Preguntas de examen resueltas', description: 'Respuestas a preguntas frecuentes.', date: '16/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ]
+            },
+            'programacion': {
+                'trabajos': [
+                    { id: '23', title: 'Proyecto de Portafolio', description: 'Creación de un portafolio personal con HTML, CSS y JS.', date: '10/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'examenes': [
+                    { id: '24', title: 'Examen Práctico JavaScript', description: 'Desarrollo de una mini-aplicación.', date: '15/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'controles': [
+                    { id: '25', title: 'Control: Fundamentos de CSS', description: 'Preguntas sobre selectores y box-model.', date: '03/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'apuntes': [
+                    { id: '26', title: 'Conceptos de Flexbox y Grid', description: 'Notas sobre layouts modernos de CSS.', date: '18/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'ejercicios': [
+                    { id: '27', title: '10 Ejercicios de DOM', description: 'Manipulación del DOM con JavaScript.', date: '16/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ]
+            },
+            'biologia': {
+                'trabajos': [
+                    { id: '28', title: 'Presentación sobre la Mitosis', description: 'Exponer el ciclo de la división celular.', date: '10/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'examenes': [
+                    { id: '29', title: 'Examen sobre la Célula Eucariota', description: 'Identificación de orgánulos y funciones.', date: '15/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'controles': [
+                    { id: '30', title: 'Control de lectura: Biomoléculas', description: 'Carbohidratos, lípidos, proteínas y ácidos nucleicos.', date: '03/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'apuntes': [
+                    { id: '31', title: 'Membrana celular y transporte', description: 'Notas sobre el transporte pasivo y activo.', date: '18/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ],
+                'ejercicios': [
+                    { id: '32', title: 'Ejercicios de genética básica', description: 'Resolución de problemas de herencia.', date: '16/05/2023', fileLink: null, deletionTime: null, publisherName: 'Admin' }
+                ]
+            }
+        };
+
+        let lastId = 0;
+
+        const loadPublications = () => {
+            const storedPublications = localStorage.getItem('publications');
+            if (!storedPublications) {
+                publicationsData = initialPublications;
+                savePublications(publicationsData);
+            } else {
+                publicationsData = JSON.parse(storedPublications);
+            }
+
+            // Actualizar el último ID
+            Object.values(publicationsData).forEach(course => {
+                Object.values(course).forEach(category => {
+                    category.forEach(pub => {
+                        const currentId = parseInt(pub.id, 10);
+                        if (!isNaN(currentId) && currentId > lastId) {
+                            lastId = currentId;
+                        }
+                    });
+                });
+            });
+        };
+
+        const savePublications = (data) => {
+            localStorage.setItem('publications', JSON.stringify(data));
+        };
+
+        const renderPublications = () => {
+            loadPublications();
+            const courses = document.querySelectorAll('.courses-container');
+            courses.forEach(courseContainer => {
+                const courseId = courseContainer.dataset.course;
+                const courseData = publicationsData[courseId] || {};
+                
+                courseContainer.querySelectorAll('.course-content').forEach(categoryContainer => {
+                    const categoryId = categoryContainer.dataset.category;
+                    const subsection = categoryContainer.querySelector('.subsection');
+                    subsection.innerHTML = ''; // Limpiar publicaciones existentes
+
+                    if (courseData[categoryId]) {
+                        courseData[categoryId].forEach(pub => {
+                            const publicationHTML = createPublicationHTML(pub, courseId, categoryId);
+                            subsection.insertAdjacentHTML('beforeend', publicationHTML);
+                        });
+                    }
+                });
+            });
+            setupEditAndDeleteButtons();
+            startTimers();
+        };
+
+        const createPublicationHTML = (pub, courseId, categoryId) => {
+            const fileLinkHTML = pub.fileLink ? `<a href="${pub.fileLink}" download>Descargar PDF</a>` : '';
+            const actionsHTML = USER_ROLE === 'admin' ? `
+                <div class="publication-actions">
+                    <button class="edit-btn" data-id="${pub.id}" data-course="${courseId}" data-category="${categoryId}"><i class="fas fa-edit"></i></button>
+                    <button class="delete-btn" data-id="${pub.id}" data-course="${courseId}" data-category="${categoryId}"><i class="fas fa-trash"></i></button>
+                </div>` : '';
+            const timerHTML = pub.deletionTime ? `<div class="timer" data-deletion-time="${pub.deletionTime}"></div>` : '';
+            const publisherHTML = `<div class="publisher-info">Publicado por: ${pub.publisherName || 'Desconocido'}</div>`;
+
+            return `
+                <div class="publication" data-id="${pub.id}">
+                    ${actionsHTML}
+                    <h5>${pub.title}</h5>
+                    <p>${pub.description}</p>
+                    ${fileLinkHTML}
+                    ${publisherHTML}
+                    <div class="date">Publicado: ${pub.date}</div>
+                    ${timerHTML}
+                </div>
+            `;
+        };
+
+        const startTimers = () => {
+            document.querySelectorAll('.publication .timer').forEach(timerEl => {
+                const deletionTime = parseInt(timerEl.dataset.deletionTime, 10);
+                const publicationEl = timerEl.closest('.publication');
+                const courseId = publicationEl.closest('.courses-container').dataset.course;
+                const categoryId = publicationEl.closest('.course-content').dataset.category;
+                const publicationId = publicationEl.dataset.id;
+                
+                if (timerEl.intervalId) {
+                    clearInterval(timerEl.intervalId);
+                }
+
+                const updateTimer = () => {
+                    const now = new Date().getTime();
+                    const timeLeft = deletionTime - now;
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timerEl.intervalId);
+                        deletePublication(courseId, categoryId, publicationId);
+                        return;
+                    }
+
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    
+                    if (minutes < 1) {
+                         timerEl.textContent = `Se eliminará pronto: ${seconds}s`;
+                    } else {
+                        timerEl.textContent = `Se eliminará pronto: ${minutes}m ${seconds}s`;
+                    }
+                };
+
+                updateTimer();
+                timerEl.intervalId = setInterval(updateTimer, 1000);
+            });
+        };
+
+        const deletePublication = (courseId, categoryId, publicationId) => {
+            if (publicationsData && publicationsData[courseId] && publicationsData[courseId][categoryId]) {
+                publicationsData[courseId][categoryId] = publicationsData[courseId][categoryId].filter(pub => pub.id !== publicationId);
+                savePublications(publicationsData);
+                renderPublications();
+            }
+        };
+
+        const updateModalOptions = () => {
+            const courseSelect = document.getElementById('course-select');
+            const categorySelect = document.getElementById('category-select');
+            
+            // Usar Set para almacenar opciones únicas
+            const uniqueCourses = new Set();
+            const uniqueCategories = new Set();
+            
+            courseSelect.innerHTML = '<option value="">Selecciona el Curso</option>';
+            categorySelect.innerHTML = '<option value="">Selecciona la Categoría</option>';
+
+            document.querySelectorAll('.course-section h2').forEach(courseTitle => {
+                const courseName = courseTitle.dataset.courseName;
+                const courseId = courseTitle.dataset.courseId;
+                if (!uniqueCourses.has(courseId)) {
+                    uniqueCourses.add(courseId);
+                    const option = document.createElement('option');
+                    option.value = courseId;
+                    option.textContent = courseName;
+                    courseSelect.appendChild(option);
+                }
+            });
+
+            document.querySelectorAll('.course-card h3').forEach(categoryTitle => {
+                const categoryName = categoryTitle.dataset.categoryName;
+                const categoryId = categoryTitle.dataset.categoryId;
+                if (!uniqueCategories.has(categoryId)) {
+                    uniqueCategories.add(categoryId);
+                    const option = document.createElement('option');
+                    option.value = categoryId;
+                    option.textContent = categoryName;
+                    categorySelect.appendChild(option);
+                }
+            });
+        };
+
+        const setupEditAndDeleteButtons = () => {
+            if (USER_ROLE === 'admin') {
+                document.querySelectorAll('.publication').forEach(pubEl => {
+                    const actions = pubEl.querySelector('.publication-actions');
+                    if (actions) actions.style.display = 'flex';
+                });
+            }
+
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    if (confirm('¿Estás seguro de que deseas eliminar esta publicación?')) {
+                        const pubId = e.currentTarget.dataset.id;
+                        const courseId = e.currentTarget.dataset.course;
+                        const categoryId = e.currentTarget.dataset.category;
+                        deletePublication(courseId, categoryId, pubId);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.edit-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const pubId = e.currentTarget.dataset.id;
+                    const courseId = e.currentTarget.dataset.course;
+                    const categoryId = e.currentTarget.dataset.category;
+                    openModalForEdit(pubId, courseId, categoryId);
+                });
+            });
+        };
+
+        const openModalForEdit = (pubId, courseId, categoryId) => {
+            const publication = publicationsData[courseId][categoryId].find(p => p.id === pubId);
+            if (!publication) return;
+
+            const modal = document.getElementById('upload-modal');
+            const form = document.getElementById('upload-form');
+            const modalTitle = document.getElementById('modal-title');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            modalTitle.textContent = 'Editar Publicación';
+            submitBtn.textContent = 'Guardar Cambios';
+            form.querySelector('#publication-id').value = pubId;
+            form.querySelector('#pdf-title').value = publication.title;
+            form.querySelector('#pdf-description').value = publication.description;
+            
+            document.getElementById('pdf-file').removeAttribute('required'); // No es necesario subir un nuevo archivo para editar
+
+            updateModalOptions();
+            form.querySelector('#course-select').value = courseId;
+            form.querySelector('#category-select').value = categoryId;
+            
+            modal.style.display = 'flex';
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPublications();
+            updateModalOptions();
+
+            const uploadBtn = document.getElementById('add-pdf-btn');
+            const modal = document.getElementById('upload-modal');
+            const closeBtn = document.querySelector('.close-btn');
+            const uploadForm = document.getElementById('upload-form');
+
+            // Lógica de usuario y permisos
+            const userNameElement = document.getElementById('user-name');
+            const userRoleElement = document.getElementById('user-role');
+            const adminButton = document.getElementById('admin-button');
+            const profilePic = document.getElementById('profile-pic');
+            
+            if (USER_EMAIL) {
+                userNameElement.textContent = PUBLISHER_NAME;
+            } else {
+                userNameElement.textContent = 'Invitado';
+            }
+
+            if (USER_ROLE === 'admin') {
+                userRoleElement.textContent = 'Administrador';
+                if (adminButton) adminButton.classList.remove('hidden');
+                document.querySelectorAll('.edit-icon').forEach(icon => icon.classList.remove('hidden'));
+                
+                document.querySelectorAll('.course-section h2, .course-card h3').forEach(element => {
+                     element.contentEditable = 'true';
+                     element.addEventListener('focus', () => {
+                         element.classList.add('editing');
+                     });
+                     element.addEventListener('blur', (e) => {
+                         element.classList.remove('editing');
+                         const newName = e.target.textContent.replace('edit', '').trim();
+                         let originalName;
+                         let type;
+                         let id;
+                         if (e.target.tagName === 'H2') {
+                             type = 'course';
+                             originalName = e.target.dataset.courseName;
+                             id = e.target.dataset.courseId;
+                         } else {
+                             type = 'category';
+                             originalName = e.target.dataset.categoryName;
+                             id = e.target.dataset.categoryId;
+                         }
+
+                         if (newName && newName !== originalName) {
+                             updateCourseOrCategoryName(type, id, newName);
+                         } else {
+                             e.target.textContent = originalName;
+                         }
+                     });
+                 });
+            } else if (USER_ROLE === 'asesor') {
+                userRoleElement.textContent = 'Asesor';
+                if (adminButton) adminButton.classList.add('hidden');
+                document.querySelectorAll('.edit-icon').forEach(icon => icon.classList.add('hidden'));
+            } else {
+                userRoleElement.textContent = 'Alumno';
+                if (adminButton) adminButton.classList.add('hidden');
+                document.querySelectorAll('.edit-icon').forEach(icon => icon.classList.add('hidden'));
+                if (uploadBtn) uploadBtn.classList.add('hidden');
+            }
+            profilePic.src = `https://i.pravatar.cc/150?u=${USER_EMAIL}`;
+
+            if (uploadBtn) {
+                uploadBtn.addEventListener('click', () => {
+                    document.getElementById('modal-title').textContent = 'Subir un nuevo PDF';
+                    document.getElementById('submit-btn').textContent = 'Subir PDF';
+                    uploadForm.reset();
+                    document.getElementById('publication-id').value = '';
+                    document.getElementById('pdf-file').setAttribute('required', 'required');
+                    updateModalOptions();
+                    modal.style.display = 'flex';
+                });
+            }
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    modal.style.display = 'none';
+                });
+            }
+            
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            if (uploadForm) {
+                uploadForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const pubId = document.getElementById('publication-id').value;
+                    const title = document.getElementById('pdf-title').value;
+                    const description = document.getElementById('pdf-description').value;
+                    const fileInput = document.getElementById('pdf-file');
+                    const file = fileInput.files[0];
+                    const course = document.getElementById('course-select').value;
+                    const category = document.getElementById('category-select').value;
+                    
+                    if (pubId) {
+                        let pubToEdit = null;
+                        let oldCourse = null;
+                        let oldCategory = null;
+
+                        // Buscar la publicación a editar
+                        Object.keys(publicationsData).forEach(cId => {
+                            if (publicationsData[cId]) {
+                                Object.keys(publicationsData[cId]).forEach(catId => {
+                                    if (publicationsData[cId][catId]) {
+                                        const foundIndex = publicationsData[cId][catId].findIndex(p => p.id === pubId);
+                                        if (foundIndex !== -1) {
+                                            pubToEdit = publicationsData[cId][catId][foundIndex];
+                                            oldCourse = cId;
+                                            oldCategory = catId;
+                                        }
+                                    }
+                                });
+                            }
+                        });
+                        
+                        if (pubToEdit) {
+                            pubToEdit.title = title;
+                            pubToEdit.description = description;
+
+                            if (file) {
+                                pubToEdit.fileLink = URL.createObjectURL(file);
+                            }
+
+                            if (oldCourse !== course || oldCategory !== category) {
+                                publicationsData[oldCourse][oldCategory] = publicationsData[oldCourse][oldCategory].filter(p => p.id !== pubId);
+                                if (!publicationsData[course]) publicationsData[course] = {};
+                                if (!publicationsData[course][category]) publicationsData[course][category] = [];
+                                publicationsData[course][category].unshift(pubToEdit);
+                            }
+                            
+                            savePublications(publicationsData);
+                        }
+                    } else {
+                        if (!file) {
+                            alert('Por favor, selecciona un archivo PDF.');
+                            return;
+                        }
+                        const newId = (++lastId).toString();
+                        
+                        const newPublication = {
+                            id: newId,
+                            title: title,
+                            description: description,
+                            date: new Date().toLocaleDateString(),
+                            fileLink: URL.createObjectURL(file),
+                            deletionTime: new Date().getTime() + (2 * 60 * 1000),
+                            publisherName: PUBLISHER_NAME
+                        };
+                        
+                        if (!publicationsData[course]) {
+                            publicationsData[course] = {};
+                        }
+                        if (!publicationsData[course][category]) {
+                             publicationsData[course][category] = [];
+                        }
+                        publicationsData[course][category].unshift(newPublication);
+                        savePublications(publicationsData);
+                    }
+                    
+                    modal.style.display = 'none';
+                    uploadForm.reset();
+                    renderPublications();
+                });
+            }
+
+            const updateCourseOrCategoryName = (type, oldId, newName) => {
+                const newId = newName.toLowerCase().replace(/\s/g, '');
+                
+                if (type === 'course') {
+                    if (publicationsData[oldId]) {
+                        publicationsData[newId] = publicationsData[oldId];
+                        delete publicationsData[oldId];
+                        
+                        document.querySelector(`h2[data-course-id="${oldId}"]`).textContent = newName;
+                        document.querySelector(`h2[data-course-id="${oldId}"]`).dataset.courseName = newName;
+                        document.querySelector(`h2[data-course-id="${oldId}"]`).dataset.courseId = newId;
+
+                        document.querySelector(`.courses-container[data-course="${oldId}"]`).dataset.course = newId;
+                        
+                        savePublications(publicationsData);
+                        renderPublications();
+                    }
+                } else if (type === 'category') {
+                    Object.keys(publicationsData).forEach(courseId => {
+                        if (publicationsData[courseId][oldId]) {
+                            publicationsData[courseId][newId] = publicationsData[courseId][oldId];
+                            delete publicationsData[courseId][oldId];
+                        }
+                    });
+
+                    document.querySelectorAll(`h3[data-category-id="${oldId}"]`).forEach(h3 => {
+                        h3.textContent = newName;
+                        h3.dataset.categoryName = newName;
+                        h3.dataset.categoryId = newId;
+                    });
+                    
+                    document.querySelectorAll(`.course-content[data-category="${oldId}"]`).forEach(div => div.dataset.category = newId);
+                    
+                    savePublications(publicationsData);
+                    renderPublications();
+                }
+                updateModalOptions();
+            };
+        });
+    </script>
+</body>
+</html>

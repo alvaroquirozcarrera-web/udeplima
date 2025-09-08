@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Bienestar Emocional — asesor</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Estilos de la Barra Superior --- */
+        :root {
+            --primary-color: #003366; /* Azul Oscuro UDEP */
+            --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+            --accent-color: #ffc107; /* Amarillo para resaltar */
+            --success-color: #28a745; /* Verde para acciones positivas */
+            --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+            --warning-color: #ffc107; /* Amarillo para advertencias */
+            --text-dark: #2c3e50;
+            --text-light: #ecf0e1;
+            --bg-light: #f4f7f6;
+            --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+            /* VARIABLES Y ESTILOS GLOBALES */
+            --bg: #f6f9ff;
+            --card: #fff;
+            --accent: linear-gradient(135deg, #4facfe, #00f2fe);
+            --accent2: linear-gradient(135deg, #43cea2, #185a9d);
+            --muted: #6b7280;
+            --radius: 12px;
+            --shadow: 0 8px 24px rgba(16, 32, 59, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: #10203b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Poppins', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+            color: var(--text-light);
+            box-shadow: var(--card-shadow);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1.2rem;
+            border: 3px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-info span:first-child {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.85em;
+            color: #d0d7e3;
+            margin-top: 3px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .button {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: var(--button-shadow);
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .admin-button {
+            background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .admin-button:hover {
+            background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+            color: white;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+            color: white;
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* BARRA DE NAVEGACIÓN (ANTIGUA, NO USADA PERO MANTENIDA POR SI ACASO) */
+        .nav {
+            display: none;
+        }
+
+        .title {
+            font-weight: 700;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .container {
+            display: flex;
+            gap: 16px;
+            padding: 18px;
+            flex: 1;
+            align-items: flex-start;
+        }
+
+        .left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .right {
+            width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* COMPONENTES GENERALES */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* BOTONES */
+        button, .as-btn {
+            cursor: pointer;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            transition: transform .2s, box-shadow .2s;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: #fff;
+        }
+
+        button:hover, .as-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(16, 32, 59, 0.1);
+        }
+
+        button:active, .as-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .as-btn.secondary {
+            background: #e6eefc;
+            color: #10203b;
+        }
+
+        /* PUBLICACIONES */
+        .pub-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pub-form input[type="text"],
+        .pub-form input[type="url"],
+        .pub-form textarea,
+        .pub-form input[type="file"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e6eefc;
+        }
+
+        .pubs {
+            display: grid;
+            -ms-grid-columns: 1fr 1fr 1fr; /* Compatibilidad para IE10+ y Edge */
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .pubs {
+                -ms-grid-columns: 1fr 1fr;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+        }
+        
+        .pub-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .pub-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        
+        .pub-card h4 {
+            margin-top: 6px;
+        }
+
+        .pub-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        .pub-actions button {
+            background: transparent;
+            border: 1px solid var(--muted);
+            color: var(--muted);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            transition: all .2s;
+            transform: none;
+        }
+
+        .pub-actions button:hover {
+            background: var(--muted);
+            color: #fff;
+            transform: none;
+        }
+
+        .pub-actions button.delete:hover {
+            background: #ff6347;
+            color: #fff;
+            border-color: #ff6347;
+        }
+
+        /* CONVERSACIONES (LISTA) */
+        .conv-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .conv-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .conv-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(16, 32, 59, 0.06);
+        }
+
+        .conv-item.urgent {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+        }
+
+        .conv-item.urgent .unread-badge {
+            background: #dc2626;
+        }
+
+        /* VENTANA DE CHAT (MÓVIL) */
+        .chat-window {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 340px;
+            height: 520px;
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: 0 30px 60px rgba(16, 32, 59, 0.08);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .chat-head {
+            padding: 12px;
+            background: linear-gradient(135deg, #9b5de5, #f15bb5);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            padding: 12px;
+            flex: 1;
+            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: linear-gradient(180deg, #f6fbff, #ffffff);
+        }
+
+        .msg {
+            max-width: 75%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            line-height: 1.3;
+        }
+
+        .msg.me {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #9b5de5, #f15bb5);
+            color: #fff;
+        }
+
+        .msg.other {
+            align-self: flex-start;
+            background: #fff;
+            border: 1px solid #eef6ff;
+        }
+
+        .chat-footer {
+            display: flex;
+            padding: 10px;
+            gap: 8px;
+            border-top: 1px solid #eef6ff;
+        }
+
+        .input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #e6eefc;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #9b5de5, #f15bb5);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(16, 32, 59, 0.1);
+        }
+
+        .send-btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        /* MODALES FLOTANTES */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 12, 30, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 11000;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            width: 95%;
+            max-width: 420px;
+            box-shadow: var(--shadow);
+        }
+
+        .student-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .student-item {
+            padding: 8px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-item:hover {
+            background: #f6f9ff;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media(max-width: 960px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .right {
+                width: 100%;
+            }
+
+            .chat-window {
+                right: 6px;
+                bottom: 6px;
+                width: 92%;
+                height: 64vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+            <div class="user-info">
+                <span>¡Hola, <span id="user-email"></span>!</span>
+                <span><span id="user-role"></span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="reduni2.html" class="button back-button">
+                <i class="material-icons">arrow_back</i>
+                Volver
+            </a>
+            <button class="button admin-button hidden" id="admin-button">
+                <i class="material-icons">settings</i>
+                Admin
+            </button>
+            <button class="button logout-button" id="logout-button-new">
+                <i class="material-icons">exit_to_app</i>
+                Salir
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="left">
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong>Publicaciones</strong>
+                    <button id="addPubBtn" class="as-btn" style="padding:6px 12px;font-size:13px;">Agregar publicación</button>
+                </div>
+                <div class="pubs" id="publicationsList" style="margin-top:12px;"></div>
+                <div id="noPubs" class="small" style="display:none;margin-top:8px;">No hay publicaciones creadas.</div>
+            </div>
+        </div>
+
+        <aside class="right">
+            <div class="card">
+                <strong>Mis conversaciones</strong>
+                <div class="conv-list" id="convoList" style="margin-top:10px;"></div>
+                <div id="noConvos" class="small" style="display:none;margin-top:8px;">No tienes conversaciones aún.</div>
+            </div>
+        </aside>
+    </div>
+
+    <div class="chat-window" id="chatWindow" role="dialog" aria-modal="true">
+        <div class="chat-head">
+            <div>
+                <strong id="chatWith">Chat</strong>
+                <div class="small" id="chatPrio"></div>
+            </div>
+            <div>
+                <button id="delChatBtn" style="background:transparent;border:none;font-size:18px;cursor:pointer;margin-right:8px;">🗑️</button>
+                <button id="closeChatBtn" style="background:transparent;border:none;font-size:18px;cursor:pointer;">✕</button>
+            </div>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-footer">
+            <input id="messageInput" class="input" placeholder="Escribe tu mensaje..." />
+            <button id="sendBtn" class="send-btn">Enviar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="pubModal">
+        <div class="modal-card">
+            <h3><span id="pubModalTitle">Crear</span> publicación</h3>
+            <form id="pubForm" class="pub-form">
+                <input type="hidden" id="pubId" value=""/>
+                <input type="text" id="pubTitle" placeholder="Título" required/>
+                <textarea id="pubContent" placeholder="Contenido de la publicación..." rows="4" required></textarea>
+                <label for="pubImageFile" class="as-btn secondary" style="display:block;text-align:center;margin-top:4px;">Seleccionar imagen</label>
+                <input type="file" id="pubImageFile" accept="image/*" style="display:none;" required/>
+                <input type="url" id="pubLink" placeholder="URL del enlace (opcional)"/>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+                    <button type="button" id="cancelPubBtn" class="as-btn secondary">Cancelar</button>
+                    <button type="submit" id="submitPubBtn" class="as-btn">Publicar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmModal"><div class="modal-card">
+        <h3>Eliminar conversación</h3>
+        <p class="small">Escribe <strong>ELIMINAR</strong> para confirmar.</p>
+        <input id="confirmInput" class="input" placeholder="ELIMINAR"/>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+            <button id="cancelConfirm" class="as-btn secondary">Cancelar</button>
+            <button id="confirmDelete" class="as-btn">Confirmar</button>
+        </div>
+    </div></div>
+
+    <div id="toast" style="position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#2575fc;color:#fff;padding:8px 12px;border-radius:10px;opacity:0;transition:opacity .2s;"></div>
+
+    <script>
+        /* ---------- BARRA SUPERIOR NUEVA ---------- */
+        const userEmail = localStorage.getItem('currentUserEmail');
+        let userRole = localStorage.getItem('userRole');
+
+        if (!userEmail) {
+            alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+            window.location.href = 'index.html';
+        }
+
+        const userEmailElement = document.getElementById('user-email');
+        const userRoleElement = document.getElementById('user-role');
+        const adminButton = document.getElementById('admin-button');
+        const logoutButtonNew = document.getElementById('logout-button-new');
+        
+        let displayRole = '';
+        const isAdmin = userRole === 'admin';
+        if (isAdmin) {
+            displayRole = 'Administrador';
+        } else if (userRole === 'asesor') {
+            displayRole = 'asesor';
+        } else {
+            displayRole = 'Alumno';
+        }
+
+        userEmailElement.textContent = userEmail;
+        userRoleElement.textContent = displayRole;
+
+        if (isAdmin) {
+            adminButton.classList.remove('hidden');
+        }
+
+        logoutButtonNew.addEventListener('click', () => {
+            localStorage.removeItem('currentUserEmail');
+            localStorage.removeItem('userRole');
+            toast('Cerrando sesión...');
+            setTimeout(() => window.location.href = 'index.html', 600);
+        });
+
+        /* ---------- INICIALIZACIÓN Y DATOS ---------- */
+        const currentUser = {
+            email: localStorage.getItem('currentUserEmail') || '',
+            role: localStorage.getItem('userRole') || ''
+        };
+
+        const designatedAdvisors = ["asesor1@demo.com", "asesor2@demo.com", "alvaro.quiroz@alum.udep.edu.pe"]; 
+
+        if (currentUser.role !== 'asesor' && !designatedAdvisors.includes(currentUser.email)) {
+            alert("Acceso denegado. Esta sección es solo para asesores.");
+            location.href = 'alumno.html';
+        }
+
+        let publications = JSON.parse(localStorage.getItem('alumno_publications') || '[]');
+        let chats = JSON.parse(localStorage.getItem('chats') || '[]');
+        let allAdvisors = JSON.parse(localStorage.getItem('advisors') || '[]');
+        localStorage.setItem('advisors', JSON.stringify(designatedAdvisors));
+        const objectUrls = {};
+
+        /* ---------- FUNCIONES AUXILIARES ---------- */
+        const toastEl = document.getElementById('toast');
+        function toast(msg) {
+            toastEl.textContent = msg;
+            toastEl.style.opacity = '1';
+            setTimeout(() => toastEl.style.opacity = '0', 1800);
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        /* ---------- MANEJO DE PUBLICACIONES ---------- */
+        const pubModal = document.getElementById('pubModal');
+        const pubForm = document.getElementById('pubForm');
+        const pubModalTitle = document.getElementById('pubModalTitle');
+        const pubId = document.getElementById('pubId');
+        const pubTitle = document.getElementById('pubTitle');
+        const pubContent = document.getElementById('pubContent');
+        const pubImageFile = document.getElementById('pubImageFile');
+        const pubLink = document.getElementById('pubLink');
+        const submitPubBtn = document.getElementById('submitPubBtn');
+        const publicationsList = document.getElementById('publicationsList');
+        const noPubs = document.getElementById('noPubs');
+
+        document.getElementById('addPubBtn').onclick = () => {
+            pubModalTitle.textContent = 'Crear';
+            submitPubBtn.textContent = 'Publicar';
+            pubForm.reset();
+            pubId.value = '';
+            pubImageFile.required = true;
+            pubModal.style.display = 'flex';
+        };
+
+        document.getElementById('cancelPubBtn').onclick = () => {
+            pubModal.style.display = 'none';
+            pubForm.reset();
+        };
+
+        function editPublication(id) {
+            const pub = publications.find(p => p.id === id);
+            if (!pub) return;
+            pubModalTitle.textContent = 'Editar';
+            submitPubBtn.textContent = 'Guardar';
+            pubId.value = pub.id;
+            pubTitle.value = pub.title;
+            pubContent.value = pub.content;
+            pubLink.value = pub.link;
+            pubImageFile.required = false;
+            pubModal.style.display = 'flex';
+        }
+
+        function deletePublication(id) {
+            if (!confirm('¿Estás seguro de que quieres eliminar esta publicación?')) return;
+            publications = publications.filter(p => p.id !== id);
+            localStorage.setItem('alumno_publications', JSON.stringify(publications));
+            renderPublications();
+            toast('Publicación eliminada.');
+        }
+
+        function renderPublications() {
+            publications = JSON.parse(localStorage.getItem('alumno_publications') || '[]');
+            publicationsList.innerHTML = '';
+            if (!publications || publications.length === 0) {
+                noPubs.style.display = 'block';
+                return;
+            }
+            noPubs.style.display = 'none';
+            const arr = publications.slice().reverse();
+            arr.forEach(p => {
+                const el = document.createElement('div');
+                el.className = 'pub-card card';
+                const imageUrl = p.image;
+                el.innerHTML = `
+                    <h4>${escapeHtml(p.title)}</h4>
+                    <p class="small">${escapeHtml(p.content)}</p>
+                    ${imageUrl ? `<img src="${imageUrl}" alt="${escapeHtml(p.title)}">` : ''}
+                    ${p.link ? `<div style="margin-top:6px;"><a href="${escapeHtml(p.link)}" target="_blank" class="small">Ver enlace</a></div>` : ''}
+                    <div class="small" style="margin-top:8px">Por ${escapeHtml(p.author)} · ${new Date(p.date).toLocaleString()}</div>
+                    <div class="pub-actions">
+                        <button onclick="editPublication('${p.id}')">Editar</button>
+                        <button class="delete" onclick="deletePublication('${p.id}')">Eliminar</button>
+                    </div>
+                `;
+                publicationsList.appendChild(el);
+            });
+        }
+
+        pubForm.addEventListener('submit', async e => {
+            e.preventDefault();
+            const id = pubId.value;
+            const isEditing = !!id;
+
+            let imageUrl = '';
+            if (pubImageFile.files.length > 0) {
+                const file = pubImageFile.files[0];
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    imageUrl = event.target.result;
+                    processPublication(isEditing, id, imageUrl);
+                };
+                reader.readAsDataURL(file);
+            } else if (isEditing) {
+                const existingPub = publications.find(p => p.id === id);
+                imageUrl = existingPub ? existingPub.image : '';
+                processPublication(isEditing, id, imageUrl);
+            } else {
+                toast('Por favor, sube una imagen.');
+                return;
+            }
+            
+            pubForm.reset();
+            pubModal.style.display = 'none';
+        });
+
+        function processPublication(isEditing, id, imageUrl) {
+            if (isEditing) {
+                const pubIndex = publications.findIndex(p => p.id === id);
+                if (pubIndex !== -1) {
+                    publications[pubIndex].title = pubTitle.value;
+                    publications[pubIndex].content = pubContent.value;
+                    publications[pubIndex].image = imageUrl;
+                    publications[pubIndex].link = pubLink.value;
+                }
+                toast('Publicación actualizada.');
+            } else {
+                const newPub = {
+                    id: 'pub_' + Date.now() + Math.random().toString(36).substring(2, 9),
+                    title: pubTitle.value,
+                    content: pubContent.value,
+                    image: imageUrl,
+                    link: pubLink.value,
+                    author: currentUser.email,
+                    date: Date.now()
+                };
+                publications.unshift(newPub);
+                if (publications.length > 10) publications.pop();
+                toast('Publicación creada!');
+            }
+            localStorage.setItem('alumno_publications', JSON.stringify(publications));
+            renderPublications();
+        }
+
+        /* ---------- MANEJO DE CONVERSACIONES ---------- */
+        const convoList = document.getElementById('convoList');
+        const noConvos = document.getElementById('noConvos');
+
+        function renderConversations() {
+            chats = JSON.parse(localStorage.getItem('chats') || '[]');
+            convoList.innerHTML = '';
+
+            const allChats = chats.slice().sort((a, b) => b.lastActivity - a.lastActivity);
+
+            if (allChats.length === 0) {
+                noConvos.style.display = 'block';
+                return;
+            }
+            noConvos.style.display = 'none';
+
+            let hasAnonymousChats = false;
+
+            // Mostrar chats anónimos primero
+            const anonymousChat = allChats.find(c => c.anonymous);
+            if (anonymousChat) {
+                hasAnonymousChats = true;
+                const node = document.createElement('div');
+                node.className = 'conv-item card';
+                node.innerHTML = `
+                    <div style="display:flex;gap:10px;align-items:center;">
+                        <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#9b5de5,#f15bb5);display:grid;place-items:center;color:#fff;font-weight:700;">
+                            AN
+                        </div>
+                        <div>
+                            <div style="font-weight:700">Conversación Anónima</div>
+                            <div class="small">${anonymousChat.messages && anonymousChat.messages.length ? escapeHtml(anonymousChat.messages[anonymousChat.messages.length - 1].content.slice(0, 60)) : ''}</div>
+                        </div>
+                    </div>`;
+                node.onclick = () => openChat(anonymousChat.id);
+                convoList.appendChild(node);
+            }
+
+            // Mostrar chats no anónimos después
+            const nonAnonymousChats = allChats.filter(c => !c.anonymous);
+            if (nonAnonymousChats.length > 0) {
+                if (hasAnonymousChats) {
+                    const header = document.createElement('h4');
+                    header.textContent = 'Chats individuales';
+                    header.style.marginTop = '20px';
+                    convoList.appendChild(header);
+                }
+
+                nonAnonymousChats.forEach(c => {
+                    const unread = c.messages.filter(m => m.from === 'alumno' && m.timestamp > (c.lastReadAt || 0)).length;
+                    const node = document.createElement('div');
+                    node.className = `conv-item card ${c.priority === 'urgent' ? 'urgent' : ''}`;
+                    const displayUser = c.anonymous ? 'Anónimo' : c.userEmail;
+                    node.innerHTML = `
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#9b5de5,#f15bb5);display:grid;place-items:center;color:#fff;font-weight:700;">
+                                ${c.userEmail && c.userEmail[0] ? c.userEmail[0].toUpperCase() : 'U'}
+                            </div>
+                            <div>
+                                <div style="font-weight:700">${escapeHtml(displayUser)}</div>
+                                <div class="small">${c.messages && c.messages.length ? escapeHtml(c.messages[c.messages.length - 1].content.slice(0, 60)) : ''}</div>
+                            </div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div class="small" style="color:${c.priority === 'urgent' ? 'red' : 'inherit'};font-weight:${c.priority === 'urgent' ? '700' : '400'};">${(c.priority || 'NORMAL').toUpperCase()}</div>
+                            <div style="margin-top:6px;"><span class="unread-badge" style="background:#2575fc;color:#fff;padding:6px 8px;border-radius:999px;font-weight:700;">${unread}</span></div>
+                        </div>`;
+                    node.onclick = () => openChat(c.id);
+                    convoList.appendChild(node);
+                });
+            }
+        }
+
+        /* ---------- ABRIR CHAT (ASESOR) ---------- */
+        let currentChatId = null;
+        const chatWindow = document.getElementById('chatWindow');
+        const chatBody = document.getElementById('chatBody');
+        const chatWith = document.getElementById('chatWith');
+        const chatPrio = document.getElementById('chatPrio');
+        const messageInput = document.getElementById('messageInput');
+
+        function openChat(id) {
+            chats = JSON.parse(localStorage.getItem('chats') || '[]');
+            const chat = chats.find(c => c.id === id);
+            if (!chat) {
+                toast('Chat no encontrado');
+                return;
+            }
+
+            currentChatId = id;
+            chat.lastReadAt = Date.now();
+            chat.lastActivity = Date.now();
+            localStorage.setItem('chats', JSON.stringify(chats));
+            chatWith.textContent = chat.anonymous ? 'Conversación Anónima' : chat.userEmail;
+            chatPrio.textContent = (chat.priority || 'NORMAL').toUpperCase();
+            renderChatMessages(chat);
+            chatWindow.style.display = 'flex';
+            renderConversations();
+        }
+
+        function renderChatMessages(chat) {
+            chatBody.innerHTML = '';
+            (chat.messages || []).forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'msg ' + (m.from === 'asesor' ? 'me' : 'other');
+                if (m.audio) {
+                    div.innerHTML = `<audio controls src="${m.audio}"></audio>`;
+                } else {
+                    div.innerHTML = escapeHtml(m.content);
+                }
+                const meta = document.createElement('div');
+                meta.className = 'small';
+                meta.style.marginTop = '6px';
+                meta.textContent = new Date(m.timestamp).toLocaleTimeString();
+                div.appendChild(meta);
+                chatBody.appendChild(div);
+            });
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        /* ENVIAR MENSAJE (ASESOR) */
+        document.getElementById('sendBtn').onclick = () => {
+            const text = messageInput.value.trim();
+            if (!text || !currentChatId) {
+                return;
+            }
+            chats = JSON.parse(localStorage.getItem('chats') || '[]');
+            const chat = chats.find(c => c.id === currentChatId);
+            if (!chat) return;
+            const msg = { from: 'asesor', content: text, timestamp: Date.now(), anonymous: chat.anonymous };
+            chat.messages.push(msg);
+            chat.lastActivity = Date.now();
+            localStorage.setItem('chats', JSON.stringify(chats));
+            renderChatMessages(chat);
+            messageInput.value = '';
+            toast('Mensaje enviado al alumno');
+        };
+
+        /* ELIMINAR CONVERSACIÓN (MODAL) */
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmInput = document.getElementById('confirmInput');
+
+        document.getElementById('delChatBtn').onclick = () => {
+            if (!currentChatId) return toast('No hay chat abierto');
+            confirmInput.value = '';
+            confirmModal.style.display = 'flex';
+        };
+
+        document.getElementById('cancelConfirm').onclick = () => confirmModal.style.display = 'none';
+        document.getElementById('confirmDelete').onclick = () => {
+            if (confirmInput.value.trim().toUpperCase() !== 'ELIMINAR') {
+                alert('Escribe ELIMINAR para confirmar');
+                return;
+            }
+            chats = (JSON.parse(localStorage.getItem('chats') || '[]')).filter(c => c.id !== currentChatId);
+            localStorage.setItem('chats', JSON.stringify(chats));
+            confirmModal.style.display = 'none';
+            chatWindow.style.display = 'none';
+            currentChatId = null;
+            renderConversations();
+            toast('Conversación eliminada');
+        };
+
+        /* CERRAR CHAT */
+        document.getElementById('closeChatBtn').onclick = () => {
+            chatWindow.style.display = 'none';
+            currentChatId = null;
+        };
+
+        /* ---------- UTILIDADES Y CÓDIGO DE INICIALIZACIÓN ---------- */
+        function renderAll() {
+            renderPublications();
+            renderConversations();
+        }
+        renderAll();
+
+        window.addEventListener('storage', e => {
+            if (e.key === 'alumno_publications') renderPublications();
+            if (e.key === 'chats') {
+                chats = JSON.parse(localStorage.getItem('chats') || '[]');
+                renderConversations();
+                if (currentChatId) {
+                    const c = chats.find(x => x.id === currentChatId);
+                    if (c) renderChatMessages(c);
+                }
+            }
+        });
+
+        /* VOLVER Y CERRAR SESIÓN (ANTIGUO) */
+        document.getElementById('backBtn').onclick = () => {
+             // Ya no se usa, reemplazado por el nuevo botón en el header
+        };
+
+        document.getElementById('logoutBtn').onclick = () => {
+             // Ya no se usa, reemplazado por el nuevo botón en el header
+        };
+    </script>
+</body>
+</html>

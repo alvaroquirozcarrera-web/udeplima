@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos de Startup</title>
+    <style>
+        /* Estilos CSS Base */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Fondo animado de partículas */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            z-index: -1;
+        }
+
+        /* Encabezado */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: #003366;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #0056b3;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+        }
+
+        .user-info span:first-child {
+            font-weight: 600;
+        }
+
+        .user-info span:last-child {
+            font-size: 0.8em;
+            color: #c0c0c0;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Contenedor de búsqueda y publicación */
+        .search-publish-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            max-width: 400px;
+        }
+        
+        #search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-size: 1em;
+            transition: box-shadow 0.3s;
+        }
+        
+        #search-input:focus {
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Botones generales */
+        .button {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #5a6268 0%, #495057 100%);
+        }
+
+        .back-button:hover {
+            background: linear-gradient(45deg, #495057 0%, #3e444a 100%);
+        }
+
+        .logout-button {
+            background: linear-gradient(45deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .logout-button:hover {
+            background: linear-gradient(45deg, #c82333 0%, #b02a37 100%);
+        }
+
+        .publish-main-button {
+            background: linear-gradient(45deg, #0056b3 0%, #004085 100%);
+            color: white;
+            font-size: 1.1em;
+            padding: 1rem 2.5rem;
+            box-shadow: 0 6px 15px rgba(0, 86, 179, 0.4);
+        }
+        .publish-main-button:hover {
+            background: linear-gradient(45deg, #004085 0%, #003366 100%);
+        }
+        
+        .admin-panel-button {
+            background: linear-gradient(45deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            font-size: 0.9em;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .admin-panel-button:hover {
+            background: linear-gradient(45deg, #138496 0%, #0f6674 100%);
+        }
+
+        /* Cuerpo principal */
+        .main-content {
+            flex-grow: 1;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 5;
+        }
+
+        .main-title {
+            font-size: 2.8em;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-description {
+            font-size: 1.1em;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Contenedor de publicaciones */
+        .posts-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+            justify-items: center;
+        }
+        
+        /* Estilo de cada publicación */
+        .post {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            position: relative;
+            text-align: left;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            animation: fadeInPost 0.5s ease-out forwards;
+        }
+        
+        .post:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInPost {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            filter: grayscale(20%);
+            transition: filter 0.3s;
+        }
+        
+        .post-image:hover {
+            filter: grayscale(0%);
+        }
+
+        .post h4 {
+            margin: 0 0 0.5rem;
+            color: #333;
+            font-size: 1.3em;
+        }
+
+        .post-description {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .post-link {
+            font-size: 0.9em;
+            color: #0056b3;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        
+        .post-link:hover {
+            color: #004085;
+            text-decoration: underline;
+        }
+        
+        .post-actions {
+            margin-top: auto;
+            padding-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .edit-button, .delete-button {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        
+        .edit-button {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .edit-button:hover {
+            background-color: #e0a800;
+            transform: translateY(-1px);
+        }
+        
+        .delete-button {
+            background-color: #dc3545;
+            color: white;
+        }
+        .delete-button:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+
+        /* Ventana flotante (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.3s ease-out;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            max-width: 550px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+            animation: slideIn 0.3s ease-out;
+            box-sizing: border-box;
+        }
+        
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-content h2 {
+            color: #2c3e50;
+            margin-bottom: 1.8rem;
+            font-size: 1.8em;
+        }
+        
+        #publish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            text-align: left;
+        }
+        
+        #publish-form label {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        
+        #publish-form input, #publish-form textarea, #publish-form select {
+            width: calc(100% - 2rem);
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1em;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #f9f9f9;
+        }
+        
+        #publish-form input:focus, #publish-form textarea:focus, #publish-form select:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.3);
+            background-color: #fff;
+        }
+
+        #publish-form .publish-button {
+            background: linear-gradient(45deg, #0056b3 0%, #004085 100%);
+            color: white;
+            font-size: 1em;
+            padding: 0.8rem 2rem;
+            margin-top: 1.5rem;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0, 86, 179, 0.3);
+            align-self: center;
+        }
+        #publish-form .publish-button:hover {
+            background: linear-gradient(45deg, #004085 0%, #003366 100%);
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .close-button:hover {
+            color: #555;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Estilos para las alertas de expiración */
+        .expiration-alert {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 0.8rem;
+            padding: 0.6rem;
+            border-radius: 8px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .expiration-alert.yellow {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .expiration-alert.red {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Estilos del panel de admin */
+        #admin-panel-modal .modal-content {
+            max-width: 90%;
+            padding: 2.5rem;
+        }
+        #admin-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        #admin-panel-table-container {
+            overflow-x: auto;
+        }
+        #admin-panel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            text-align: center; /* Centra el contenido de la tabla */
+        }
+        #admin-panel-table th, #admin-panel-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: center; /* Centra el contenido de las celdas */
+            font-size: 0.95em;
+            white-space: nowrap; /* Evita que el texto se divida en varias líneas */
+        }
+        #admin-panel-table th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #444;
+        }
+        #admin-panel-table tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+        .admin-delete-button {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .admin-delete-button:hover {
+            background-color: #c82333;
+        }
+        #download-csv-button {
+            margin-top: 1.5rem;
+            background: linear-gradient(45deg, #28a745 0%, #218838 100%);
+            color: white;
+            border-radius: 25px;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+        #download-csv-button:hover {
+            background: linear-gradient(45deg, #218838 0%, #1e7e34 100%);
+        }
+
+        /* Estilos para los selectores del panel de admin */
+        .admin-filters {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .admin-filters label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .admin-filters select,
+        .admin-filters input[type="month"] {
+            padding: 0.6rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+            transition: border-color 0.2s;
+        }
+
+        .admin-filters select:focus,
+        .admin-filters input[type="month"]:focus {
+            outline: none;
+            border-color: #0056b3;
+        }
+        
+        .apply-filters-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .apply-filters-button:hover {
+            background: #0056b3;
+        }
+        
+        /* Contenedor de confirmación flotante */
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirm-content {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-width: 400px;
+            width: 90%;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .confirm-content h3 {
+            margin-top: 0;
+            font-size: 1.5em;
+            color: #dc3545;
+        }
+        
+        .confirm-content p {
+            font-size: 1.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        #confirm-input {
+            width: calc(100% - 2rem);
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        #confirm-button, #cancel-button {
+            padding: 0.7rem 1.5rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #confirm-button {
+            background-color: #dc3545;
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        #confirm-button:disabled {
+            background-color: #e0e0e0;
+            cursor: not-allowed;
+        }
+
+        #cancel-button {
+            background-color: #f0f0f0;
+            color: #333;
+            transition: background-color 0.2s;
+        }
+        
+        #confirm-button:hover:not(:disabled) {
+            background-color: #c82333;
+        }
+
+        #cancel-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Estilos del Footer */
+        .footer {
+            background-color: #003366;
+            color: #ffffff;
+            padding: 2.5rem 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #0056b3;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.2em;
+            margin-bottom: 1rem;
+            color: #a7d9ff;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #0099ff;
+        }
+
+        .footer-section p, .footer-section ul {
+            font-size: 0.95em;
+            color: #c0c0c0;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-section ul li a {
+            color: #c0c0c0;
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .footer-section ul li a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .social-icons a {
+            color: #ffffff;
+            font-size: 1.5em;
+            margin-right: 1rem;
+            transition: color 0.2s ease-in-out, transform 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #0099ff;
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #004d80;
+            font-size: 0.9em;
+            color: #a0a0a0;
+            text-align: center;
+        }
+
+        /* Estilos del Chat Bot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chatbot-icon {
+            background-color: #0056b3;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .chatbot-icon:hover {
+            transform: scale(1.1);
+            background-color: #004085;
+        }
+        
+        .chat-window {
+            display: none;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .chat-header {
+            background-color: #0056b3;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .chat-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .chat-close-btn:hover {
+            color: #c0c0c0;
+        }
+
+        .chat-body {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .chat-message {
+            max-width: 85%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .user-message {
+            background-color: #0056b3;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-message {
+            background-color: #e5e5ea;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+
+        .chat-input input {
+            flex-grow: 1;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 1em;
+            margin-right: 10px;
+        }
+
+        .chat-input button {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .chat-input button:hover {
+            background-color: #004085;
+        }
+
+        /* Media Queries para Responsividad */
+        @media (max-width: 1200px) {
+            .posts-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+                padding: 1rem;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .search-publish-container {
+                flex-direction: column;
+            }
+            .search-container {
+                width: 100%;
+                max-width: none;
+            }
+            .publish-main-button {
+                width: 100%;
+                font-size: 1em;
+            }
+            .header-right .button, .admin-panel-button {
+                flex-grow: 1;
+                margin: 0.5rem 0.25rem;
+            }
+            .main-content {
+                margin: 1rem auto;
+                padding: 1.5rem;
+            }
+            .main-title {
+                font-size: 2em;
+            }
+            .main-description {
+                font-size: 1em;
+            }
+            .posts-container {
+                grid-template-columns: 1fr;
+            }
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+            #admin-panel-modal .modal-content {
+                padding: 1.5rem;
+            }
+            #admin-panel-table th, #admin-panel-table td {
+                padding: 8px;
+                font-size: 0.85em;
+            }
+            .footer-section {
+                flex-basis: 100%;
+                margin: 1rem 0;
+            }
+            .footer-section h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .chatbot-container {
+                bottom: 10px;
+                right: 10px;
+            }
+            .chat-window {
+                width: 95%;
+                bottom: 70px;
+                right: 2.5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <header class="header">
+        <div class="header-left">
+            <img id="profile-pic" src="https://via.placeholder.com/40" alt="Foto de perfil" class="profile-pic">
+            <div class="user-info">
+                <span id="user-email"></span>
+                <span id="user-role"></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="reduni2.html" class="button back-button">🔙 Volver atrás</a>
+            <a href="index.html" class="button logout-button">🚪 Cerrar sesión</a>
+            <button id="admin-panel-button" class="button admin-panel-button hidden">📈 Panel de Clics</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="main-title">Proyectos de Startup</h1>
+        <p class="main-description">
+            Aquí encontrarás diversas publicaciones relacionadas con el emprendimiento: ideas de negocio, concursos nacionales e internacionales, bootcamps y más. Un espacio para impulsar la innovación, compartir experiencias y fortalecer el espíritu emprendedor dentro de la comunidad universitaria.
+        </p>
+        <div class="search-publish-container">
+            <button id="publish-button" class="button publish-main-button">Publicar</button>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="search-input" placeholder="Buscar publicaciones...">
+            </div>
+        </div>
+
+        <div class="posts-container" id="posts-container">
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Acerca de Nosotros</h4>
+                <p>Plataforma dedicada a conectar estudiantes y proyectos de startup, impulsando la innovación y el emprendimiento en nuestra comunidad universitaria.</p>
+                <p>¡El futuro empieza hoy!</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Publicaciones Recientes</a></li>
+                    <li><a href="#">Concursos</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2024 Proyectos de Startup UDEP. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <div class="chatbot-container">
+        <div class="chatbot-icon" id="chatbot-icon">
+            <i class="fas fa-robot fa-2x"></i>
+        </div>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h3>Asistente de Proyectos</h3>
+                <button class="chat-close-btn" id="chat-close-btn">&times;</button>
+            </div>
+            <div class="chat-body" id="chat-body">
+                <div class="chat-message bot-message">¡Hola! Soy tu asistente. ¿En qué tipo de proyectos o concursos estás interesado?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Escribe tu mensaje..." autocomplete="off">
+                <button id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="publish-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modal-title">Crear publicación</h2>
+            <form id="publish-form">
+                <input type="hidden" id="postId">
+                
+                <div>
+                    <label for="title-input">Título (Nombre del proyecto):</label>
+                    <input type="text" id="title-input" required>
+                </div>
+
+                <div>
+                    <label for="description-textarea">Descripción (máximo 150 palabras):</label>
+                    <textarea id="description-textarea" rows="4" maxlength="150" required></textarea>
+                </div>
+                
+                <div>
+                    <label for="link-input">Link de la publicación (Concurso o Startup):</label>
+                    <input type="url" id="link-input" required>
+                </div>
+                
+                <div>
+                    <label for="expiration-date-input">Fecha de Expiración:</label>
+                    <input type="date" id="expiration-date-input" required>
+                </div>
+
+                <div>
+                    <label for="image-input">Imagen (opcional):</label>
+                    <input type="file" id="image-input" accept="image/*">
+                </div>
+                
+                <button type="submit" class="button publish-button" id="submit-button">Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-panel-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button admin-panel-close-button">&times;</span>
+            <div id="admin-panel-header">
+                <h2>Panel de Clics de Publicaciones</h2>
+                <button id="clear-all-clicks-button" class="button admin-delete-button">🗑️ Limpiar Historial de Clics</button>
+            </div>
+
+            <div class="admin-filters">
+                <label for="year-filter">Año:</label>
+                <select id="year-filter"></select>
+                <label for="month-filter">Mes:</label>
+                <select id="month-filter">
+                    <option value="">Seleccione un mes</option>
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Septiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+                <button id="apply-filters-button" class="apply-filters-button">Aplicar filtros</button>
+            </div>
+
+            <div id="admin-panel-table-container">
+                <table id="admin-panel-table">
+                    <thead>
+                        <tr>
+                            <th>Autor</th>
+                            <th>Mes</th>
+                            <th>Semana 1</th>
+                            <th>Semana 2</th>
+                            <th>Semana 3</th>
+                            <th>Semana 4</th>
+                            <th>Semana 5</th>
+                            <th>Total Mes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-panel-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="confirm-delete-modal" class="confirm-modal">
+        <div class="confirm-content">
+            <h3>Confirmar Eliminación</h3>
+            <p>Para confirmar, por favor escribe la palabra **ELIMINAR** en el campo de abajo.</p>
+            <input type="text" id="confirm-input" placeholder="Escribe 'ELIMINAR'" autocomplete="off">
+            <div class="confirm-buttons">
+                <button id="confirm-button" disabled>Confirmar</button>
+                <button id="cancel-button">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        // Configuración de particles.js
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 6,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+
+        const userEmail = localStorage.getItem('currentUserEmail');
+        let userRole = localStorage.getItem('userRole');
+
+        if (!userEmail) {
+            alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+            window.location.href = 'index.html';
+        }
+
+        if (userRole === 'admin') {
+            userRole = 'Administrador';
+        } else if (userRole === 'asesor') {
+            userRole = 'Asesor';
+        } else {
+            userRole = 'Alumno';
+        }
+
+        const userEmailSpan = document.getElementById('user-email');
+        const userRoleSpan = document.getElementById('user-role');
+        const publishButton = document.getElementById('publish-button');
+        const adminPanelButton = document.getElementById('admin-panel-button');
+        const publishModal = document.getElementById('publish-modal');
+        const adminPanelModal = document.getElementById('admin-panel-modal');
+        const closeModalButton = document.querySelector('.close-button');
+        const adminPanelCloseButton = document.querySelector('.admin-panel-close-button');
+        const publishForm = document.getElementById('publish-form');
+        const modalTitle = document.getElementById('modal-title');
+        const searchInput = document.getElementById('search-input');
+        
+        const postIdInput = document.getElementById('postId');
+        const titleInput = document.getElementById('title-input');
+        const descriptionTextarea = document.getElementById('description-textarea');
+        const linkInput = document.getElementById('link-input');
+        const expirationDateInput = document.getElementById('expiration-date-input');
+        const imageInput = document.getElementById('image-input');
+        const postsContainer = document.getElementById('posts-container');
+        const adminPanelTableBody = document.getElementById('admin-panel-table-body');
+        const clearAllClicksButton = document.getElementById('clear-all-clicks-button');
+        
+        const yearFilter = document.getElementById('year-filter');
+        const monthFilter = document.getElementById('month-filter');
+        const applyFiltersButton = document.getElementById('apply-filters-button');
+        
+        const confirmDeleteModal = document.getElementById('confirm-delete-modal');
+        const confirmInput = document.getElementById('confirm-input');
+        const confirmButton = document.getElementById('confirm-button');
+        const cancelButton = document.getElementById('cancel-button');
+        let confirmationAction = null;
+        let postIdToConfirm = null;
+
+        let posts = JSON.parse(localStorage.getItem('startupPosts')) || [];
+        let clickData = JSON.parse(localStorage.getItem('startupClickData')) || {};
+        
+        // Convert old clickData format if necessary
+        Object.keys(clickData).forEach(postId => {
+            if (typeof clickData[postId].lastClick === 'string' && !clickData[postId].clickHistory) {
+                const lastClickDate = new Date(clickData[postId].lastClick);
+                const year = lastClickDate.getFullYear();
+                const month = lastClickDate.getMonth() + 1;
+                const week = getWeekOfMonth(lastClickDate);
+                const day = lastClickDate.getDay();
+                
+                const monthKey = `${year}-${month}`;
+                const weekKey = `${year}-${week}`;
+
+                clickData[postId] = {
+                    count: clickData[postId].count,
+                    lastClick: lastClickDate.toISOString(),
+                    clickHistory: [{ timestamp: lastClickDate.toISOString(), dayOfWeek: day }],
+                    clicksByDay: {},
+                    clicksByWeek: { [weekKey]: clickData[postId].count },
+                    clicksByMonth: { [monthKey]: clickData[postId].count }
+                };
+            }
+        });
+
+        userEmailSpan.textContent = userEmail;
+        userRoleSpan.textContent = userRole;
+
+        if (userRole === 'Administrador') {
+            adminPanelButton.classList.remove('hidden');
+            populateYearFilter();
+        }
+
+        const today = new Date().toISOString().split('T')[0];
+        expirationDateInput.setAttribute('min', today);
+
+        function cleanExpiredPosts() {
+            const now = new Date();
+            const originalLength = posts.length;
+            posts = posts.filter(post => {
+                const expirationDate = new Date(post.expirationDate);
+                expirationDate.setHours(23, 59, 59, 999);
+                return expirationDate.getTime() >= now.getTime();
+            });
+            if (posts.length !== originalLength) {
+                savePosts();
+            }
+        }
+        
+        cleanExpiredPosts();
+
+        publishButton.addEventListener('click', () => {
+            modalTitle.textContent = "Crear publicación";
+            publishForm.reset();
+            postIdInput.value = '';
+            publishModal.style.display = 'flex';
+        });
+
+        adminPanelButton.addEventListener('click', () => {
+            resetAdminFilters();
+            renderAdminPanel();
+            adminPanelModal.style.display = 'flex';
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            publishModal.style.display = 'none';
+        });
+
+        adminPanelCloseButton.addEventListener('click', () => {
+            adminPanelModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (event) => {
+            if (event.target === publishModal) {
+                publishModal.style.display = 'none';
+            }
+            if (event.target === adminPanelModal) {
+                adminPanelModal.style.display = 'none';
+            }
+        });
+        
+        publishForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            if (!titleInput.value || !descriptionTextarea.value || !linkInput.value || !expirationDateInput.value) {
+                alert('Por favor, completa todos los campos obligatorios (Título, Descripción, Link y Fecha de Expiración).');
+                return;
+            }
+
+            let imageData = null;
+            if (imageInput.files.length > 0) {
+                const file = imageInput.files[0];
+                imageData = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = error => reject(error);
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const postId = postIdInput.value;
+            const newPostData = {
+                author: userEmail,
+                title: titleInput.value,
+                description: descriptionTextarea.value,
+                link: linkInput.value,
+                expirationDate: expirationDateInput.value,
+                image: imageData,
+            };
+            
+            if (postId) {
+                const postIndex = posts.findIndex(p => p.id == postId);
+                if (postIndex !== -1) {
+                    posts[postIndex] = { ...posts[postIndex], ...newPostData };
+                }
+            } else {
+                const newPost = {
+                    id: Date.now(),
+                    ...newPostData,
+                    createdAt: new Date().toISOString()
+                };
+                posts.push(newPost);
+            }
+
+            savePosts();
+            renderPosts();
+            publishModal.style.display = 'none';
+        });
+
+        descriptionTextarea.addEventListener('input', () => {
+            const words = descriptionTextarea.value.trim().split(/\s+/).filter(word => word.length > 0);
+            if (words.length > 150) {
+                descriptionTextarea.value = words.slice(0, 150).join(' ');
+            }
+        });
+
+        function savePosts() {
+            localStorage.setItem('startupPosts', JSON.stringify(posts));
+        }
+
+        function saveClickData() {
+            localStorage.setItem('startupClickData', JSON.stringify(clickData));
+        }
+
+        function renderPosts(filteredPosts = null) {
+            postsContainer.innerHTML = '';
+            
+            const postsToRender = filteredPosts || [...posts];
+            
+            const sortedPosts = [...postsToRender].sort((a, b) => new Date(a.expirationDate) - new Date(b.expirationDate));
+
+            sortedPosts.forEach((post, index) => {
+                const postElement = createPostElement(post);
+                postElement.style.animationDelay = `${index * 0.1}s`;
+                postsContainer.appendChild(postElement);
+            });
+        }
+
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.classList.add('post');
+            postDiv.setAttribute('data-id', post.id);
+
+            const isAuthor = post.author === userEmail;
+            const isAdmin = userRole === "Administrador";
+
+            let imageHtml = post.image ? `<img src="${post.image}" alt="Imagen del proyecto" class="post-image">` : '';
+
+            let expirationAlertHtml = '';
+            const today = new Date();
+            const expirationDate = new Date(post.expirationDate);
+            const timeDiff = expirationDate.getTime() - today.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            if (daysDiff <= 7 && daysDiff > 0) {
+                const alertClass = daysDiff <= 3 ? 'red' : 'yellow';
+                const message = `Próximo a vencer el plazo en ${daysDiff} día${daysDiff !== 1 ? 's' : ''}.`;
+                expirationAlertHtml = `<div class="expiration-alert ${alertClass}">${message}</div>`;
+            }
+
+            postDiv.innerHTML = `
+                ${imageHtml}
+                ${expirationAlertHtml}
+                <h4>${post.title}</h4>
+                <p class="post-description">${post.description}</p>
+                <a href="${post.link}" target="_blank" class="post-link" data-post-id="${post.id}">Ver más detalles</a>
+                <div class="post-actions">
+                    ${(isAuthor || isAdmin) ? `<button class="edit-button" data-id="${post.id}">Editar</button>` : ''}
+                    ${(isAuthor || isAdmin) ? `<button class="delete-button" data-id="${post.id}">Eliminar</button>` : ''}
+                </div>
+            `;
+            return postDiv;
+        }
+
+        document.addEventListener('click', (event) => {
+            if (event.target.classList.contains('edit-button')) {
+                const postId = event.target.dataset.id;
+                editPost(postId);
+            }
+            if (event.target.classList.contains('delete-button')) {
+                postIdToConfirm = event.target.dataset.id;
+                confirmationAction = 'deletePost';
+                showConfirmModal("Confirmar Eliminación de Publicación", "Para eliminar esta publicación, por favor escribe la palabra **ELIMINAR** en el campo de abajo.");
+            }
+            if (event.target.classList.contains('post-link')) {
+                const postId = event.target.dataset.postId;
+                recordClick(postId);
+            }
+        });
+
+        clearAllClicksButton.addEventListener('click', () => {
+            confirmationAction = 'clearClicks';
+            showConfirmModal("Confirmar Limpiar Historial", "Para limpiar el historial de clics, por favor escribe la palabra **ELIMINAR** en el campo de abajo.");
+        });
+
+        // Lógica del modal de confirmación
+        function showConfirmModal(title, message) {
+            document.querySelector('#confirm-delete-modal h3').textContent = title;
+            document.querySelector('#confirm-delete-modal p').innerHTML = message;
+            confirmInput.value = '';
+            confirmButton.disabled = true;
+            confirmDeleteModal.style.display = 'flex';
+        }
+        
+        confirmInput.addEventListener('input', () => {
+            if (confirmInput.value.toLowerCase() === 'eliminar') {
+                confirmButton.disabled = false;
+            } else {
+                confirmButton.disabled = true;
+            }
+        });
+
+        confirmButton.addEventListener('click', () => {
+            if (confirmInput.value.toLowerCase() === 'eliminar') {
+                if (confirmationAction === 'deletePost' && postIdToConfirm) {
+                    deletePost(postIdToConfirm);
+                } else if (confirmationAction === 'clearClicks') {
+                    clearAllClicks();
+                }
+                confirmDeleteModal.style.display = 'none';
+                postIdToConfirm = null;
+                confirmationAction = null;
+            }
+        });
+
+        cancelButton.addEventListener('click', () => {
+            confirmDeleteModal.style.display = 'none';
+            postIdToConfirm = null;
+            confirmationAction = null;
+        });
+        
+        window.addEventListener('click', (event) => {
+            if (event.target === confirmDeleteModal) {
+                confirmDeleteModal.style.display = 'none';
+                postIdToConfirm = null;
+                confirmationAction = null;
+            }
+        });
+
+        searchInput.addEventListener('input', (event) => {
+            const searchTerm = event.target.value.toLowerCase().trim();
+            if (searchTerm === '') {
+                renderPosts();
+                return;
+            }
+
+            const titleMatches = [];
+            const descriptionMatches = [];
+            
+            posts.forEach(post => {
+                const postText = `${post.title} ${post.description}`.toLowerCase();
+                const keywords = searchTerm.split(/\s+/).filter(k => k.length > 2);
+                if (keywords.some(keyword => postText.includes(keyword))) {
+                    titleMatches.push(post);
+                }
+            });
+
+            const filteredAndSortedPosts = [...new Set(titleMatches)];
+            renderPosts(filteredAndSortedPosts);
+        });
+
+        function recordClick(postId) {
+            const now = new Date();
+            const dateKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+            const weekKey = `${now.getFullYear()}-${now.getMonth() + 1}-${getWeekOfMonth(now)}`;
+            const monthKey = `${now.getFullYear()}-${now.getMonth() + 1}`;
+            
+            if (!clickData[postId]) {
+                clickData[postId] = {
+                    count: 0,
+                    lastClick: '',
+                    clickHistory: [],
+                    clicksByDay: {},
+                    clicksByWeek: {},
+                    clicksByMonth: {}
+                };
+            }
+            
+            clickData[postId].count += 1;
+            clickData[postId].lastClick = now.toISOString();
+            clickData[postId].clickHistory.push({
+                timestamp: now.toISOString(),
+                dayOfWeek: now.getDay()
+            });
+            
+            if (!clickData[postId].clicksByDay[dateKey]) {
+                clickData[postId].clicksByDay[dateKey] = 0;
+            }
+            clickData[postId].clicksByDay[dateKey] += 1;
+            
+            if (!clickData[postId].clicksByWeek[weekKey]) {
+                clickData[postId].clicksByWeek[weekKey] = 0;
+            }
+            clickData[postId].clicksByWeek[weekKey] += 1;
+
+            if (!clickData[postId].clicksByMonth[monthKey]) {
+                clickData[postId].clicksByMonth[monthKey] = 0;
+            }
+            clickData[postId].clicksByMonth[monthKey] += 1;
+
+            saveClickData();
+        }
+
+        function getWeekOfMonth(date) {
+            const startOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+            const firstDayOfWeek = (startOfMonth.getDay() + 6) % 7;
+            const weekNumber = Math.floor((date.getDate() + firstDayOfWeek - 1) / 7) + 1;
+            return weekNumber;
+        }
+
+        function populateYearFilter() {
+            const currentYear = new Date().getFullYear();
+            const startYear = currentYear - 10;
+            const endYear = currentYear + 10;
+            yearFilter.innerHTML = '<option value="">Seleccione un año</option>';
+            for (let i = startYear; i <= endYear; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i;
+                if (i === currentYear) {
+                    option.selected = true;
+                }
+                yearFilter.appendChild(option);
+            }
+        }
+        
+        function resetAdminFilters() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            const currentMonth = now.getMonth() + 1;
+            yearFilter.value = currentYear;
+            monthFilter.value = currentMonth;
+        }
+
+        applyFiltersButton.addEventListener('click', filterAndRenderAdminPanel);
+
+        function renderAdminPanel() {
+            const dataToRender = Object.keys(clickData).map(postId => ({ postId, ...clickData[postId] }));
+            renderAdminPanelTable(dataToRender);
+        }
+        
+        const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+        function filterAndRenderAdminPanel() {
+            const selectedYear = yearFilter.value;
+            const selectedMonth = monthFilter.value;
+            
+            const filteredClickData = Object.keys(clickData)
+                .map(postId => ({ postId, ...clickData[postId] }))
+                .filter(data => {
+                    const post = posts.find(p => p.id == data.postId);
+                    if (!post) return false;
+                    const creationDate = new Date(post.createdAt);
+                    
+                    const matchesYear = !selectedYear || creationDate.getFullYear() == selectedYear;
+                    const matchesMonth = !selectedMonth || (creationDate.getMonth() + 1) == selectedMonth;
+
+                    return matchesYear && matchesMonth;
+                });
+            
+            renderAdminPanelTable(filteredClickData);
+        }
+
+        function renderAdminPanelTable(dataToRender) {
+            adminPanelTableBody.innerHTML = '';
+            
+            const aggregatedData = {};
+            dataToRender.forEach(data => {
+                const post = posts.find(p => p.id == data.postId);
+                if (!post) return;
+                
+                const author = post.author;
+                const creationDate = new Date(post.createdAt);
+                const monthKey = `${creationDate.getFullYear()}-${creationDate.getMonth() + 1}`;
+                
+                if (!aggregatedData[author]) {
+                    aggregatedData[author] = {};
+                }
+                if (!aggregatedData[author][monthKey]) {
+                    aggregatedData[author][monthKey] = {
+                        clicksByWeek: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+                        totalMonth: 0
+                    };
+                }
+                
+                Object.keys(data.clicksByWeek).forEach(weekKey => {
+                    const [, , week] = weekKey.split('-');
+                    if (week) {
+                        const weekNumber = parseInt(week);
+                        if (weekNumber >= 1 && weekNumber <= 5) {
+                            aggregatedData[author][monthKey].clicksByWeek[weekNumber] += data.clicksByWeek[weekKey];
+                        }
+                    }
+                });
+                
+                aggregatedData[author][monthKey].totalMonth += data.count;
+            });
+            
+            Object.keys(aggregatedData).forEach(author => {
+                Object.keys(aggregatedData[author]).forEach(monthKey => {
+                    const data = aggregatedData[author][monthKey];
+                    const [year, month] = monthKey.split('-');
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${author}</td>
+                        <td>${monthNames[month - 1]} ${year}</td>
+                        <td>${data.clicksByWeek[1]}</td>
+                        <td>${data.clicksByWeek[2]}</td>
+                        <td>${data.clicksByWeek[3]}</td>
+                        <td>${data.clicksByWeek[4]}</td>
+                        <td>${data.clicksByWeek[5]}</td>
+                        <td>${data.totalMonth}</td>
+                    `;
+                    adminPanelTableBody.appendChild(row);
+                });
+            });
+        }
+
+        function editPost(id) {
+            const postToEdit = posts.find(post => post.id == id);
+            if (!postToEdit) return;
+
+            modalTitle.textContent = "Editar publicación";
+            postIdInput.value = postToEdit.id;
+            titleInput.value = postToEdit.title;
+            descriptionTextarea.value = postToEdit.description;
+            linkInput.value = postToEdit.link;
+            expirationDateInput.value = postToEdit.expirationDate;
+            imageInput.value = null; 
+
+            publishModal.style.display = 'flex';
+        }
+        
+        // Función para eliminar una sola publicación
+        function deletePost(id) {
+            posts = posts.filter(post => post.id != id);
+            delete clickData[id];
+            savePosts();
+            saveClickData();
+            renderPosts();
+            filterAndRenderAdminPanel();
+        }
+
+        // Función para limpiar todo el historial de clics
+        function clearAllClicks() {
+            clickData = {};
+            saveClickData();
+            filterAndRenderAdminPanel();
+        }
+
+        const chatbotIcon = document.getElementById('chatbot-icon');
+        const chatWindow = document.getElementById('chat-window');
+        const chatCloseBtn = document.getElementById('chat-close-btn');
+        const chatBody = document.getElementById('chat-body');
+        const chatInput = document.getElementById('chat-input');
+        const chatSendBtn = document.getElementById('chat-send-btn');
+        let recommendationIndex = 0;
+
+        chatbotIcon.addEventListener('click', () => {
+            chatWindow.style.display = 'flex';
+        });
+
+        chatCloseBtn.addEventListener('click', () => {
+            chatWindow.style.display = 'none';
+        });
+
+        chatSendBtn.addEventListener('click', () => {
+            sendMessage();
+        });
+
+        chatInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function addMessageToChat(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('chat-message', `${sender}-message`);
+            
+            if (sender === 'bot') {
+                const paragraphs = message.split('\n\n');
+                paragraphs.forEach(para => {
+                    const p = document.createElement('p');
+                    p.innerHTML = para.replace(/\n/g, '<br>');
+                    messageDiv.appendChild(p);
+                });
+            } else {
+                messageDiv.textContent = message;
+            }
+            
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function getBotResponse(userMessage) {
+            const lowerCaseMessage = userMessage.toLowerCase().trim();
+            const keywords = lowerCaseMessage.split(/\s+/).filter(k => k.length > 2);
+            const foundPosts = posts.filter(post => {
+                const postText = (post.title + " " + post.description).toLowerCase();
+                return keywords.some(keyword => postText.includes(keyword));
+            });
+
+            if (foundPosts.length > 0) {
+                recommendationIndex = 0;
+                let response = "¡Claro! He encontrado las siguientes oportunidades que podrían interesarte:\n\n";
+                foundPosts.forEach(post => {
+                    response += `- **Título:** ${post.title}\n- **Descripción:** ${post.description}\n- **Autor:** ${post.author}\n- **Expira el:** ${post.expirationDate}\n\n`;
+                });
+                return response;
+            } else {
+                return getIterativeRecommendation();
+            }
+        }
+
+        function getIterativeRecommendation() {
+            let response = "";
+            let recommendedPosts = [];
+
+            if (recommendationIndex === 0) {
+                recommendedPosts = Object.keys(clickData)
+                    .map(id => ({ ...posts.find(p => p.id == id), ...clickData[id] }))
+                    .filter(p => p && p.count > 10)
+                    .sort((a, b) => b.count - a.count)
+                    .slice(0, 3);
+                
+                if (recommendedPosts.length > 0) {
+                    response = "No he encontrado una coincidencia. Pero, estas son algunas de las oportunidades más populares en este momento:\n\n";
+                    recommendedPosts.forEach(post => {
+                        response += `- **Título:** ${post.title}\n- **Descripción:** ${post.description}\n- **Visitas:** ${post.count}\n\n`;
+                    });
+                    recommendationIndex++;
+                    return response;
+                }
+            }
+
+            if (recommendationIndex === 1) {
+                const today = new Date();
+                recommendedPosts = posts
+                    .filter(post => {
+                        const expirationDate = new Date(post.expirationDate);
+                        const timeDiff = expirationDate.getTime() - today.getTime();
+                        const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                        return daysDiff <= 7 && daysDiff > 0;
+                    })
+                    .sort((a, b) => new Date(a.expirationDate) - new Date(b.expirationDate))
+                    .slice(0, 3);
+                
+                if (recommendedPosts.length > 0) {
+                    response = "No he encontrado una coincidencia. Sin embargo, estas oportunidades están por terminar su fecha de expiración. ¡Aprovecha el tiempo!\n\n";
+                    recommendedPosts.forEach(post => {
+                        const daysDiff = Math.ceil((new Date(post.expirationDate) - new Date()) / (1000 * 3600 * 24));
+                        response += `- **Título:** ${post.title}\n- **Descripción:** ${post.description}\n- **Expira en:** ${daysDiff} día(s)\n\n`;
+                    });
+                    recommendationIndex++;
+                    return response;
+                }
+            }
+
+            recommendationIndex = 0;
+            return "No he encontrado una coincidencia. Intenta buscar con otras palabras clave, como 'concurso', 'innovación' o 'bootcamp'.";
+        }
+
+        function sendMessage() {
+            const userMessage = chatInput.value.trim();
+            if (userMessage === '') return;
+            
+            addMessageToChat(userMessage, 'user');
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const botResponse = getBotResponse(userMessage);
+                addMessageToChat(botResponse, 'bot');
+            }, 500);
+        }
+
+        renderPosts();
+    </script>
+</body>
+</html>

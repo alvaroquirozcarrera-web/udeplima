@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>RedUni2 — Biblioteca Académica</title>
+
+<link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+/* --- Estilos de la Barra Superior --- */
+:root {
+  --primary-color: #003366; /* Azul Oscuro UDEP */
+  --secondary-color: #5d78ff; /* Azul Claro/Morado para acentos */
+  --accent-color: #ffc107; /* Amarillo para resaltar */
+  --success-color: #28a745; /* Verde para acciones positivas */
+  --danger-color: #dc3545; /* Rojo para advertencias/eliminar */
+  --warning-color: #ffc107; /* Amarillo para advertencias */
+  --text-dark: #2c3e50;
+  --text-light: #ecf0e1;
+  --bg-light: #f4f7f6;
+  --bg-dark-gradient: linear-gradient(135deg, #0a1128 0%, #153b66 100%);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --button-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+  /* ===== INICIO: Variables globales ===== */
+  --bg: #eff6ff;            /* fondo suave con tint azul */
+  --card: #ffffff;
+  --muted: #64748b;         /* gris azulado */
+  --accent: #2563eb;        /* azul moderno (accent principal) */
+  --accent-2: #10b981;      /* verde moderno (estado activo) */
+  --shadow: 0 8px 24px rgba(15,23,42,0.06);
+  --radius: 12px;
+  --sidebar-w:72px;
+  --gap:16px;
+}
+/* ===== FIN: Variables globales ===== */
+
+
+/* ===== INICIO: Reset / base ===== */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Poppins,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#0f1724;background:var(--bg)}
+img{display:block;max-width:100%}
+/* ===== FIN: Reset / base ===== */
+
+
+/* ===== INICIO: Barra lateral (SIDEBAR) ===== */
+:root {
+  --muted:#6b7280;
+}
+/* REMOVED sidebar styles */
+/* ===== FIN: Barra lateral (SIDEBAR) ===== */
+
+
+/* ===== INICIO: Main y Topbar ===== */
+.main{min-height:100vh;display:flex;flex-direction:column}
+.topbar{display:none;}
+.title{font-size:18px;margin:0;color:#f8fafc}
+.profile{display:flex;align-items:center;gap:10px;position:relative}
+.profile-avatar{width:40px;height:40px;border-radius:999px;object-fit:cover;cursor:pointer}
+.profile-dropdown{position:absolute;right:0;top:58px;background:var(--card);border-radius:10px;box-shadow:0 12px 40px rgba(15,23,42,0.08);display:none;min-width:260px;z-index:9999}
+.profile-dropdown button{display:block;padding:10px 14px;border:none;background:transparent;text-align:left;width:100%;cursor:pointer}
+.profile-dropdown button:hover{background:rgba(37,99,235,0.08);color:var(--accent)}
+/* ===== FIN: Main y Topbar ===== */
+
+
+/* ===== INICIO: Layout centro + columna derecha ===== */
+.layout{display:flex;gap:18px;padding:16px 18px 28px}
+.center-area{flex:1;min-width:0}
+.right-column{display:none;}
+/* ===== FIN: Layout centro + columna derecha ===== */
+
+
+/* ===== INICIO: Grid central (3 columnas) ===== */
+.grid-three{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:auto;
+  gap:var(--gap);
+  align-items:start;
+  padding:10px 0;
+}
+/* ===== FIN: Grid central (3 columnas) ===== */
+
+
+/* ===== INICIO: Tarjetas de ciclo ===== */
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow);
+  transition:transform .28s, box-shadow .28s;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(15,23,42,0.08)}
+.card-media{height:150px;overflow:hidden;background:linear-gradient(180deg,#eef2ff, #f8fafc)}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card-media img:hover{transform:scale(1.04)}
+.card-body{padding:12px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-title h2{font-size:16px;margin:0;color:#0f1724}
+.card-icons{display:flex;align-items:center;gap:10px}
+
+/* estado (badge) */
+.badge-estado{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:700;
+  font-size:13px;
+  color:#64748b;
+  background: #f1f5f9;
+  border:1px solid rgba(15,23,42,0.03);
+}
+
+/* cuando está activo */
+.ciclo-card.activo .badge-estado{
+  color: var(--accent-2);
+  background: #ecfdf5;
+  border-color: rgba(16,185,129,0.12);
+  box-shadow: 0 6px 18px rgba(16,185,129,0.06);
+}
+
+/* botón seleccionar */
+.btn-seleccionar{
+  padding:8px 12px;
+  border-radius:10px;
+  border:none;
+  background: linear-gradient(90deg, var(--accent), rgba(99,102,241,0.9));
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  transition:transform .12s, box-shadow .12s;
+}
+.btn-seleccionar:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,99,235,0.12)}
+/* ===== FIN: Tarjetas de ciclo ===== */
+
+
+/* ===== INICIO: Footer ===== */
+.footer{padding:12px;text-align:center;color:var(--muted);font-size:13px;margin:12px 18px}
+/* ===== FIN: Footer ===== */
+
+
+/* ===== INICIO: Modal ===== */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;justify-content:center;align-items:center;background:rgba(2,6,23,0.45);z-index:9999}
+.modal[aria-hidden="false"]{display:flex}
+.modal-panel{width:420px;max-width:92%;background:rgba(255,255,255,0.94);backdrop-filter:blur(6px);border-radius:14px;padding:18px;box-shadow:0 20px 50px rgba(2,6,23,0.36);position:relative}
+.modal-close{position:absolute;right:14px;top:10px;border:none;background:transparent;font-size:22px;cursor:pointer;color:#374151}
+.modal-panel h3{margin:0 0 12px;font-size:18px;color:#0f1724}
+.modal-body{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;color:#374151;font-size:14px}
+select,input[type="file"]{padding:10px;border-radius:8px;border:1px solid #e6e9ef;background:#fff}
+.field.hidden{display:none}
+
+/* acciones modal */
+.actions{display:flex;gap:10px;justify-content:flex-end}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#7dd3fc);color:white}
+.btn.outline{background:transparent;border:1px solid rgba(15,23,42,0.06);color:#0f1724}
+
+/* estilos para zona de archivos (nuevo) */
+.file-instructions{font-size:13px;color:var(--muted);margin-bottom:6px}
+.file-list{display:flex;flex-direction:column;gap:8px}
+.file-row{display:flex;align-items:center;gap:8px}
+.file-row.required-file input[type="file"]{flex:1}
+.file-row.optional-file{display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;background:rgba(15,23,42,0.02);border:1px dashed rgba(15,23,42,0.03)}
+.file-row.optional-file label{min-width:80px;font-weight:600;color:#374151}
+.file-row .remove-file{background:transparent;border:none;cursor:pointer;padding:6px;border-radius:8px}
+.file-row .remove-file:hover{background:rgba(0,0,0,0.04)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* pequeña ayuda textual */
+.muted{color:var(--muted);font-size:12px}
+.hint-plus{font-weight:700;color:var(--accent)}
+/* ===== FIN: Modal ===== */
+
+
+/* ===== INICIO: Responsive ===== */
+@media(max-width:1000px){
+  .grid-three{grid-template-columns:repeat(2,1fr)}
+  .right-column{display:none}
+}
+@media(max-width:640px){
+  .grid-three{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .main{margin-left:0}
+}
+/* ===== FIN: Responsive ===== */
+
+
+/* ===== INICIO: Nuevos estilos (timer + link icon + mensajes) ===== */
+.card-extra{margin-top:8px}
+.card-timer{
+  display:block;
+  font-size:13px;
+  color:#0f1724;
+  opacity:0.85;
+  padding:4px 8px;
+  background:rgba(14,165,233,0.04);
+  border-radius:8px;
+  width:max-content;
+}
+
+/* icono-link al costado del badge (oculto por defecto) */
+.badge-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px;
+  border-radius:8px;
+  color:var(--accent);
+  background:transparent;
+  text-decoration:none;
+  font-size:14px;
+}
+.badge-link i{font-size:14px}
+
+/* hacer el badge clicable cuando tenga link (cursor) */
+.badge-estado.badge-linkable{ cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; }
+
+/* mensaje pequeño de expirado */
+.card-message{
+  margin-top:6px;
+  color:#b91c1c;
+  font-weight:700;
+  font-size:13px;
+}
+
+/* pequeña animación al activar (opcional) */
+.ciclo-card.activo{ box-shadow: 0 30px 60px rgba(16,185,129,0.06); transform:translateY(-6px) }
+/* ===== FIN: Nuevos estilos (timer + link icon + mensajes) */
+/* --- Estilos de la Barra Superior --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2.5rem;
+  background: linear-gradient(90deg, var(--primary-color) 0%, #1e4a81 100%);
+  color: var(--text-light);
+  box-shadow: var(--card-shadow);
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 1.2rem;
+  border: 3px solid var(--accent-color);
+  object-fit: cover;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info span:first-child {
+  font-weight: 700;
+  font-size: 1.1em;
+  color: white;
+}
+
+.user-info span:last-child {
+  font-size: 0.85em;
+  color: #d0d7e3;
+  margin-top: 3px;
+}
+
+.header-right {
+  display: flex;
+  gap: 1rem;
+}
+
+.button {
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  text-align: center;
+  box-shadow: var(--button-shadow);
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.admin-button {
+  background: linear-gradient(45deg, #6c757d 0%, #495057 100%);
+  color: white;
+}
+
+.admin-button:hover {
+  background: linear-gradient(45deg, #5a6268 0%, #3e444a 100%);
+}
+
+.back-button {
+  background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+  color: white;
+}
+
+.back-button:hover {
+  background: linear-gradient(45deg, #1976d2 0%, #1565c0 100%);
+}
+
+.logout-button {
+  background: linear-gradient(45deg, var(--danger-color) 0%, #b32d3a 100%);
+  color: white;
+}
+
+.logout-button:hover {
+  background: linear-gradient(45deg, #b32d3a 0%, #9a202c 100%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+</style>
+</head>
+
+<body>
+<div class="main">
+
+  <header class="header">
+    <div class="header-left">
+      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/f3bba995-3f5f-4ec0-b186-00f176228ad2/d3d4kwp-1bcd77d7-c6cc-40dc-997a-48b7d00d6134.png/v1/fill/w_713,h_961,q_75,strp/udep_logo_by_migueltrega-d3d4kwp.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwic3ViIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl0sIm9iaiI6W1t7InBhdGgiOiIvaS9mM2JiYTk5NS0zZjVmLTRlYzAtYjE4Ni0wMGYxNzYyMjhhZDIvZDNkNGt3cC0xYmNkNzdkNy1jNmNjLTQwZGMtOTk3YS00OGI3ZDAwZDYxMzQucG5nIiwid2lkdGgiOiI8PTcxMyIsImhlaWdodCI6Ijw9OTYxIn1dXX0.RFvJSpCJAF95pmGJAkkfDVn7BOipsSnhG4F2yAcm-Ro" alt="Foto de Perfil" class="profile-pic" id="profile-pic">
+      <div class="user-info">
+        <span>¡Hola, <span id="user-email"></span>!</span>
+        <span><span id="user-role"></span></span>
+      </div>
+    </div>
+    <div class="header-right">
+      <a href="RedUni2.html" class="button back-button">
+        <i class="material-icons">arrow_back</i>
+        Volver
+      </a>
+      <button class="button admin-button hidden" id="admin-button">
+        <i class="material-icons">settings</i>
+        Admin
+      </button>
+      <a href="index.html" class="button logout-button">
+        <i class="material-icons">exit_to_app</i>
+        Salir
+      </a>
+    </div>
+  </header>
+  <div class="layout">
+
+    <section class="center-area">
+      <section class="grid-three" id="ciclosGrid" role="grid">
+
+        <article class="card ciclo-card inactivo" data-index="1">
+          <div class="card-media">
+            <img alt="Ciclo 1" src="https://picsum.photos/600/400?seed=1"/>
+          </div>
+          <div class="card-body">
+            <div class="card-title">
+              <h2>Ciclo 1</h2>
+              <div class="card-icons">
+                <span class="badge-estado">Inactivo</span>
+                <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+                  <i class="fa fa-cloud-arrow-up"></i>
+                </a>
+                <button class="btn-seleccionar">
+                  <i class="fa fa-file-arrow-up"></i> Seleccionar
+                </button>
+              </div>
+            </div>
+            <div class="card-extra">
+              <small aria-live="polite" class="card-timer"></small>
+            </div>
+          </div>
+        </article>
+<article class="card ciclo-card inactivo" data-index="2">
+  <div class="card-media">
+    <img alt="Ciclo 2" src="https://picsum.photos/600/400?seed=2"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 2</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="3">
+  <div class="card-media">
+    <img alt="Ciclo 3" src="https://picsum.photos/600/400?seed=3"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 3</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="4">
+  <div class="card-media">
+    <img alt="Ciclo 4" src="https://picsum.photos/600/400?seed=4"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 4</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="5">
+  <div class="card-media">
+    <img alt="Ciclo 5" src="https://picsum.photos/600/400?seed=5"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 5</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="6">
+  <div class="card-media">
+    <img alt="Ciclo 6" src="https://picsum.photos/600/400?seed=6"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 6</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="7">
+  <div class="card-media">
+    <img alt="Ciclo 7" src="https://picsum.photos/600/400?seed=7"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 7</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="8">
+  <div class="card-media">
+    <img alt="Ciclo 8" src="https://picsum.photos/600/400?seed=8"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 8</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="9">
+  <div class="card-media">
+    <img alt="Ciclo 9" src="https://picsum.photos/600/400?seed=9"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 9</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+<article class="card ciclo-card inactivo" data-index="10">
+  <div class="card-media">
+    <img alt="Ciclo 10" src="https://picsum.photos/600/400?seed=10"/>
+  </div>
+  <div class="card-body">
+    <div class="card-title">
+      <h2>Ciclo 10</h2>
+      <div class="card-icons">
+        <span class="badge-estado">Inactivo</span>
+        <a aria-hidden="true" class="badge-link" href="#" target="_blank" style="display:none">
+          <i class="fa fa-cloud-arrow-up"></i>
+        </a>
+        <button class="btn-seleccionar">
+          <i class="fa fa-file-arrow-up"></i> Seleccionar
+        </button>
+      </div>
+    </div>
+    <div class="card-extra">
+      <small aria-live="polite" class="card-timer"></small>
+    </div>
+  </div>
+</article>
+</section>
+    </section>
+    </div>
+  <footer class="footer">© 2025 RedUni2 — Plataforma Integral Universitaria</footer>
+
+</div>
+<div aria-hidden="true" class="modal" id="modal">
+  <div class="modal-panel">
+
+    <button class="modal-close" id="modalClose">×</button>
+
+    <h3>Subir material — <span id="modalCiclo">Ciclo ?</span></h3>
+
+    <div class="modal-body">
+
+      <div class="field">
+        <label for="selectCurso">1) Selecciona el curso</label>
+        <select id="selectCurso">
+          <option value="">-- Seleccionar curso --</option>
+          <option value="curso1">Curso 1</option>
+          <option value="curso2">Curso 2</option>
+          <option value="curso3">Curso 3</option>
+          <option value="curso4">Curso 4</option>
+          <option value="curso5">Curso 5</option>
+          <option value="curso6">Curso 6</option>
+        </select>
+      </div>
+
+      <div class="field hidden" id="wrapTipo">
+        <label for="selectTipo">2) Tipo de material</label>
+        <select id="selectTipo">
+          <option value="">-- Seleccionar tipo --</option>
+          <option value="trabajo">Trabajo</option>
+          <option value="examen">Examen</option>
+          <option value="control">Control</option>
+          <option value="apuntes">Apuntes</option>
+          <option value="ejercicios">Ejercicios resueltos</option>
+        </select>
+      </div>
+
+      <div class="field hidden" id="wrapFile">
+        <label for="inputArchivoRequired">3) Subir archivos</label>
+        <div class="file-instructions">
+          El primer archivo <strong>es obligatorio</strong>.
+          Pulsa <span class="hint-plus">Añadir archivo</span> para agregar más campos opcionales.
+        </div>
+
+        <div class="file-list">
+
+          <div class="file-row required-file">
+            <label class="sr-only" for="inputArchivoRequired">Archivo obligatorio</label>
+            <input id="inputArchivoRequired" required type="file"/>
+            <small class="muted">Obligatorio</small>
+          </div>
+
+          <div id="optionalFilesContainer"></div>
+        </div>
+
+        <div class="file-controls">
+          <button class="btn outline" id="btnAddFile" type="button">
+            <i class="fa fa-plus"></i> Añadir archivo
+          </button>
+        </div>
+      </div>
+
+      <div class="field actions">
+        <button class="btn primary" disabled id="btnGuardar">
+          <i class="fa fa-save"></i> Guardar
+        </button>
+        <button class="btn outline" id="btnCancelar">Cancelar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+  // Lógica de JavaScript de la nueva barra
+  const userEmail = localStorage.getItem('currentUserEmail');
+  let userRole = localStorage.getItem('userRole');
+
+  // Redireccionar si no hay sesión
+  if (!userEmail) {
+    alert('No has iniciado sesión. Por favor, inicia sesión para acceder.');
+    window.location.href = 'index.html';
+  }
+
+  // Determinar el rol para mostrar en la interfaz
+  const isAdmin = userRole === 'admin';
+  if (isAdmin) {
+    userRole = 'Administrador';
+  } else if (userRole === 'asesor') {
+    userRole = 'Asesor';
+  } else {
+    userRole = 'Alumno';
+  }
+
+  // Elementos del DOM
+  const userEmailElement = document.getElementById('user-email');
+  const userRoleElement = document.getElementById('user-role');
+  const adminButton = document.getElementById('admin-button');
+
+  // Actualizar la información del perfil en el encabezado
+  userEmailElement.textContent = userEmail;
+  userRoleElement.textContent = userRole;
+
+  // Mostrar el botón de administración solo si el usuario es un admin
+  if (isAdmin) {
+    adminButton.classList.remove('hidden');
+  }
+
+
+/* ===== INICIO: Biblioteca — JS funcional ===== */
+/* Biblioteca — JS funcional: modal secuencial, activación de ciclo y subida multiparte
+   Extendido para soportar: input obligatorio + inputs opcionales (añadir/eliminar)
+   Mantiene: timers, enlace OneDrive y comportamiento del sidebar/profile.
+*/
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* ===== INICIO: Configuración e inicialización ===== */
+  // Enlace OneDrive provisto por el usuario (puedes cambiarlo)
+  const ONE_DRIVE_LINK = 'https://udepoffice365ms-my.sharepoint.com/:f:/g/personal/alvaro_quiroz_alum_udep_edu_pe/EqAkROCH9PBCqibMHNuZjx8BvBtXdDvsZiiqoJaYZ4KiEA?e=Th129q';
+
+  // elementos modal y controles
+  const modal = document.getElementById('modal');
+  const modalPanel = modal ? modal.querySelector('.modal-panel') : null;
+  const modalClose = document.getElementById('modalClose');
+  const modalCiclo = document.getElementById('modalCiclo');
+
+  const selectCurso = document.getElementById('selectCurso');
+  const wrapTipo = document.getElementById('wrapTipo');
+  const selectTipo = document.getElementById('selectTipo');
+  const wrapFile = document.getElementById('wrapFile');
+
+  // NUEVOS controles de archivo
+  const inputArchivoRequired = document.getElementById('inputArchivoRequired'); // obligatorio
+  const optionalFilesContainer = document.getElementById('optionalFilesContainer'); // aquí se crean inputs opcionales
+  const btnAddFile = document.getElementById('btnAddFile');
+
+  const btnGuardar = document.getElementById('btnGuardar');
+  const btnCancelar = document.getElementById('btnCancelar');
+
+  // botones "Seleccionar" de cada tarjeta
+  const btnsSeleccionar = document.querySelectorAll('.btn-seleccionar');
+  let cicloActualCard = null; // referencia a la tarjeta actual
+
+  // Map para controlar timers por tarjeta
+  const expiryTimers = new Map(); // card -> { intervalId, endAt }
+
+  // contador interno para inputs opcionales
+  let optionalIndex = 0;
+  /* ===== FIN: Configuración e inicialización ===== */
+
+
+  /* ===== INICIO: Funciones uti<a href="https://github.com/google-gemini/cookbook/blob/main/blog/03_prompting_techniques/06_function_calling/03_advanced_function_calling.ipynb" target="_blank">litarias</a> ===== */
+  // Func: formatear tiempo mm:ss
+  const formatTime = (secs) => {
+    const m = Math.floor(secs / 60).toString().padStart(2, '0');
+    const s = Math.floor(secs % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  // Func: iniciar contador de expiración para una tarjeta (segundos)
+  const startExpiryTimer = (card, seconds = 60) => {
+    clearExpiryTimer(card);
+
+    const endAt = Date.now() + seconds * 1000;
+    const timerBox = card.querySelector('.card-timer');
+
+    const update = () => {
+      const remainingMs = endAt - Date.now();
+      const remainingSecs = Math.max(0, Math.ceil(remainingMs / 1000));
+      if (timerBox) {
+        timerBox.textContent = `Expira en ${formatTime(remainingSecs)}`;
+      }
+      if (remainingSecs <= 0) {
+        clearInterval(intervalId);
+        expiryTimers.delete(card);
+        card.classList.remove('activo');
+        card.classList.add('inactivo');
+        const badge = card.querySelector('.badge-estado');
+        if (badge) {
+          badge.textContent = 'Inactivo';
+          badge.classList.remove('badge-linkable');
+          delete badge.dataset.link;
+        }
+        const linkIcon = card.querySelector('.badge-link');
+        if (linkIcon) {
+          linkIcon.style.display = 'none';
+          linkIcon.setAttribute('aria-hidden', 'true');
+          linkIcon.href = '#';
+        }
+        if (timerBox) timerBox.textContent = 'Tiempo de actividad expirado';
+        return;
+      }
+    };
+
+    update();
+    const intervalId = setInterval(update, 1000);
+    expiryTimers.set(card, { intervalId, endAt });
+  };
+
+  // Func: limpiar contador de expiración
+  const clearExpiryTimer = (card) => {
+    const info = expiryTimers.get(card);
+    if (info && info.intervalId) {
+      clearInterval(info.intervalId);
+      expiryTimers.delete(card);
+    }
+    const timerBox = card.querySelector('.card-timer');
+    if (timerBox) timerBox.textContent = '';
+  };
+  /* ===== FIN: Funciones utilitarias ===== */
+
+
+  /* ===== INICIO: Apertura y cierre de modal ===== */
+  const abrirModal = (card) => {
+    cicloActualCard = card;
+    const idx = card.dataset.index || card.getAttribute('data-index') || '?';
+    modalCiclo.textContent = `Ciclo ${idx}`;
+
+    // reset secuencia y archivos
+    selectCurso.value = "";
+    selectTipo.value = "";
+    wrapTipo.classList.add('hidden');
+    wrapFile.classList.add('hidden');
+
+    // archivo obligatorio reseteado
+    if (inputArchivoRequired) {
+      inputArchivoRequired.value = "";
+      inputArchivoRequired.disabled = true;
+    }
+    // limpiar opcionales
+    if (optionalFilesContainer) optionalFilesContainer.innerHTML = "";
+    if (btnAddFile) btnAddFile.disabled = true;
+
+    if (selectTipo) selectTipo.disabled = true;
+    if (btnGuardar) btnGuardar.disabled = true;
+
+    modal.setAttribute('aria-hidden', 'false');
+    // foco en primer control
+    setTimeout(()=> selectCurso.focus(), 100);
+  };
+
+  const cerrarModal = () => {
+    modal.setAttribute('aria-hidden', 'true');
+    cicloActualCard = null;
+  };
+  /* ===== FIN: Apertura y cierre de modal ===== */
+
+
+  /* ===== INICIO: Eventos de botones y flujo secuencial ===== */
+  // abrir modal al click en "Seleccionar"
+  btnsSeleccionar.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.ciclo-card');
+      if (!card) return;
+      abrirModal(card);
+    });
+  });
+
+  // cierre de modal
+  if (modalClose) modalClose.addEventListener('click', cerrarModal);
+  if (btnCancelar) btnCancelar.addEventListener('click', cerrarModal);
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarModal(); });
+  if (modal) modal.addEventListener('click', (e) => {
+    if (modalPanel && !modalPanel.contains(e.target)) cerrarModal();
+  });
+
+  // flujo: curso -> tipo -> archivos
+  if (selectCurso) {
+    selectCurso.addEventListener('change', () => {
+      if (selectCurso.value !== "") {
+        wrapTipo.classList.remove('hidden');
+        selectTipo.disabled = false;
+        setTimeout(()=> selectTipo.focus(), 120);
+      } else {
+        wrapTipo.classList.add('hidden');
+        wrapFile.classList.add('hidden');
+        selectTipo.disabled = true;
+        if (inputArchivoRequired) inputArchivoRequired.disabled = true;
+        if (btnGuardar) btnGuardar.disabled = true;
+        if (btnAddFile) btnAddFile.disabled = true;
+      }
+    });
+  }
+
+  if (selectTipo) {
+    selectTipo.addEventListener('change', () => {
+      if (selectTipo.value !== "") {
+        wrapFile.classList.remove('hidden');
+        if (inputArchivoRequired) inputArchivoRequired.disabled = false;
+        if (btnAddFile) btnAddFile.disabled = false;
+        setTimeout(()=> inputArchivoRequired.focus(), 120);
+      } else {
+        wrapFile.classList.add('hidden');
+        if (inputArchivoRequired) inputArchivoRequired.disabled = true;
+        if (btnGuardar) btnGuardar.disabled = true;
+        if (btnAddFile) btnAddFile.disabled = true;
+      }
+    });
+  }
+  /* ===== FIN: Eventos de botones y flujo secuencial ===== */
+
+
+  /* ===== INICIO: Gestión de botón Guardar ===== */
+  const updateGuardarState = () => {
+    const hasRequired = inputArchivoRequired && inputArchivoRequired.files && inputArchivoRequired.files.length > 0;
+    if (btnGuardar) btnGuardar.disabled = !hasRequired;
+  };
+  if (inputArchivoRequired) {
+    inputArchivoRequired.addEventListener('change', updateGuardarState);
+  }
+  /* ===== FIN: Gestión de botón Guardar ===== */
+
+
+  /* ===== INICIO: Archivos opcionales ===== */
+  const createOptionalFileRow = () => {
+    optionalIndex++;
+    const idx = optionalIndex;
+    const row = document.createElement('div');
+    row.className = 'file-row optional-file';
+    row.dataset.optIndex = idx;
+
+    const label = document.createElement('label');
+    label.textContent = `Opcional ${idx}`;
+    label.setAttribute('for', `inputArchivoOptional_${idx}`);
+
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.id = `inputArchivoOptional_${idx}`;
+    input.className = 'inputArchivoOptional';
+    input.setAttribute('aria-label', `Archivo(s) opcional ${idx}`);
+    input.multiple = true;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-file';
+    removeBtn.title = 'Eliminar archivo opcional';
+    removeBtn.innerHTML = '<i class="fa fa-trash"></i>';
+
+    const controls = document.createElement('div');
+    controls.className = 'file-row-controls';
+    controls.style.display = 'flex';
+    controls.style.alignItems = 'center';
+    controls.style.gap = '8px';
+    controls.appendChild(input);
+    controls.appendChild(removeBtn);
+
+    row.appendChild(label);
+    row.appendChild(controls);
+
+    removeBtn.addEventListener('click', () => {
+      if (optionalFilesContainer && row.parentNode === optionalFilesContainer) {
+        optionalFilesContainer.removeChild(row);
+      }
+    });
+
+    return row;
+  };
+
+  if (btnAddFile) {
+    btnAddFile.addEventListener('click', () => {
+      if (!optionalFilesContainer) return;
+      const row = createOptionalFileRow();
+      optionalFilesContainer.appendChild(row);
+      const newInput = row.querySelector('input[type="file"]');
+      if (newInput) setTimeout(()=> newInput.focus(), 60);
+    });
+  }
+  /* ===== FIN: Archivos opcionales ===== */
+
+
+  /* ===== INICIO: Guardar y activar ciclo ===== */
+  if (btnGuardar) {
+    btnGuardar.addEventListener('click', () => {
+      if (!cicloActualCard) return;
+      if (!selectCurso.value) return alert('Selecciona primero el curso.');
+      if (!selectTipo.value) return alert('Selecciona el tipo de material.');
+      if (!inputArchivoRequired.files || inputArchivoRequired.files.length === 0) return alert('Selecciona el archivo obligatorio.');
+
+      const uploadedFileNames = [];
+      for (let i = 0; i < inputArchivoRequired.files.length; i++) {
+        uploadedFileNames.push(inputArchivoRequired.files[i].name);
+      }
+      if (optionalFilesContainer) {
+        const optionalInputs = optionalFilesContainer.querySelectorAll('.inputArchivoOptional');
+        optionalInputs.forEach(inp => {
+          for (let j = 0; j < inp.files.length; j++) {
+            uploadedFileNames.push(inp.files[j].name);
+          }
+        });
+      }
+
+      btnGuardar.disabled = true;
+      const prevText = btnGuardar.textContent;
+      btnGuardar.innerHTML = '<i class="fa fa-hourglass"></i> Guardando...';
+
+      setTimeout(() => {
+        cicloActualCard.classList.remove('inactivo');
+        cicloActualCard.classList.add('activo');
+        const badge = cicloActualCard.querySelector('.badge-estado');
+        if (badge) {
+          badge.textContent = 'Activo';
+          const cycleIndex = cicloActualCard.dataset.index;
+          const redirectUrl = `ciclo${cycleIndex}.html`;
+          badge.dataset.link = redirectUrl;
+          badge.classList.add('badge-linkable');
+        }
+        const linkIcon = cicloActualCard.querySelector('.badge-link');
+        if (linkIcon) {
+          linkIcon.style.display = 'inline-flex';
+          linkIcon.setAttribute('aria-hidden', 'false');
+          linkIcon.href = '#';
+        }
+        startExpiryTimer(cicloActualCard, 60);
+        console.log('Archivos "subidos":', uploadedFileNames);
+        btnGuardar.innerHTML = '✔ Guardado';
+        setTimeout(() => {
+          btnGuardar.textContent = prevText || 'Guardar';
+          cerrarModal();
+        }, 700);
+      }, 800);
+    });
+  }
+  /* ===== FIN: Guardar y activar ciclo ===== */
+
+
+  /* ===== INICIO: Sidebar ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.sb-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.key;
+
+      // Quitar la clase activa de todos y ponerla en el actual
+      document.querySelectorAll('.sb-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Acciones personalizadas
+      if (key === 'comunidad') {
+        window.open('https://wa.me/51918072862', '_blank');
+      } else if (key === 'logout') {
+        alert('Cerrar sesión (demo)');
+      } else {
+        console.log('Clic en:', key);
+      }
+    });
+  });
+});
+
+  /* ===== FIN: Sidebar ===== */
+
+
+  /* ===== INICIO: Profile dropdown ===== */
+  // Old profile dropdown removed
+  /* ===== FIN: Profile dropdown ===== */
+
+
+  /* ===== INICIO: Click en badge ===== */
+  document.addEventListener('click', (e) => {
+    const el = e.target;
+    const badge = el.closest ? el.closest('.badge-estado') : null;
+    if (badge && badge.dataset && badge.dataset.link) {
+      const url = badge.dataset.link;
+      if (url && url !== '#') {
+        window.location.href = url;
+      }
+    }
+  });
+  /* ===== FIN: Click en badge ===== */
+
+  /* ===== INICIO: Click en icono-link ===== */
+  // Ya es <a> por HTML, así que se abre normalmente
+  /* ===== FIN: Click en icono-link ===== */
+
+});
+/* ===== FIN: Biblioteca — JS funcional ===== */
+</script>
+</body>
+</html>
